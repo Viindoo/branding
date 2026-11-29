@@ -43,7 +43,7 @@ Module này sẽ thay đổi giao diện các module Product theo thương hiệ
     # Categories can be used to filter modules in modules listing
     # Check https://github.com/odoo/odoo/blob/15.0/odoo/addons/base/data/ir_module_category_data.xml
     # for the full list
-    'category': 'Hidden',
+    'category': 'Sales/Sales',
     'version': '0.1',
 
     # any module necessary for this one to work correctly
