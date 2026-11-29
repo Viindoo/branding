@@ -33,7 +33,7 @@ Editions Supported
     'live_test_url': "https://v18demo-int.viindoo.com",
     'live_test_url_vi_VN': "https://v18demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
-    'category': 'Hidden',
+    'category': 'Productivity',
     'version': '0.1',
     'depends': ['viin_brand_common', 'onboarding'],
     'assets': {
