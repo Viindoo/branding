@@ -42,7 +42,7 @@ Viindoo ở chân thư.
     # 'demo_video_url_vi_VN': "https://www.youtube.com/watch?v=xa8pxRnZpWs",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Human Resources',
     'version': '0.1.0',
 
     'depends': ['gamification', 'viin_brand'],
