@@ -42,7 +42,7 @@ khi vẫn giữ nguyên bảng tính bên trong.
     'live_test_url_vi_VN': "https://v19demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Productivity/Dashboard',
     'version': '0.1.2',
 
     'depends': ['spreadsheet_dashboard', 'viin_brand_spreadsheet'],
