@@ -42,7 +42,7 @@ Mô-đun này đưa việc gửi SMS về tài khoản Twilio của khách hàng
     # 'demo_video_url_vi_VN': "https://www.youtube.com/watch?v=xa8pxRnZpWs",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Sales/Sales',
     'version': '0.1.0',
 
     'depends': ['sms', 'sms_twilio'],
