@@ -32,7 +32,7 @@ Editions Supported
     'live_test_url': "https://v19demo-int.viindoo.com",
     'live_test_url_vi_VN': "https://v19demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
-    'category': 'Hidden',
+    'category': 'Sales/CRM',
     'version': '0.1.2',
 
     'depends': ['mail_plugin', 'viin_brand'],

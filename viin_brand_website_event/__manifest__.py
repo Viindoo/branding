@@ -38,7 +38,7 @@ Module này sẽ thay đổi giao diện module Events theo thương hiệu Viin
     'live_test_url_vi_VN': "https://v19demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Marketing/Events',
     'version': '0.1.2',
 
     'depends': ['website_event', 'viin_brand'],

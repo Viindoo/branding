@@ -38,7 +38,7 @@ Module này sẽ thay đổi giao diện các module Sale theo thương hiệu V
     'live_test_url_vi_VN': "https://v19demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Sales/Sales',
     'version': '0.1.2',
 
     # viin_brand: owns the hook that hides the rows of Enterprise shipping connectors

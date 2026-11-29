@@ -15,7 +15,7 @@ Retired: the base setup branding lives in viin_brand. Updating viin_brand uninst
     'live_test_url': "https://v19demo-int.viindoo.com",
     'live_test_url_vi_VN': "https://v19demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
-    'category': 'Hidden',
+    'category': 'Productivity',
     'version': '0.3.2',
     'depends': ['viin_brand'],
     'installable': True,

@@ -43,7 +43,7 @@ Module này cũng ẩn các thiết lập Odoo IAP của CRM
     'live_test_url_vi_VN': "https://v19demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Sales/CRM',
     'version': '0.1.4',
 
     # viin_brand: owns the hook that hides the upsell settings

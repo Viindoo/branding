@@ -32,7 +32,7 @@ Module này sẽ thay đổi giao diện module Mass Mailing Themes theo thươn
     'live_test_url': "https://v19demo-int.viindoo.com",
     'live_test_url_vi_VN': "https://v19demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
-    'category': 'Hidden',
+    'category': 'Marketing/Email Marketing',
     'version': '0.1.1',
 
     'depends': ['mass_mailing_themes'],

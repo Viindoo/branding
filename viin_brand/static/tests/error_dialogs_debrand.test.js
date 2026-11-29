@@ -1,13 +1,19 @@
 import { describe, expect, test } from "@odoo/hoot";
 import { animationFrame } from "@odoo/hoot-mock";
 import { click, queryAllTexts, queryText } from "@odoo/hoot-dom";
-import { makeDialogMockEnv, mockService, mountWithCleanup } from "@web/../tests/web_test_helpers";
+import {
+    makeDialogMockEnv,
+    mockService,
+    mountWithCleanup,
+    patchTranslations,
+} from "@web/../tests/web_test_helpers";
 
 // The error dialogs of core carry the Odoo wordmark in their titles and in the technical details;
 // viin_brand replaces it with "Viindoo" across the whole family.
 import {
     ClientErrorDialog,
     NetworkErrorDialog,
+    odooExceptionTitleMap,
     RedirectWarningDialog,
     RPCErrorDialog,
     WarningDialog,
@@ -149,4 +155,68 @@ test("ClientErrorDialog traceback names Viindoo in the sentences of the client e
     expect(tracebackText).toInclude("by the Viindoo framework");
     expect(tracebackText).toInclude("meddling with Viindoo");
     expect(tracebackText).not.toInclude("Odoo");
+});
+
+// Only the fallback title names the product: a title the server or the caller gave is kept.
+test("WarningDialog keeps the title the server gave it", async () => {
+    const exceptionName = "odoo.exceptions.UserError";
+    const env = await makeDialogMockEnv();
+    await mountWithCleanup(WarningDialog, {
+        env,
+        props: { exceptionName, message: "Something to know", close() {} },
+    });
+
+    expect("header .modal-title").toHaveText(odooExceptionTitleMap.get(exceptionName).toString());
+});
+
+test("WarningDialog keeps the title the caller gave it", async () => {
+    const env = await makeDialogMockEnv();
+    await mountWithCleanup(WarningDialog, {
+        env,
+        props: { title: "Caller title", message: "Something to know", close() {} },
+    });
+
+    expect("header .modal-title").toHaveText("Caller title");
+});
+
+test("RedirectWarningDialog keeps the sub type it was given as its title", async () => {
+    mockService("action", { doAction() {} });
+    const env = await makeDialogMockEnv();
+    await mountWithCleanup(RedirectWarningDialog, {
+        env,
+        props: {
+            subType: "my sub type",
+            data: { arguments: ["Something to know", "some_action_id", "Go there"] },
+            close() {},
+        },
+    });
+
+    expect("header .modal-title").toHaveText("My sub type");
+});
+
+// The titles follow the language of the user.
+test("the warning title is read in the language of the user", async () => {
+    patchTranslations({ viin_brand: { "Viindoo Warning": "Cảnh báo Viindoo" } });
+    const env = await makeDialogMockEnv();
+    await mountWithCleanup(WarningDialog, {
+        env,
+        props: { message: "Something to know", close() {} },
+    });
+
+    expect("header .modal-title").toHaveText("Cảnh báo Viindoo");
+});
+
+test("the server error title is read in the language of the user, with the Viindoo wordmark", async () => {
+    patchTranslations({ web: { "Odoo Server Error": "Lỗi máy chủ Odoo" } });
+    const env = await makeDialogMockEnv();
+    await mountWithCleanup(RPCErrorDialog, {
+        env,
+        props: { type: "server", message: "boom", name: "RPC_ERROR", traceback: "boom", close() {} },
+    });
+
+    await click("main button");
+    await animationFrame();
+
+    const [titleText] = queryAllTexts("main .clearfix p");
+    expect(titleText).toBe("Lỗi máy chủ Viindoo");
 });

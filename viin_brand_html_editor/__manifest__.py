@@ -25,7 +25,7 @@ Editions Supported
     'live_test_url': "https://v19demo-int.viindoo.com",
     'live_test_url_vi_VN': "https://v19demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
-    'category': 'Hidden',
+    'category': 'Productivity',
     'version': '0.1.2',
     'old_technical_name': 'viin_brand_web_editor',
     'depends': ['html_editor', 'web'],

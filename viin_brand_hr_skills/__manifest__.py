@@ -33,7 +33,7 @@ Module này sẽ thay đổi giao diện module Skills Management theo thương 
     'live_test_url': "https://v19demo-int.viindoo.com",
     'live_test_url_vi_VN': "https://v19demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
-    'category': 'Hidden',
+    'category': 'Human Resources/Employees',
     'version': '0.1.1',
 
     'depends': ['hr_skills'],

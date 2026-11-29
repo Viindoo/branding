@@ -40,7 +40,7 @@ Snailmail Letters bị ẩn và hàng đợi thư không được xử lý. Mô-
     'live_test_url_vi_VN': "https://v19demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Productivity/Discuss',
     'version': '0.1.2',
 
     'depends': ['snailmail', 'viin_brand'],
