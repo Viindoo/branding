@@ -38,7 +38,7 @@ Module này sẽ thay đổi giao diện module Mail Bot theo thương hiệu Vi
     'live_test_url': "https://v18demo-int.viindoo.com",
     'live_test_url_vi_VN': "https://v18demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
-    'category': 'Hidden',
+    'category': 'Productivity/Discuss',
     'version': '0.1.0',
 
     # any module necessary for this one to work correctly
