@@ -44,7 +44,7 @@ Mô-đun này thay đổi giao diện Dự án theo thương hiệu Viindoo: tou
     # 'demo_video_url_vi_VN': "https://www.youtube.com/watch?v=xa8pxRnZpWs",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Services/Project',
     'version': '0.1.0',
 
     'depends': ['project', 'viin_brand'],

@@ -15,7 +15,7 @@ Retired: the web branding lives in viin_brand. Updating viin_brand uninstalls th
     'live_test_url': "https://v19demo-int.viindoo.com",
     'live_test_url_vi_VN': "https://v19demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
-    'category': 'Hidden',
+    'category': 'Productivity',
     'version': '0.2.4',
     'depends': ['viin_brand'],
     'installable': True,

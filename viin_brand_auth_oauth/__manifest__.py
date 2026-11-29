@@ -38,7 +38,7 @@ Module này sẽ thay đổi giao diện module OAuth2 Authentication theo thư�
     'live_test_url_vi_VN': "https://v19demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Extra Tools',
     'version': '0.1.2',
 
     'depends': ['auth_oauth'],

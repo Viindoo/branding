@@ -42,7 +42,7 @@ hàng loạt nhắc tới Viindoo.
     # 'demo_video_url_vi_VN': "https://www.youtube.com/watch?v=xa8pxRnZpWs",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Human Resources/Time Off',
     'version': '0.1.0',
 
     'depends': ['hr_holidays', 'viin_brand'],

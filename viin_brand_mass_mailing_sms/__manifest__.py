@@ -38,7 +38,7 @@ Module này sẽ thay đổi giao diện các module SMS Marketing theo thương
     'live_test_url_vi_VN': "https://v19demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Marketing/Email Marketing',
     'version': '0.1.2',
 
     'depends': ['mass_mailing_sms'],

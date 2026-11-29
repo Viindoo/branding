@@ -20,7 +20,7 @@ class Website(models.Model):
                 return base64.b64encode(f.read())
         except (FileNotFoundError, OSError):
             _logger.warning("Brand favicon not found on the addons path; using core's default favicon")
-            return super()._default_favicon()
+            return self._default_favicon()
 
     # Core binds the default to the function object at class definition, so overriding
     # the method alone would never be picked up.

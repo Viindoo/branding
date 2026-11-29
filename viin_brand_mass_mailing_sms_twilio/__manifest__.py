@@ -44,7 +44,7 @@ dịch lỗi kèm cùng thông báo.
     # 'demo_video_url_vi_VN': "https://www.youtube.com/watch?v=xa8pxRnZpWs",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Marketing/Email Marketing',
     'version': '0.1',
 
     'depends': ['viin_brand_mass_mailing_sms', 'viin_brand_sms_twilio'],

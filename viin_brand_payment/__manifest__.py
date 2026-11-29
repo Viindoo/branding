@@ -43,7 +43,7 @@ khỏi danh sách Nhà cung cấp thanh toán.
     'live_test_url_vi_VN': "https://v19demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Accounting/Payment Providers',
     'version': '0.2.2',
 
     'depends': ['payment', 'viin_brand'],

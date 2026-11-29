@@ -38,7 +38,7 @@ Module này sẽ thay đổi giao diện các module Sales theo thương hiệu 
     'live_test_url_vi_VN': "https://v19demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Sales/Sales',
     'version': '0.1.1',
 
     'depends': ['sale_management'],

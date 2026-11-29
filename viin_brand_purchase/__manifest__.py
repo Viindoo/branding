@@ -38,7 +38,7 @@ Module này sẽ thay đổi giao diện các module Purchase theo thương hi�
     'live_test_url_vi_VN': "https://v19demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Supply Chain/Purchase',
     'version': '0.1.2',
 
     'depends': ['purchase'],

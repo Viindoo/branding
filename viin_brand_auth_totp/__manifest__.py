@@ -38,7 +38,7 @@ Module này sẽ thay đổi giao diện module Two-Factor Authentication theo t
     'live_test_url_vi_VN': "https://v19demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Extra Tools',
     'version': '0.1.1',
 
     'depends': ['auth_totp'],

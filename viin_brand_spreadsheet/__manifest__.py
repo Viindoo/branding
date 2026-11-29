@@ -38,7 +38,7 @@ mọi popover vẫn sáng như một tài liệu.
     'live_test_url_vi_VN': "https://v19demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Productivity/Dashboard',
     'version': '0.1.3',
 
     'depends': ['spreadsheet', 'viin_brand', 'viin_brand_mail'],
