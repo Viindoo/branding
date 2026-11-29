@@ -42,7 +42,7 @@ thị Viindoo ở chân thư.
     # 'demo_video_url_vi_VN': "https://www.youtube.com/watch?v=xa8pxRnZpWs",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Human Resources/Lunch',
     'version': '0.1.0',
 
     'depends': ['lunch'],
