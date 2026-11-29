@@ -39,7 +39,7 @@ mở ra chào mời ấn bản Enterprise. Giá trị đã lưu vẫn giữ hàn
     'live_test_url_vi_VN': "https://v19demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Sales/Point of Sale',
     'version': '0.1.2',
 
     'depends': ['viin_brand', 'viin_brand_pos', 'pos_self_order'],
