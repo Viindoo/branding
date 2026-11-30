@@ -36,7 +36,7 @@ Module cầu nối giữa ``viin_brand_mail`` và ``to_mail_notif_and_email``. C
     'live_test_url_vi_VN': "https://v19demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Productivity/Discuss',
     'version': '0.1.1',
 
     'depends': ['viin_brand_mail', 'to_mail_notif_and_email'],

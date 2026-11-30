@@ -28,7 +28,7 @@ Editions Supported
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Website/Website',
     'version': '0.1.5',
 
     # viin_brand owns the Apps action domain that data/ir_module_module_data.xml re-applies

@@ -89,7 +89,7 @@ Mô đun này thay thương hiệu Odoo của các mô đun base, web và base_s
     'live_test_url': "https://v20demo-int.viindoo.com",
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
-    'category': 'Hidden',
+    'category': 'Productivity',
     'version': '0.3.3',
     # 'web' is needed at load time: controllers/database.py and controllers/webmanifest.py subclass
     # the core controllers. 'base_setup' is the parent of views/res_config_settings_views.xml.
@@ -149,6 +149,7 @@ Mô đun này thay thương hiệu Odoo của các mô đun base, web và base_s
             ('after', 'web/static/src/scss/pre_variables.scss',
              'viin_brand/static/src/scss/frontend_primary.scss'),
             # Re-registers core's keys with `force`, so it must load after core's registration.
+            'viin_brand/static/src/core/errors/session_expired_notifications.js',
             'viin_brand/static/src/core/errors/error_notifications.js',
             # The scoped-app install page loads no backend bundle.
             'viin_brand/static/src/core/install_scoped_app/install_scoped_app.xml',
@@ -241,6 +242,10 @@ Mô đun này thay thương hiệu Odoo của các mô đun base, web và base_s
             'viin_brand/static/tests/colors_debrand.test.js',
             'viin_brand/static/tests/statusbar_steps.test.js',
             'viin_brand/static/tests/error_dialogs_debrand.test.js',
+            # Not error_notifications.js: loaded in the unit test bundle, it would turn the
+            # session expired errors of every other test into notifications.
+            'viin_brand/static/src/core/errors/session_expired_notifications.js',
+            'viin_brand/static/tests/session_expired_debrand.test.js',
             'viin_brand/static/tests/report_notification_debrand.test.js',
         ],
         'web.assets_tests': [

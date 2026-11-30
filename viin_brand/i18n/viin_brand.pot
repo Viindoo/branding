@@ -285,7 +285,7 @@ msgstr ""
 
 #. module: viin_brand
 #. odoo-javascript
-#: code:addons/viin_brand/static/src/core/errors/error_notifications.js:0
+#: code:addons/viin_brand/static/src/core/errors/session_expired_notifications.js:0
 msgid "Ok"
 msgstr ""
 
@@ -316,7 +316,7 @@ msgstr ""
 #. module: viin_brand
 #. odoo-javascript
 #: code:addons/viin_brand/static/src/core/errors/error_dialogs.xml:0
-#: code:addons/viin_brand/static/src/core/errors/error_notifications.js:0
+#: code:addons/viin_brand/static/src/core/errors/session_expired_notifications.js:0
 msgid "Session Expired"
 msgstr ""
 
@@ -440,7 +440,7 @@ msgstr ""
 #. module: viin_brand
 #. odoo-javascript
 #: code:addons/viin_brand/static/src/core/errors/error_dialogs.xml:0
-#: code:addons/viin_brand/static/src/core/errors/error_notifications.js:0
+#: code:addons/viin_brand/static/src/core/errors/session_expired_notifications.js:0
 msgid ""
 "Your Viindoo session expired. The current page is about to be refreshed."
 msgstr ""

@@ -35,7 +35,7 @@ Module này sẽ thay đổi giao diện module Hr Expense theo thương hiệu 
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Human Resources/Expenses',
     'version': '0.1.3',
 
     'depends': ['hr_expense'],

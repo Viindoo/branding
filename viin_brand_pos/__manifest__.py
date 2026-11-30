@@ -37,7 +37,7 @@ Module này sẽ thay đổi màu sắc của thanh điều hướng (navbar), c
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Sales/Point of Sale',
     'version': '0.1.3',
 
     'depends': ['viin_brand', 'point_of_sale'],

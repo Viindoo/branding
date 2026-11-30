@@ -35,7 +35,7 @@ Module này sẽ thay đổi giao diện các module Stock theo thương hiệu 
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Supply Chain/Inventory',
     'version': '0.1.3',
 
     # viin_brand: owns the hook that hides the Enterprise upsell of the settings

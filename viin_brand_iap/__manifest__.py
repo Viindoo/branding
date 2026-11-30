@@ -41,7 +41,7 @@ bị ẩn. Các dịch vụ nền miễn phí của Odoo vẫn hoạt động.
     # 'demo_video_url_vi_VN': "https://www.youtube.com/watch?v=xa8pxRnZpWs",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Extra Tools',
     'version': '0.1.0',
 
     'depends': ['iap_mail', 'viin_brand'],

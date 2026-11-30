@@ -48,7 +48,7 @@ Module này mang nhận diện Viindoo lên màn hình kiosk và các trang tự
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Sales/Point of Sale',
     'version': '0.1.2',
 
     'depends': ['viin_brand', 'viin_brand_pos', 'pos_self_order'],

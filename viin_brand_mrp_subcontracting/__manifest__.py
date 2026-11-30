@@ -39,7 +39,7 @@ Module này thương hiệu hóa hộp thoại, lỗi và tiêu đề trang củ
     # Categories can be used to filter modules in modules listing
     # Check https://github.com/odoo/odoo/blob/20.0/odoo/addons/base/data/ir_module_category_data.xml
     # for the full list
-    'category': 'Hidden',
+    'category': 'Supply Chain/Manufacturing',
     'version': '0.1',
 
     # any module necessary for this one to work correctly
@@ -52,6 +52,7 @@ Module này thương hiệu hóa hộp thoại, lỗi và tiêu đề trang củ
             'viin_brand/static/src/webclient/actions/action_dialog.js',
             'viin_brand/static/src/core/errors/error_dialogs.js',
             'viin_brand/static/src/core/errors/error_dialogs.xml',
+            'viin_brand/static/src/core/errors/session_expired_notifications.js',
             'viin_brand/static/src/core/errors/error_notifications.js',
             'viin_brand/static/src/core/barcode/barcode_video_scanner.js',
             'viin_brand/static/src/webclient/actions/reports/report_notification.js',

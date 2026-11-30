@@ -31,7 +31,7 @@ Module này sẽ thay đổi giao diện các module Portal theo thương hiệu
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Website/Website',
     'version': '0.1.2',
 
     'depends': ['portal', 'viin_brand'],

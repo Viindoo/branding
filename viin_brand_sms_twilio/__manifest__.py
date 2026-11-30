@@ -41,7 +41,7 @@ Viindoo thay vì Odoo.
     # 'demo_video_url_vi_VN': "https://www.youtube.com/watch?v=xa8pxRnZpWs",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Sales/Sales',
     'version': '0.1.0',
 
     'depends': ['sms_twilio'],

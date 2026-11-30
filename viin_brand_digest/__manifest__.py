@@ -35,7 +35,7 @@ Module này sẽ thay đổi giao diện module Digest theo thương hiệu Viin
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Marketing',
     'version': '0.1.2',
 
     'depends': ['digest', 'viin_brand'],

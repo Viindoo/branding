@@ -35,7 +35,7 @@ Module này sẽ thay đổi giao diện module Event Exhibitors theo thương h
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Marketing/Events',
     'version': '0.1.1',
 
     'depends': ['website_event_exhibitor', 'viin_brand'],

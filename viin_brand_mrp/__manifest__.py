@@ -35,7 +35,7 @@ Module này sẽ thay đổi giao diện các module Manufacturing theo thương
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Supply Chain/Manufacturing',
     'version': '0.1.3',
 
     'depends': ['mrp'],

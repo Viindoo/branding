@@ -39,7 +39,7 @@ tài liệu đều nhắc tới Viindoo.
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Human Resources/Attendances',
     'version': '0.1.0',
 
     'depends': ['hr_attendance', 'viin_brand'],
