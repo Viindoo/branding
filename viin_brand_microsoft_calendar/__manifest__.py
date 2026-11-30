@@ -34,7 +34,7 @@ Module này đặt thương hiệu Viindoo cho lựa chọn đặt lại tài kh
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Productivity',
     'version': '0.1',
 
     'depends': ['microsoft_calendar', 'viin_brand'],

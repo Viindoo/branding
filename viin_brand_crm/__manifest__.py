@@ -42,7 +42,7 @@ và mục Lead Sourcing của menu Generate; mục Mail plugins của menu này 
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Sales/CRM',
     'version': '0.1.4',
 
     # viin_brand: owns the hook that hides the upsell settings

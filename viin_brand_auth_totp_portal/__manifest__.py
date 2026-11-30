@@ -37,7 +37,7 @@ Module này sẽ thay đổi giao diện module TOTPortal theo thương hiệu V
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Extra Tools',
     'version': '0.1.2',
 
     'depends': ['auth_totp_portal'],

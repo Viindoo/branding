@@ -2,7 +2,7 @@ import base64
 
 from lxml import html
 
-from odoo.tests.common import tagged
+from odoo.tests.common import HttpCase, tagged
 from odoo.tools import file_open, file_path
 
 from odoo.addons.web.tests.test_webmanifest import WebManifestRoutesTest
@@ -10,9 +10,9 @@ from odoo.addons.web.tests.test_webmanifest import WebManifestRoutesTest
 try:
     # Imported defensively so a missing constant fails these tests crisply instead of breaking
     # collection of the tests package.
-    from ..controllers.webmanifest import VIINDOO_THEME_COLOR
+    from ..controllers.webmanifest import VIINDOO_BRAND_COLOR, VIINDOO_THEME_COLOR
 except ImportError:
-    VIINDOO_THEME_COLOR = None
+    VIINDOO_BRAND_COLOR = VIINDOO_THEME_COLOR = None
 
 # Filename stem shared by every core Odoo PWA mascot asset (web/static/img/odoo-icon-192x192.png,
 # -512x512.png, odoo-icon-ios.png); asserting on the stem catches any of them leaking.
@@ -281,3 +281,25 @@ class BrandWebManifestRoutesTest(WebManifestRoutesTest):
         colours = html.fromstring(response.content).xpath("//meta[@name='theme-color']/@content")
         self.assertEqual(len(colours), 1)
         self._assert_brand_color(colours[0], "web client theme-color meta")
+
+
+@tagged("-at_install", "post_install")
+class BrandOfflinePageTest(HttpCase):
+    """The module is loaded server wide, so /odoo/offline is mounted for every database, also
+    where the module is not installed and its template does not exist."""
+
+    def test_offline_page_branded_where_installed(self):
+        response = self.url_open("/odoo/offline")
+        self.assertEqual(response.status_code, 200)
+        # The brand colour is in the style of the Viindoo page only, core's page does not carry it.
+        self.assertIsNotNone(VIINDOO_BRAND_COLOR)
+        self.assertIn(VIINDOO_BRAND_COLOR.lower(), response.text.lower())
+
+    def test_offline_page_served_where_module_is_not_installed(self):
+        """Removing the module's template inside the test transaction (rolled back with it) is
+        the state of a database without the module, while the server still routes the request
+        through the module's controller."""
+        self.env.ref("viin_brand.webclient_offline").unlink()
+        with self.assertNoLogs("odoo.http", level="WARNING"):
+            response = self.url_open("/odoo/offline")
+        self.assertEqual(response.status_code, 200)

@@ -35,7 +35,7 @@ Module này sẽ thay đổi giao diện module Invoicing theo thương hiệu V
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Accounting/Accounting',
     'version': '0.1.2',
 
     'depends': ['account', 'viin_brand', 'viin_brand_digest'],

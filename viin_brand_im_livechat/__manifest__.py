@@ -28,7 +28,7 @@ Editions Supported
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Website/Live Chat',
     'version': '0.1.2',
 
     'depends': ['im_livechat', 'viin_brand', 'viin_brand_mail'],

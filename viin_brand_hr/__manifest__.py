@@ -35,7 +35,7 @@ Module này sẽ thay đổi giao diện module Employees theo thương hiệu V
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Human Resources/Employees',
     'version': '0.1.2',
 
     'depends': ['hr', 'viin_brand'],

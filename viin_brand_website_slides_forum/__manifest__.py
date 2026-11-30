@@ -39,7 +39,7 @@ diễn đàn khóa học này hiển thị FAQ của Viindoo, không phải FAQ 
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Website/eLearning',
     'version': '0.1.1',
 
     'depends': ['website_slides_forum', 'viin_brand_website_forum'],

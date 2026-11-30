@@ -35,7 +35,7 @@ Module này sẽ thay đổi giao diện module Link Tracker theo thương hiệ
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Website/Website',
     'version': '0.1.1',
 
     'depends': ['website_links'],

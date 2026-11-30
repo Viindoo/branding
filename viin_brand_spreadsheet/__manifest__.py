@@ -40,7 +40,7 @@ thoại, ví dụ trong ô liên kết, thông báo lỗi) đều là Viindoo.
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Productivity/Dashboard',
     'version': '0.1.3',
 
     'depends': ['spreadsheet', 'viin_brand', 'viin_brand_mail'],

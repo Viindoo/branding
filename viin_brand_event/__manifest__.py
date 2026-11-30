@@ -34,7 +34,7 @@ Module này đặt thương hiệu Viindoo cho các giai đoạn, gợi ý trư�
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Marketing/Events',
     'version': '0.1',
 
     'depends': ['event', 'viin_brand'],

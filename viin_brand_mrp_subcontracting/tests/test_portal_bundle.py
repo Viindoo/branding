@@ -9,6 +9,7 @@ BRAND_FILES = [
     'viin_brand/static/src/webclient/actions/action_dialog.js',
     'viin_brand/static/src/core/errors/error_dialogs.js',
     'viin_brand/static/src/core/errors/error_dialogs.xml',
+    'viin_brand/static/src/core/errors/session_expired_notifications.js',
     'viin_brand/static/src/core/errors/error_notifications.js',
     'viin_brand/static/src/core/barcode/barcode_video_scanner.js',
     'viin_brand/static/src/webclient/actions/reports/report_notification.js',
@@ -38,3 +39,16 @@ class TestSubcontractingPortalBundle(TransactionCase):
         for brand_file in BRAND_FILES:
             with self.subTest(file=brand_file):
                 self.assertIn(brand_file, js)
+
+    def test_portal_bundle_defines_every_module_the_brand_files_import(self):
+        bundle = self.env['ir.qweb']._get_asset_bundle(BUNDLE, css=False, js=True)
+        js = (bundle.js().raw or b'').decode('utf-8', 'replace')
+        definitions = re.findall(r'odoo\.define\(([\'"])([^\'"]+)\1,\s*\[([^\]]*)\]', js)
+        defined = {name for _quote, name, _deps in definitions}
+        brand_imports = {
+            dependency
+            for _quote, name, deps in definitions if name.startswith('@viin_brand/')
+            for dependency in re.findall(r'[\'"]([^\'"]+)[\'"]', deps)
+        }
+        self.assertTrue(brand_imports)
+        self.assertFalse(brand_imports - defined, brand_imports - defined)

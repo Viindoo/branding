@@ -33,7 +33,7 @@ Module này sẽ thay đổi giao diện module Fleet theo thương hiệu Viind
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Human Resources/Fleet',
     'version': '0.1.2',
 
     'depends': ['fleet'],

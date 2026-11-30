@@ -37,7 +37,7 @@ Mô-đun này thay đổi giao diện Dự án theo thương hiệu Viindoo: tou
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
 
-    'category': 'Hidden',
+    'category': 'Services/Project',
     'version': '0.1.0',
 
     'depends': ['project', 'viin_brand'],
