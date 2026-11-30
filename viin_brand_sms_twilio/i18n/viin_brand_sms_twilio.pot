@@ -35,7 +35,6 @@ msgid ""
 "1. Community Edition\n"
 "2. Enterprise Edition\n"
 "\n"
-"    "
 msgstr ""
 
 #. module: viin_brand_sms_twilio
