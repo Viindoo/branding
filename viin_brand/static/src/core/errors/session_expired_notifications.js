@@ -17,9 +17,8 @@ export function addSessionExpiredNotifications(notifications) {
         message: _t("Your Viindoo session expired. The current page is about to be refreshed."),
         buttons: [
             {
-                text: _t("Ok"),
-                click: () => window.location.reload(true),
-                close: true,
+                name: _t("Ok"),
+                onClick: () => window.location.reload(true),
             },
         ],
     };

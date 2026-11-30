@@ -1,11 +1,15 @@
 import { describe, expect, test } from "@odoo/hoot";
-import { queryText } from "@odoo/hoot-dom";
+import { queryAllTexts, queryText } from "@odoo/hoot-dom";
+import { animationFrame } from "@odoo/hoot-mock";
 import {
     assignDialogTestEnv,
+    getService,
+    makeTestApp,
     mountWithCleanup,
     patchTranslations,
 } from "@web/../tests/web_test_helpers";
-import { Registry } from "@web/core/registry";
+import { NotificationPlugin } from "@web/core/notifications/notification_plugin";
+import { Registry, registry } from "@web/core/registry";
 import { SessionExpiredDialog } from "@web/core/errors/error_dialogs";
 import {
     addSessionExpiredNotifications,
@@ -54,7 +58,7 @@ for (const exceptionName of SESSION_EXPIRED_EXCEPTIONS) {
         expect(notification.title.toString()).toBe("Session Expired");
         expect(notification.message.toString()).toInclude("Viindoo");
         expect(notification.message.toString()).not.toInclude("Odoo");
-        expect(notification.buttons.map((button) => button.text.toString())).toEqual(["Ok"]);
+        expect(notification.buttons.map((button) => button.name.toString())).toEqual(["Ok"]);
     });
 }
 
@@ -68,3 +72,29 @@ test("the other public notifications keep their own title and message", () => {
         message: "The operation was interrupted.",
     });
 });
+
+// The error handler of the web client hands the registered entry to the notification plugin as
+// `notification.add(entry.message, entry)`, and the plugin validates the options (buttons carry a
+// `name` and an `onClick`). The entry is checked through that same call, on the real plugin.
+for (const exceptionName of SESSION_EXPIRED_EXCEPTIONS) {
+    test(`the public notification of ${exceptionName} renders with its title, message and Ok button`, async () => {
+        patchTranslations({ viin_brand: { "Session Expired": "Phiên đăng nhập hết hạn" } });
+        await makeTestApp();
+        const { Component: NotificationContainer, props } = registry
+            .category("main_components")
+            .get("NotificationContainer");
+        await mountWithCleanup(NotificationContainer, { props, noMainContainer: true });
+        const notifications = registry.category("error_notifications");
+        addSessionExpiredNotifications(notifications);
+        const entry = notifications.get(exceptionName);
+
+        getService(NotificationPlugin).add(entry.message, entry);
+        await animationFrame();
+
+        expect(".o_notification").toHaveCount(1);
+        expect(queryText(".o_notification_content")).toMatch(
+            /^Phiên đăng nhập hết hạn\. .*Viindoo/
+        );
+        expect(queryAllTexts(".o_notification_buttons button")).toEqual(["Ok"]);
+    });
+}
