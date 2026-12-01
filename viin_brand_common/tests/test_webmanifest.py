@@ -1,5 +1,5 @@
 from odoo.addons.web.tests.test_webmanifest import WebManifestRoutesTest
-from odoo.tests.common import tagged
+from odoo.tests.common import HttpCase, tagged
 
 
 @tagged("-at_install", "post_install")
@@ -69,3 +69,24 @@ class BrandWebManifestRoutesTest(WebManifestRoutesTest):
             '<link rel="apple-touch-icon" href="/viin_brand_common/static/img/viindoo-icon-ios.png"/>', document.text,
             "Icon for iOS is present in the head of the document.",
         )
+
+
+@tagged("-at_install", "post_install")
+class TestBrandOfflinePage(HttpCase):
+    """
+    The module can be loaded server-wide while a database does not have it installed. The
+    offline route must then serve core's page instead of failing.
+    """
+
+    def test_offline_page_is_branded_when_module_installed(self):
+        response = self.url_open("/odoo/offline")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('alt="Viindoo logo"', response.text)
+
+    def test_offline_page_falls_back_to_core_when_module_not_installed(self):
+        # A database without the module has no such template.
+        self.env.ref("viin_brand_common.webclient_offline").unlink()
+        response = self.url_open("/odoo/offline")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('alt="Odoo logo"', response.text)
+        self.assertNotIn('alt="Viindoo logo"', response.text)

@@ -51,7 +51,14 @@ class BrandWebManifest(WebManifest):
 
     @http.route()
     def offline(self):
-        """ Returns the offline page delivered by the service worker """
+        """ Returns the offline page delivered by the service worker
+
+        This controller is registered whenever the module is loaded server-wide, including
+        for databases where the module is not installed and its template does not exist:
+        those databases get core's offline page.
+        """
+        if not request.env.ref('viin_brand_common.webclient_offline', raise_if_not_found=False):
+            return super().offline()
         return request.render('viin_brand_common.webclient_offline', {
             'viindoo_icon': base64.b64encode(file_open(self._viindoo_icon_path(), 'rb').read())
         })
