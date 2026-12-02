@@ -90,24 +90,36 @@ ALL_BRAND_ASSET_PATHS = CORE_PATCH_FILES + (EMOJI_PICKER_FILE,)
 # Every bundle below except web.assets_backend is owned by a module that
 # installs strictly AFTER viin_brand_common (auto_install: ['web']), which is
 # why this whole class must run post_install (see the class docstring).
+#
+# web.assets_frontend is owned by web itself, so it exists on every database -
+# including one where viin_brand_common is the only application installed -
+# and it is the public pages' bundle: the brand assets never belong there
+# either. It keeps the leak checks below meaningful when none of the optional
+# modules above is installed.
 NON_WEBCLIENT_BUNDLES = (
+    ("web.assets_frontend", "web"),
     ("point_of_sale.base_app", "point_of_sale"),
     ("mail.assets_public", "mail"),
     ("im_livechat.assets_embed_external", "im_livechat"),
     ("hr_attendance.assets_public_attendance", "hr_attendance"),
 )
 
-# The two non-webclient bundles this module's OWN manifest deliberately
-# extends with emoji_picker.scss (__manifest__.py:148-153) - it belongs here
-# too, on purpose, and must stay even after the glob is gone.
+# The non-webclient bundles that carry emoji_picker.scss on purpose, each with
+# the module whose installation brings it there. This module's OWN manifest
+# extends mail.assets_public and im_livechat.assets_embed_core with it; the
+# second reaches im_livechat.assets_embed_external and, because im_livechat
+# ('include')-s im_livechat.assets_embed_core into web.assets_frontend (the
+# livechat button of the public pages), web.assets_frontend as well.
 EMOJI_PICKER_INTENTIONAL_BUNDLES = (
     ("mail.assets_public", "mail"),
     ("im_livechat.assets_embed_external", "im_livechat"),
+    ("web.assets_frontend", "im_livechat"),
 )
 
-# NON_WEBCLIENT_BUNDLES minus the two above: bundles with NO explicit
+# NON_WEBCLIENT_BUNDLES minus the entries above: bundles with NO explicit
 # viin_brand_common declaration for emoji_picker.scss, so its presence there
-# can only be the glob leak.
+# can only be the glob leak. web.assets_frontend stays here for the databases
+# without im_livechat; the test drops it when im_livechat is installed.
 EMOJI_PICKER_UNDECLARED_BUNDLES = tuple(
     entry for entry in NON_WEBCLIENT_BUNDLES if entry not in EMOJI_PICKER_INTENTIONAL_BUNDLES
 )
@@ -141,9 +153,11 @@ class TestBrandAssetsOutOfPublicBundles(HttpCase):
       declares them anywhere else on purpose.
     * EMOJI_PICKER_FILE also reaches web.assets_backend, but ADDITIONALLY
       reaches mail.assets_public and im_livechat.assets_embed_external on
-      purpose (__manifest__.py:148-153, independent of the glob). Only its
-      presence in PoS or the attendance kiosk - which have no such
-      declaration - is the bug.
+      purpose (__manifest__.py:148-153, independent of the glob), and through
+      the livechat embed web.assets_frontend when im_livechat is installed.
+      Only its presence in PoS, the attendance kiosk or the public pages of a
+      database without livechat - which have no such declaration - is the
+      bug.
 
     Encoding the wider "no brand asset anywhere but the webclient" rule
     would leave test_emoji_picker_is_absent_from_bundles_with_no_explicit_declaration
@@ -218,18 +232,18 @@ class TestBrandAssetsOutOfPublicBundles(HttpCase):
             NON_WEBCLIENT_BUNDLES,
             assert_core_patch_absent,
             "core-patch absence",
-            "none of point_of_sale/mail/im_livechat/hr_attendance is "
-            "installed on this database, so the core-patch leak check "
-            "verified nothing. At least one must be installed for this "
-            "guard to mean anything.",
+            "no non-webclient bundle could be resolved on this database, "
+            "so the core-patch leak check verified nothing.",
         )
 
     def test_emoji_picker_is_absent_from_bundles_with_no_explicit_declaration(self):
-        """emoji_picker.scss may reach mail.assets_public and
-        im_livechat.assets_embed_external on purpose (see
-        EMOJI_PICKER_INTENTIONAL_BUNDLES / the class docstring), but this
-        module declares NO such entry for PoS or the attendance kiosk -
-        presence there is still the same glob leak as the core-patch files.
+        """emoji_picker.scss may reach mail.assets_public,
+        im_livechat.assets_embed_external and - with im_livechat installed -
+        web.assets_frontend on purpose (see EMOJI_PICKER_INTENTIONAL_BUNDLES /
+        the class docstring), but this module declares NO such entry for PoS,
+        the attendance kiosk or the public pages of a database without
+        livechat - presence there is still the same glob leak as the
+        core-patch files.
         """
 
         def assert_emoji_picker_absent(paths, bundle, owning_module):
@@ -243,13 +257,22 @@ class TestBrandAssetsOutOfPublicBundles(HttpCase):
                 % (bundle, owning_module, EMOJI_PICKER_FILE, bundle),
             )
 
+        # A bundle that carries the picker on purpose once its carrier module is
+        # installed (web.assets_frontend with im_livechat) is no longer undeclared.
+        installed = self._installed(module for _bundle, module in EMOJI_PICKER_INTENTIONAL_BUNDLES)
+        declared = {bundle for bundle, module in EMOJI_PICKER_INTENTIONAL_BUNDLES if module in installed}
+        bundles = tuple(entry for entry in EMOJI_PICKER_UNDECLARED_BUNDLES if entry[0] not in declared)
+        if not self._installed(module for _bundle, module in bundles):
+            self.skipTest(
+                "every non-webclient bundle of this database carries emoji_picker.scss on "
+                "purpose, so none is left where its presence would be a leak"
+            )
         self._check_installed_bundles(
-            EMOJI_PICKER_UNDECLARED_BUNDLES,
+            bundles,
             assert_emoji_picker_absent,
             "emoji_picker undeclared-bundle absence",
-            "neither point_of_sale nor hr_attendance is installed on this "
-            "database, so the emoji_picker leak check verified nothing. At "
-            "least one must be installed for this guard to mean anything.",
+            "no undeclared bundle could be resolved on this database, so "
+            "the emoji_picker leak check verified nothing.",
         )
 
     def test_emoji_picker_intentionally_still_reaches_mail_and_livechat_embed(self):
