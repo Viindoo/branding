@@ -11,11 +11,8 @@
 			<xpath expr="//page[@name='operators']/p[last()]" position="after">
 				<p>Operators that do not show any activity In Viindoo for more than 30 minutes will be considered as disconnected.</p>
 			</xpath>
-			<xpath expr="//page[@name='configuration_widget']/div/p[last()]" position="attributes">
-				<attribute name="invisible">1</attribute>
-			</xpath>
-			<xpath expr="//page[@name='configuration_widget']/div/p[last()]" position="after">
-				<p>For websites built with the Viindoo CMS, go to Website > Configuration > Settings and select the Website Live Chat Channel you want to add to your website.</p>
+			<xpath expr="//page[@name='configuration_widget']//separator[1]" position="attributes">
+				<attribute name="string">FOR WEBSITES BUILT WITH VIINDOO</attribute>
 			</xpath>
 	    </field>
 	</record>
