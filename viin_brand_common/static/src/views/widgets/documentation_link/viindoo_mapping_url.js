@@ -60,7 +60,7 @@ export const ODOO_VIINDOO_DOCUMENTATION_MAPPING = {
     "https://www.odoo.com/documentation/18.0/applications/general/auth/ldap.html":
         "https://viindoo.com/documentation/15.0/applications/getting-started/external-apps-integration/ldap.html?highlight=ldap",
     "https://www.odoo.com/documentation/18.0/applications/websites/website/optimize/unsplash.html":
-        "https://viindoo.com/documentation/17.0/applications/websites/website/optimize/how-to-intergrate-with-free-image-library-at-unsplash.html",
+        "https://viindoo.com/documentation/18.0/applications/websites/website/optimize/how-to-intergrate-with-free-image-library-at-unsplash.html",
     /* base_vat */
     "https://www.odoo.com/documentation/18.0/applications/finance/accounting/taxation/taxes/vat_validation.html":
         "",
@@ -176,11 +176,13 @@ export const ODOO_VIINDOO_DOCUMENTATION_MAPPING = {
         "https://viindoo.com/documentation/17.0/applications/finance/accounting-and-invoicing/inventory/accounting-for-landed-cost.html",
     /* web_unsplash */
     "https://www.odoo.com/documentation/18.0/applications/websites/website/optimize/unsplash.html#generate-an-unsplash-access-key":
-        "https://viindoo.com/documentation/17.0/applications/websites/website/optimize/how-to-intergrate-with-free-image-library-at-unsplash.html",
+        "https://viindoo.com/documentation/18.0/applications/websites/website/optimize/how-to-intergrate-with-free-image-library-at-unsplash.html",
     /* website */
     "https://www.odoo.com/documentation/18.0/applications/websites/website/configuration/cookies_bar.html":
         "",
     "https://www.odoo.com/documentation/18.0/applications/websites/website/reporting/analytics.html#analytics-google-analytics":
-        "https://viindoo.com/documentation/16.0/applications/websites/website/optimize/how-to-track-your-website-s-traffic-in-google-analytics.html",
+        "https://viindoo.com/documentation/18.0/applications/websites/website/optimize/how-to-track-your-website-s-traffic-in-google-analytics.html",
+    "https://www.odoo.com/documentation/18.0/applications/websites/website/reporting/analytics.html#analytics-plausible":
+        "https://viindoo.com/documentation/18.0/applications/websites/website/optimize/how-to-track-your-website-s-traffic-with-plausible.html",
     /* website_sale */
 };
