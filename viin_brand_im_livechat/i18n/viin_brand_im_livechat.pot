@@ -37,10 +37,7 @@ msgstr ""
 
 #. module: viin_brand_im_livechat
 #: model_terms:ir.ui.view,arch_db:viin_brand_im_livechat.im_livechat_channel_view_form
-msgid ""
-"For websites built with the Viindoo CMS, go to Website &gt; Configuration "
-"&gt; Settings and select the Website Live Chat Channel you want to add to "
-"your website."
+msgid "FOR WEBSITES BUILT WITH VIINDOO"
 msgstr ""
 
 #. module: viin_brand_im_livechat

@@ -1,4 +1,7 @@
-//Replace Odoo logo by branding Logo
-.o_configurator_odoo_logo {
-	--configurator-logo: url('/viin_brand/static/img/Viindoo-logo.svg')
+// Replace the Odoo logo by the brand logo.
+// The configurator screens and the loader shown while the website is built ("Building your
+// website", "Finalizing") each read the logo from --configurator-logo on their own element.
+.o_configurator_odoo_logo,
+.o_website_loader_odoo_logo {
+	--configurator-logo: url('/viin_brand/static/img/Viindoo-logo.svg');
 }

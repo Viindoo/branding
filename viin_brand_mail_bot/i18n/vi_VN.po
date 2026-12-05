@@ -33,6 +33,12 @@ msgstr ""
 
 #. module: viin_brand_mail_bot
 #. odoo-python
+#: code:addons/viin_brand_mail_bot/models/res_user.py:0
+msgid "Hello,"
+msgstr "Xin chào,"
+
+#. module: viin_brand_mail_bot
+#. odoo-python
 #: code:addons/viin_brand_mail_bot/models/mail_bot.py:0
 msgid ""
 "I am a simple bot, but if that's a dog, he is the cutest 😊 "
@@ -62,6 +68,12 @@ msgstr ""
 "Xin lỗi, tôi không nghe thấy. Để thu hút sự chú ý của ai đó, <b>hãy ping "
 "họ</b>. Viết <span class=\"o_odoobot_command\">@ViindooBot</span> và chọn "
 "tôi."
+
+#. module: viin_brand_mail_bot
+#. odoo-python
+#: code:addons/viin_brand_mail_bot/models/res_user.py:0
+msgid "Try to send me an emoji"
+msgstr "Hãy thử gửi cho tôi một biểu tượng cảm xúc"
 
 #. module: viin_brand_mail_bot
 #. odoo-python
@@ -100,3 +112,13 @@ msgstr ""
 "Wow bạn thật tự nhiên!<br/>Ping ai đó với @username để thu hút sự chú ý của "
 "họ. <b>Hãy thử ping tôi bằng cách sử dụng</b> <span "
 "class=\"o_odoobot_command\">@ViindooBot</span> trong một câu."
+
+#. module: viin_brand_mail_bot
+#. odoo-python
+#: code:addons/viin_brand_mail_bot/models/res_user.py:0
+msgid ""
+"Viindoo's chat helps employees collaborate efficiently. "
+"I'm here to help you discover its features."
+msgstr ""
+"Ứng dụng trò chuyện của Viindoo giúp nhân viên cộng tác hiệu quả. Tôi ở đây để "
+"giúp bạn khám phá các tính năng của ứng dụng này."

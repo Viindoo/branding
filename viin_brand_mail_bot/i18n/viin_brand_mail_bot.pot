@@ -28,6 +28,12 @@ msgstr ""
 
 #. module: viin_brand_mail_bot
 #. odoo-python
+#: code:addons/viin_brand_mail_bot/models/res_user.py:0
+msgid "Hello,"
+msgstr ""
+
+#. module: viin_brand_mail_bot
+#. odoo-python
 #: code:addons/viin_brand_mail_bot/models/mail_bot.py:0
 msgid ""
 "I am a simple bot, but if that's a dog, he is the cutest 😊 "
@@ -48,6 +54,12 @@ msgstr ""
 msgid ""
 "Sorry, I am not listening. To get someone's attention, <b>ping him</b>. "
 "Write <span class=\"o_odoobot_command\">@ViindooBot</span> and select me."
+msgstr ""
+
+#. module: viin_brand_mail_bot
+#. odoo-python
+#: code:addons/viin_brand_mail_bot/models/res_user.py:0
+msgid "Try to send me an emoji"
 msgstr ""
 
 #. module: viin_brand_mail_bot
@@ -78,4 +90,12 @@ msgid ""
 "Wow you are a natural!<br/>Ping someone with @username to grab their "
 "attention. <b>Try to ping me using</b> <span "
 "class=\"o_odoobot_command\">@ViindooBot</span> in a sentence."
+msgstr ""
+
+#. module: viin_brand_mail_bot
+#. odoo-python
+#: code:addons/viin_brand_mail_bot/models/res_user.py:0
+msgid ""
+"Viindoo's chat helps employees collaborate efficiently. "
+"I'm here to help you discover its features."
 msgstr ""
