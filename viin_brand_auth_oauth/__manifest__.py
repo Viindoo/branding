@@ -36,7 +36,7 @@ Module này sẽ thay đổi giao diện module OAuth2 Authentication theo thư�
     'support': "apps.support@viindoo.com",
 
     'category': 'Extra Tools',
-    'version': '0.1.2',
+    'version': '0.1.3',
 
     'depends': ['auth_oauth'],
 

@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- The provider is deleted only when core's record exists: a missing xml id logs a warning -->
-    <delete
-        model="auth.oauth.provider"
-        search="[('id', 'in', obj().env['ir.model.data'].search([('module', '=', 'auth_oauth'), ('name', '=', 'provider_openerp')]).mapped('res_id'))]"/>
+    <!-- Odoo.com Accounts is a sign-in provider like Google or Facebook: it stays, off until an administrator allows it -->
+    <data noupdate="1">
+        <function model="auth.oauth.provider" name="write">
+            <value eval="[ref('auth_oauth.provider_openerp')]"/>
+            <value eval="{'enabled': False}"/>
+        </function>
+    </data>
 </odoo>

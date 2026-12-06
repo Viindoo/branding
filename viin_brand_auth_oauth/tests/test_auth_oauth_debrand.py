@@ -1,53 +1,38 @@
-from odoo.tests.common import TransactionCase, tagged
+from odoo.tests.common import HttpCase, TransactionCase, tagged
 from odoo.tools import convert_file
 
 
 @tagged("post_install", "-at_install")
-class TestAuthOauthDebrand(TransactionCase):
-    """The provider record of the Odoo.com accounts is removed.
+class TestAuthOauthOdooProvider(TransactionCase):
+    """The Odoo.com Accounts provider is a sign-in provider like Google or Facebook.
 
-    Core ships it enabled and names it after the Odoo.com accounts; it would otherwise stay listed
-    in Settings > Users & Companies > OAuth Providers and offered as a login button.
+    Its record stays, so core and whatever relies on it keep working; it is off until an
+    administrator allows it in Settings > Users & Companies > OAuth Providers.
     """
 
-    def test_odoo_accounts_provider_is_removed(self):
-        self.assertFalse(
-            self.env.ref("auth_oauth.provider_openerp", raise_if_not_found=False),
-            "the 'Odoo.com Accounts' provider record must not exist",
-        )
+    def test_the_odoo_accounts_provider_is_kept_and_off(self):
+        provider = self.env.ref("auth_oauth.provider_openerp", raise_if_not_found=False)
+        self.assertTrue(provider, "the 'Odoo.com Accounts' provider record must stay")
+        self.assertFalse(provider.enabled, "the 'Odoo.com Accounts' provider must be off by default")
 
-    def test_no_provider_is_named_after_odoo(self):
-        providers = self.env["auth.oauth.provider"].with_context(active_test=False).search([])
-        for provider in providers:
-            self.assertNotIn("odoo", (provider.name or "").lower())
-            self.assertNotIn("odoo.com", (provider.auth_endpoint or "").lower())
-            self.assertNotIn("odoo.com", (provider.validation_endpoint or "").lower())
+    def test_an_administrator_choice_survives_a_module_update(self):
+        provider = self.env.ref("auth_oauth.provider_openerp")
+        provider.enabled = True
 
-    def _load_data(self):
         convert_file(self.env, "viin_brand_auth_oauth", "data/auth_oauth_data.xml", None, mode="update")
 
-    def test_loading_the_data_again_logs_no_warning(self):
-        with self.assertNoLogs("odoo.tools.convert", "WARNING"):
-            self._load_data()
+        self.assertTrue(provider.enabled, "updating the module must not turn off a provider an administrator allowed")
 
-    def test_a_provider_core_recreates_is_removed_and_its_users_lose_the_reference(self):
-        provider = self.env["auth.oauth.provider"].create({
-            "name": "Core provider",
-            "body": "Log in with the provider",
-            "client_id": "client",
-            "auth_endpoint": "https://provider.example.com/auth",
-            "validation_endpoint": "https://provider.example.com/validate",
-        })
-        self.env["ir.model.data"].create({
-            "module": "auth_oauth", "name": "provider_openerp", "model": "auth.oauth.provider", "res_id": provider.id,
-        })
-        user = self.env["res.users"].create({
-            "name": "Oauth user", "login": "oauth_user_login", "oauth_provider_id": provider.id, "oauth_uid": "uid1",
-        })
-        provider_id = provider.id
 
-        with self.assertNoLogs("odoo.tools.convert", "WARNING"):
-            self._load_data()
+@tagged("post_install", "-at_install")
+class TestAuthOauthOdooProviderLogin(HttpCase):
 
-        self.assertFalse(self.env["auth.oauth.provider"].browse(provider_id).exists())
-        self.assertFalse(user.oauth_provider_id)
+    def test_the_login_page_offers_no_odoo_accounts_button(self):
+        provider = self.env.ref("auth_oauth.provider_openerp")
+        response = self.url_open("/web/login")
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn(provider.body, response.text)
+
+        provider.enabled = True
+        response = self.url_open("/web/login")
+        self.assertIn(provider.body, response.text, "an allowed provider is offered on the login page")
