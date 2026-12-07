@@ -64,6 +64,9 @@ Editions Supported
             ('after', 'mail/static/src/core/public_web/discuss_sidebar.scss', 'viin_brand_mail/static/src/core/web/discuss_sidebar.scss'),
             ('after', 'mail/static/src/core/public_web/messaging_menu.scss', 'viin_brand_mail/static/src/core/web/messaging_menu.scss'),
             ('after', 'mail/static/src/discuss/core/public_web/discuss_sidebar_categories.scss', 'viin_brand_mail/static/src/discuss/core/web/discuss_sidebar_categories.scss'),
+            # Product name of the notification permission toasts and of the install request
+            ('after', 'mail/static/src/core/common/notification_permission_service.js', 'viin_brand_mail/static/src/core/common/notification_permission_service.js'),
+            ('after', 'mail/static/src/core/web/messaging_menu_patch.js', 'viin_brand_mail/static/src/core/web/messaging_menu_patch.js'),
         ],
         'mail.assets_public': [
             ('after', 'mail/static/src/core/common/chat_window.scss', 'viin_brand_mail/static/src/core/common/chat_window.scss'),
@@ -93,6 +96,8 @@ Editions Supported
             ('remove', 'viin_brand_mail/static/src/core/web/discuss_sidebar.scss'),
             ('remove', 'viin_brand_mail/static/src/core/web/messaging_menu.scss'),
             ('remove', 'viin_brand_mail/static/src/discuss/core/web/discuss_sidebar_categories.scss'),
+            ('remove', 'viin_brand_mail/static/src/core/common/notification_permission_service.js'),
+            ('remove', 'viin_brand_mail/static/src/core/web/messaging_menu_patch.js'),
         ],
         # web.tests_assets is the legacy QUnit page; it includes web.assets_backend the same way
         # web.assets_unit_tests_setup does, so it needs the identical remove list.
@@ -106,6 +111,8 @@ Editions Supported
             ('remove', 'viin_brand_mail/static/src/core/web/discuss_sidebar.scss'),
             ('remove', 'viin_brand_mail/static/src/core/web/messaging_menu.scss'),
             ('remove', 'viin_brand_mail/static/src/discuss/core/web/discuss_sidebar_categories.scss'),
+            ('remove', 'viin_brand_mail/static/src/core/common/notification_permission_service.js'),
+            ('remove', 'viin_brand_mail/static/src/core/web/messaging_menu_patch.js'),
         ],
     },
     'installable': True,
