@@ -15,6 +15,7 @@ from odoo.tests.common import TransactionCase, tagged
 
 from .test_brand_cascade_compile import (
     BACKEND_BUNDLE,
+    DARK_APP_BG,
     DARK_BODY_BG,
     DARK_BUNDLE,
     DARK_READABLE_TEXT,
@@ -472,3 +473,20 @@ class TestDarkGrayRampCompile(TransactionCase):
         self.assertGreaterEqual(round(_contrast_ratio(label, DARK_BODY_BG), 2), WCAG_AA_NORMAL_TEXT)
         self.assertEqual(label, DARK_READABLE_TEXT)
         self.assertIsNone(_last_value(self._css(BACKEND_BUNDLE), selector, "color"))
+
+    def test_card_and_toast_edges_are_visible_in_dark_and_core_translucent_in_light(self):
+        """`.card` and `.toast` draw their edge from `--border-color-translucent`.
+        In dark it is the opaque border rung of the kanban records (#25383C: 1.43:1 on the panel and
+        1.53:1 on the app band, where core's black at 17.5% reads 1.04:1); in light it stays core's
+        translucent black."""
+        dark = self._css(DARK_BUNDLE)
+        light = self._css(BACKEND_BUNDLE)
+        edge = _root_value(dark, "border-color-translucent")
+        self.assertIsNotNone(edge, "the dark bundle declares no :root --border-color-translucent.")
+        self.assertEqual(_normalize_colour(edge), "#25383c")
+        self.assertEqual(_normalize_colour(_root_value(dark, "border-color")), "#25383c")
+        self.assertGreaterEqual(round(_contrast_ratio("#25383c", DARK_BODY_BG), 2), 1.4)
+        self.assertGreaterEqual(round(_contrast_ratio("#25383c", DARK_APP_BG), 2), 1.5)
+        self.assertEqual(
+            _root_value(light, "border-color-translucent").replace(" ", ""), "rgba(0,0,0,0.175)"
+        )
