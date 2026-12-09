@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- 19.0's stock help of the employee list showcases other applications, Enterprise ones among them whose icons
+             this server does not have, and offers to load sample employees into the live database. -->
+        <record id="hr.open_view_employee_list_my" model="ir.actions.act_window">
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Add a new employee
+                </p><p>
+                    Quickly find all the information you need for your employees such as contact data, job position, availability, etc.
+                </p>
+            </field>
+        </record>
+    </data>
+</odoo>
