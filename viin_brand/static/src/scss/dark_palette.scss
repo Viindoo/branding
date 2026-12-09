@@ -74,6 +74,11 @@ $o-main-color-muted: $body-secondary-color;
 
 // Borders.
 $border-color: #25383C;
+// Bootstrap paints the edge of `.card` and `.toast` from `--border-color-translucent`, which core
+// compiles as black at 17.5% opacity: over the dark panel that is 1.04:1, an edge nobody sees. It
+// takes the same opaque rung as the kanban records' edge, so cards and toasts show the same quiet
+// outline. (Core already points the dropdown and popover edges at `$border-color`.)
+$border-color-translucent: $border-color;
 
 // Neutral control tier: the fill of a neutral pill control (`.btn-secondary`: the pager arrows, the
 // resting chatter "Log note" / "Activity" toggles, the control-panel custom buttons). Core keys
