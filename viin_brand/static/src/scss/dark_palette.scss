@@ -112,9 +112,9 @@ $input-placeholder-color: $o-gray-600;    // #8EA5A8 = 6.75:1 on the panel; the 
 // Selected / current-item tier. Light mode marks the selected row with an info-tinted band
 // (`$o-list-group-active-bg`, a pale blue about 1.11:1 from the white page): the hue, the bold
 // weight and the leading marker carry the meaning, never luminance. The dark arm keeps that
-// relationship with the info-tinted dark band that paints the selected list row (`.table-info`,
-// dark_secondary_surfaces.dark.scss), named here so it is declared once for both consumers. It is
-// 1.25:1 from the panel and carries $body-color at 12.68:1.
+// relationship with the info-tinted dark band that the cell rule of dark_secondary_surfaces.dark.scss
+// paints on the selected list row (`.table-info`), named here so it is declared once for both
+// consumers. It is 1.25:1 from the panel and carries $body-color at 12.68:1.
 $o-viin-dark-selection-bg: #123037;
 
 // The dark brand accent is the neutral muted tier: $o-brand-secondary itself is neutralised. Our own

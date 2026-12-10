@@ -27,3 +27,21 @@ $success-border-subtle: $success-border-subtle-dark;
 $info-border-subtle: $info-border-subtle-dark;
 $warning-border-subtle: $warning-border-subtle-dark;
 $danger-border-subtle: $danger-border-subtle-dark;
+
+// Bootstrap builds each `.table-*` variant from a light tint of its colour (`shift-color($X, -80%)`)
+// and picks near-black text for it with `color-contrast()`, so on a dark panel the variant is a light
+// band under dark text. A surface that drops the band and keeps the text (the project right panel's
+// `.o_rightpanel .table { --table-bg: transparent }`) reads dark text on the dark panel, and a list or
+// report table shows a light band. The variants take the dark `-bg-subtle` tiers declared above
+// instead, so `color-contrast()` picks light text and the variant sits on the dark panel in both
+// cases. `light` and `dark` keep core's scheme-invariant entries.
+$table-variants: (
+  "primary":    $primary-bg-subtle,
+  "secondary":  $secondary-bg-subtle,
+  "success":    $success-bg-subtle,
+  "info":       $info-bg-subtle,
+  "warning":    $warning-bg-subtle,
+  "danger":     $danger-bg-subtle,
+  "light":      $light,
+  "dark":       $dark,
+);

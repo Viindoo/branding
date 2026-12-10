@@ -107,8 +107,8 @@ DARK_SETTINGS_SIDEBAR = "#152225"     # settings tab sidebar (--settings__tab-bg
 DARK_SETTINGS_HEADER = "#1d2d31"      # settings section-header strip (--settings__title-bg) -> gray rung 200
 DARK_FACET_BAND = "#1d2d31"           # search-facet .bg-200 resting band -> gray rung 200
 DARK_TABLE_INFO_BAND = "#123037"      # selected .table-info row (--bs-table-bg) -> dark info tint
-# The light values Bootstrap's `.table-info` paints a selected-row cell with; the cell must resolve
-# to neither in dark.
+# The light values core's `.table-info` paints a selected-row cell with in the light bundle; the cell
+# must resolve to neither in dark.
 LIGHT_TABLE_INFO_BAND = "#ccebfa"     # core .table-info --bs-table-bg
 LIGHT_TABLE_INFO_ACCENT = "#c1deec"   # the light inset box-shadow accent overlay repainting the cell
 DARK_READABLE_TEXT = "#edf4f5"        # the dark body text ($body-color) that sits on these surfaces
@@ -2285,9 +2285,9 @@ class BrandCascadeCompileTest(TransactionCase):
         `.table > :not(caption) > * > *` as three inherited-token layers:
         `background-color: var(--bs-table-bg)`, an opaque inset overlay
         `box-shadow: inset 0 0 0 9999px var(--bs-table-bg-state, ...)` and
-        `color: var(--bs-table-color-state, ...)`. Core's `.table-info` fills them with a light info
-        tint (#CCEBFA band, #C1DEEC overlay, near-black text), so the module overrides the cell
-        itself in dark_secondary_surfaces.dark.scss and this guard resolves the cell's real layers.
+        `color: var(--bs-table-color-state, ...)`. The dark bundle's `.table-info` fills them with a
+        dark info tint, so the module overrides the cell itself with the selection tone in
+        dark_secondary_surfaces.dark.scss and this guard resolves the cell's real layers.
 
         One rule addressed by type covers every `td` of the selected row (data cells, record
         selector, trailing cell). WCAG is asserted on the light row text (AA) and the teal selection
