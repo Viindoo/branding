@@ -8,6 +8,7 @@ from . import test_bundle_compile
 from . import test_color_scheme_pref
 from . import test_core_message_debrand
 from . import test_dark_gray_ramp_compile
+from . import test_dark_table_variants_compile
 from . import test_database_manager_dbname_safety
 from . import test_db_manager_debrand
 from . import test_debrand_allowlist_sync
