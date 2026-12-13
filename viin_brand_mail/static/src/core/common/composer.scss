@@ -77,10 +77,12 @@ $o-viin-neutral-btn: map-get($o-btns-bs-override, "secondary") !default;
 // is untouched. Only the chatter is scoped: Discuss and chat windows are internal conversations.
 // The tint is mixed over the composer's own resting fill so text keeps AA contrast.
 $o-viin-composer-danger-wash: 8% !default;
-// The composer field's resting fill per scheme, the surface the wash is mixed over.
+// The composer field's resting fill per scheme, the surface the wash is mixed over: core's own
+// `--mail-Composer-bg` of the scheme (mail's composer.dark.scss in dark, the consumer's fallback in
+// light).
 $o-viin-composer-bg: if(
     $o-viin-dark-bundle,
-    mix($gray-100, $o-view-background-color),
+    mix($white, $o-webclient-background-color, 15%),
     $o-view-background-color
 ) !default;
 

@@ -1063,22 +1063,37 @@ class ContrastCompileHelpers:
         """The dark-bundle reading of :meth:`_root_token`."""
         return self._root_token(css, token, DARK_BUNDLE, label)
 
-    def _resolve_scheme_colour(self, css, value, bundle_name, label):
+    def _resolve_scheme_colour(self, css, value, bundle_name, label, subject=None):
         """Resolve a compiled colour that is a bare literal or a ``var(--token[, fallback])``.
 
-        A custom-property lookup is followed through core's :root emission (:meth:`_root_token`);
-        a literal is returned as-is.
+        A custom-property lookup reads first the token declared on ``subject`` itself, where core
+        scopes a component's own tokens (``.o-mail-MessagingMenu { --mail-MessagingMenu-bg }``),
+        then core's :root emission (:meth:`_root_token`); a literal is returned as-is.
 
+        :param subject: the selector of the element the colour is painted on, or None to read
+            :root only
         :return: ``(raw_value, rgb)``
         """
         match = _VAR_REF_RE.fullmatch(value.strip())
         if match:
-            value = self._root_token(css, match.group(1), bundle_name, label)
+            scoped = []
+            if subject:
+                scoped = _declared_values(
+                    _bodies_matching(
+                        css, lambda token: _selector_subject(token) == subject, ANY_ANCESTORS
+                    ),
+                    # Declared values are lower-cased (`_normalize_value`) while core names its
+                    # tokens in camel case.
+                    re.compile(_custom_property_re(match.group(1)).pattern, re.IGNORECASE),
+                )
+            value = scoped[-1] if scoped else self._root_token(
+                css, match.group(1), bundle_name, label
+            )
         return value, self._assert_rgb(value, label)
 
-    def _resolve_dark_colour(self, css, value, label):
+    def _resolve_dark_colour(self, css, value, label, subject=None):
         """The dark-bundle reading of :meth:`_resolve_scheme_colour`."""
-        return self._resolve_scheme_colour(css, value, DARK_BUNDLE, label)
+        return self._resolve_scheme_colour(css, value, DARK_BUNDLE, label, subject=subject)
 
     def _rendered_backdrop(self, css, chain, bundle_name, label, siblings=()):
         """Return the :class:`Backdrop` an element in ``chain`` is really read on.
@@ -2264,10 +2279,10 @@ class MailContrastCompileTest(ContrastCompileHelpers, TransactionCase):
     def test_dark_discuss_messaging_menu_surfaces_are_readable_dark_surfaces(self):
         """The messaging menu, in the Discuss sidebar and in the systray dropdown, is a dark surface.
 
-        Core fills the sidebar menu with `$o-view-background-color` and the dropdown panel from
-        `var(--mail-MessagingMenu-bg, ...)`, which its dark file sets to `$gray-100`. Each fill is
-        resolved through the compiled dark bundle and measured against the text of the menu
-        ($body-color) at the fixed AA threshold."""
+        Core fills both from `var(--mail-MessagingMenu-bg, ...)`: its dark files set the token on
+        the sidebar menu itself and on the dropdown panel. Each fill is resolved through the
+        compiled dark bundle and measured against the text of the menu ($body-color) at the fixed
+        AA threshold."""
         css = self._compiled_css(DARK_BUNDLE)
         text_rgb = self._dark_body_color_rgb(css, "dark messaging-menu text")
         surfaces = (
@@ -2290,7 +2305,9 @@ class MailContrastCompileTest(ContrastCompileHelpers, TransactionCase):
                     "the bundle, so an empty match means the dark bundle did not build."
                     % (selector, label, DARK_BUNDLE),
                 )
-                fill_value, fill_rgb = self._resolve_dark_colour(css, fills[-1], label)
+                fill_value, fill_rgb = self._resolve_dark_colour(
+                    css, fills[-1], label, subject=selector
+                )
                 ratio = _contrast_ratio(text_rgb, fill_rgb)
                 self.assertGreaterEqual(
                     ratio, WCAG_AA_NORMAL_TEXT,
@@ -2318,17 +2335,21 @@ class MailContrastCompileTest(ContrastCompileHelpers, TransactionCase):
     def test_dark_discuss_panel_seams_recede_instead_of_glaring(self):
         """Every Discuss panel edge must be a quiet dark divider, not a bright light-mode hairline.
 
-        Each panel carries Bootstrap's bare `.border` utility, which reads `--border-color`; the
-        dark gray ramp makes that token the dark border rung.
+        Each panel carries Bootstrap's bare `.border` utility, which reads `--border-color`; core
+        gives a panel its own `border-color` on top of it (`var(--mail-<Panel>-borderColor, ...)`,
+        set by its dark file), and that declaration wins where it exists.
 
-        Asserted as a band against the fill of the panel rather than a hex: perceptible
-        (`>= DISCUSS_SEAM_MIN_RATIO`) so the line exists, receding (`<= DISCUSS_SEAM_MAX_RATIO`) so
-        it never glares. Border and fill are both resolved through the compiled dark bundle."""
+        The line sits between the panel and the Discuss canvas the panel is laid on, so it reads
+        as a divider when it steps off either side. Asserted as a band rather than a hex: the
+        stronger of the two steps is perceptible (`>= DISCUSS_SEAM_MIN_RATIO`) so the line exists,
+        and receding (`<= DISCUSS_SEAM_MAX_RATIO`) so it never glares. Border, fill and canvas are
+        all resolved through the compiled dark bundle."""
         css = self._compiled_css(DARK_BUNDLE)
-        border_rgb = self._assert_rgb(
-            self._dark_root_token(css, "border-color", "dark Discuss panel border"),
-            "dark Discuss panel border",
-        )
+        utility_border = self._dark_root_token(css, "border-color", "dark Discuss panel border")
+        canvas_rgb = self._rendered_backdrop(
+            css, _element_chain(DISCUSS_ROOT_CLASSES, (WEBCLIENT_ANCESTORS,)), DARK_BUNDLE,
+            "dark Discuss canvas",
+        ).rgb
         for seam in DISCUSS_DARK_SEAMS:
             with self.subTest(seam=seam.label):
                 self._assert_core_source_contains(
@@ -2347,19 +2368,30 @@ class MailContrastCompileTest(ContrastCompileHelpers, TransactionCase):
                     "bundle, so an empty match means the dark bundle did not build."
                     % (seam.element_class, seam.label, DARK_BUNDLE),
                 )
-                _fill_value, fill_rgb = self._resolve_dark_colour(css, fills[-1], seam.label)
-                ratio = _contrast_ratio(border_rgb, fill_rgb)
+                _fill_value, fill_rgb = self._resolve_dark_colour(
+                    css, fills[-1], seam.label, subject=seam.element_class
+                )
+                borders = _declared_values(bodies, _BORDER_COLOR_RE)
+                _border_value, border_rgb = self._resolve_dark_colour(
+                    css, borders[-1] if borders else utility_border, seam.label,
+                    subject=seam.element_class,
+                )
+                ratio = max(
+                    _contrast_ratio(border_rgb, fill_rgb), _contrast_ratio(border_rgb, canvas_rgb)
+                )
                 self.assertGreaterEqual(
                     ratio, DISCUSS_SEAM_MIN_RATIO,
-                    "%s border resolved to rgb%r, only %.2f:1 against its panel - it has faded "
-                    "into the background instead of staying a perceptible divider (needs >= %.1f:1)."
-                    % (seam.label, border_rgb, ratio, DISCUSS_SEAM_MIN_RATIO),
+                    "%s border resolved to rgb%r, only %.2f:1 against its panel rgb%r or the "
+                    "canvas rgb%r - it has faded into the background instead of staying a "
+                    "perceptible divider (needs >= %.1f:1)."
+                    % (seam.label, border_rgb, ratio, fill_rgb, canvas_rgb, DISCUSS_SEAM_MIN_RATIO),
                 )
                 self.assertLessEqual(
                     ratio, DISCUSS_SEAM_MAX_RATIO,
-                    "%s border resolved to rgb%r, %.2f:1 against its panel - that is a glaring "
-                    "light-mode hairline, not a receding dark divider (needs <= %.1f:1)."
-                    % (seam.label, border_rgb, ratio, DISCUSS_SEAM_MAX_RATIO),
+                    "%s border resolved to rgb%r, %.2f:1 against its panel rgb%r or the canvas "
+                    "rgb%r - that is a glaring light-mode hairline, not a receding dark divider "
+                    "(needs <= %.1f:1)."
+                    % (seam.label, border_rgb, ratio, fill_rgb, canvas_rgb, DISCUSS_SEAM_MAX_RATIO),
                 )
 
     def test_dark_discuss_navbar_is_the_webclients_own_not_a_discuss_only_repaint(self):
