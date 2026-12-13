@@ -67,8 +67,8 @@ button.text-primary.active {
 //   - box-shadow paints an opaque `inset 0 0 0 9999px` OVERLAY reading the accent-token chain
 //     `--bs-table-bg-state` then `--bs-table-bg-type` then `--bs-table-accent-bg`;
 //   - color reads the `--bs-table-color-state` then `-type` then `--bs-table-color` chain.
-// Bootstrap's `.table-info` variant fills those tokens with a LIGHT info tint and `color-contrast()`
-// near-black text, none of which a gray rung reaches. The visible pixel comes from the CELL, so the
+// Bootstrap's `.table-info` variant fills those tokens with the dark info tint of
+// dark_theme_tints.scss, a tier no gray rung reaches. The visible pixel comes from the CELL, so the
 // override has to land ON THE CELL, besides the row tokens other consumers read.
 // The selection tone is $o-viin-dark-selection-bg (dark_palette.scss), the same token the list-group
 // active tier reads, so "the selected surface" is declared once.
