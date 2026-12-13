@@ -21,7 +21,7 @@ def _get_init_messaging_result_plus(self):
 
 def post_load():
     if tools.config.get('test_enable', False) and _get_init_messaging_result_original and TestDiscussFullPerformance:
-        TestDiscussFullPerformance._get_init_store_data_result = _get_init_messaging_result_plus
+        TestDiscussFullPerformance._get_init_messaging_result = _get_init_messaging_result_plus
 
 
 def post_init_hook(env):
