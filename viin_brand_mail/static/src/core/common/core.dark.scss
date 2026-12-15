@@ -1,0 +1,9 @@
+// The top bar is the brand's own in the dark scheme too, with white icons. Core's dark rule for the
+// Discuss button makes it solid white on hover, which hides its icon: it hovers with the same
+// translucent shade as in the light scheme (mail's core.scss).
+.o-mail-DiscussSystray-class {
+    &:hover,
+    &.show {
+        background-color: rgba(0, 0, 0, 0.075);
+    }
+}
