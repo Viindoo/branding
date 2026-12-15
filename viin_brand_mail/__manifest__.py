@@ -34,7 +34,7 @@ Editions Supported
     'live_test_url_vi_VN': "https://v18demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
     'category': 'Productivity/Discuss',
-    'version': '0.1.7',
+    'version': '0.1.8',
 
     # any module necessary for this one to work correctly
     'depends': ['mail', 'viin_brand_common'],
@@ -78,6 +78,10 @@ Editions Supported
             ('after', 'mail/static/src/core/common/im_status.scss', 'viin_brand_mail/static/src/core/common/im_status.scss'),
             ('after', 'mail/static/src/core/common/composer.scss', 'viin_brand_mail/static/src/core/common/composer.scss'),
         ],
+        # The dark scheme loads this bundle in place of the light one: web.assets_web_dark.
+        'web.assets_web_dark': [
+            ('after', 'mail/static/src/core/common/core.dark.scss', 'viin_brand_mail/static/src/core/common/core.dark.scss'),
+        ],
         # viin_brand_mail's own SCSS leaks into web.assets_unit_tests_setup / web.tests_assets via
         # web's ('include', 'web.assets_backend') (addons/web/__manifest__.py); each 'remove'
         # strips it back out of the two TEST-ONLY bundles so core's own mail/discuss Hoot/QUnit
@@ -113,6 +117,11 @@ Editions Supported
             ('remove', 'viin_brand_mail/static/src/discuss/core/web/discuss_sidebar_categories.scss'),
             ('remove', 'viin_brand_mail/static/src/core/common/notification_permission_service.js'),
             ('remove', 'viin_brand_mail/static/src/core/web/messaging_menu_patch.js'),
+        ],
+        # Explicit file list only: a glob over static/tests/** would put a test that cannot resolve
+        # its imports in the shared unit test bundle, which aborts the whole suite.
+        'web.assets_unit_tests': [
+            'viin_brand_mail/static/tests/discuss_systray_dark.test.js',
         ],
     },
     'installable': True,
