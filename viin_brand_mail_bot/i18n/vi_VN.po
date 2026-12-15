@@ -41,12 +41,12 @@ msgstr "Xin chào,"
 #: model:ir.model.fields,field_description:viin_brand_mail_bot.field_mail_bot__id
 #: model:ir.model.fields,field_description:viin_brand_mail_bot.field_res_users__id
 msgid "ID"
-msgstr "ID"
+msgstr ""
 
 #. module: viin_brand_mail_bot
 #: model:ir.model,name:viin_brand_mail_bot.model_mail_bot
 msgid "Mail Bot"
-msgstr "Mail Bot"
+msgstr ""
 
 #. module: viin_brand_mail_bot
 #. odoo-python

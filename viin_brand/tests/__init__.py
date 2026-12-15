@@ -15,6 +15,7 @@ from . import test_debrand_allowlist_sync
 from . import test_debrand_layout
 from . import test_debrand_mail_server
 from . import test_debrand_render
+from . import test_documentation_links
 from . import test_focus_ring_compile
 from . import test_form_control_ink_compile
 from . import test_frontend_primary_compile
