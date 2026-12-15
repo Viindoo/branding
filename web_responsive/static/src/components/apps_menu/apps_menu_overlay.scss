@@ -1,0 +1,11 @@
+/* Copyright 2026 Viindoo
+ * License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl). */
+
+// The apps menu is an item of the overlay service, which core puts at the modal level
+// ($zindex-modal). The chat windows of the page sit one above the dropdown level
+// ($zindex-dropdown + 1), so at the modal level the menu covers them. At the dropdown level it still
+// covers the page, and what core puts above the modal level stays over it: dialogs, notifications
+// and the dropdowns of the top bar. Chat windows stay over it as they are over any other screen.
+.o-overlay-item:has(.app-menu-container) {
+    z-index: $zindex-dropdown;
+}

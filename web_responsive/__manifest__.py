@@ -9,7 +9,7 @@
 {
     "name": "Web Responsive",
     "summary": "Responsive web client, community-supported",
-    "version": "18.0.1.0.17",
+    "version": "18.0.1.0.18",
     "category": "Website",
     "website": "https://github.com/OCA/web",
     "author": "LasLabs, Tecnativa, ITerra, Onestein, "
@@ -65,6 +65,7 @@
         # (odoo/addons/base/models/ir_asset.py AssetPaths._raise_not_found).
         "web.assets_unit_tests_setup": [
             ("remove", "web_responsive/static/src/components/apps_menu/apps_menu.scss"),
+            ("remove", "web_responsive/static/src/components/apps_menu/apps_menu_overlay.scss"),
             ("remove", "web_responsive/static/src/components/apps_menu_item/apps_menu_item.scss"),
             ("remove", "web_responsive/static/src/components/chatter/chatter.scss"),
             ("remove", "web_responsive/static/src/components/command_palette/main.scss"),
@@ -85,6 +86,7 @@
         # identical remove list.
         "web.tests_assets": [
             ("remove", "web_responsive/static/src/components/apps_menu/apps_menu.scss"),
+            ("remove", "web_responsive/static/src/components/apps_menu/apps_menu_overlay.scss"),
             ("remove", "web_responsive/static/src/components/apps_menu_item/apps_menu_item.scss"),
             ("remove", "web_responsive/static/src/components/chatter/chatter.scss"),
             ("remove", "web_responsive/static/src/components/command_palette/main.scss"),
@@ -109,6 +111,7 @@
             "/web_responsive/static/tests/apps_menu.test.js",
             "/web_responsive/static/tests/apps_menu_mobile.test.js",
             "/web_responsive/static/tests/apps_menu_search.test.js",
+            "/web_responsive/static/tests/apps_menu_stacking.test.js",
             "/web_responsive/static/tests/webclient.test.js",
         ],
     },
