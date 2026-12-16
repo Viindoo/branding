@@ -192,3 +192,12 @@
         min-height: 40vh;
     }
 }
+
+// The overlay service puts every item at the modal level ($zindex-modal), above the chat windows of
+// the page ($zindex-sticky), so the home menu would cover a chat window opened before it. At the
+// dropdown level the menu still covers the page, the chat windows stay over it, and what core puts
+// at or above the modal level (dialogs, notifications, the dropdowns of the top bar) stays over it
+// too.
+.o-overlay-item:has(> .o_viin_home_overlay) {
+    z-index: $zindex-dropdown;
+}
