@@ -193,11 +193,15 @@
     }
 }
 
-// The overlay service puts every item at the modal level ($zindex-modal), above the chat windows of
-// the page ($zindex-sticky), so the home menu would cover a chat window opened before it. At the
-// dropdown level the menu still covers the page, the chat windows stay over it, and what core puts
-// at or above the modal level (dialogs, notifications, the dropdowns of the top bar) stays over it
-// too.
+// The overlay service puts every item at the modal level ($zindex-modal). The home menu sits at the
+// dropdown level instead: it covers the page, the chat windows ($zindex-sticky) stay over it, and
+// what core puts at or above the modal level (dialogs, notifications, the dropdowns of the top bar)
+// stays over it too. While the menu is open the page is one stacking layer, so what it keeps sticky
+// at $zindex-sticky (the statusbar of a form) goes under the menu with the rest of the page.
 .o-overlay-item:has(> .o_viin_home_overlay) {
     z-index: $zindex-dropdown;
+}
+
+:has(> .o-main-components-container .o_viin_home_overlay) > .o_action_manager {
+    isolation: isolate;
 }

@@ -26,8 +26,9 @@ import {
 
 // Business rule: the home menu is drawn over the page, and what a person keeps over every other
 // screen stays over it: a chat window opened before the menu is still readable, and a dialog opened
-// while the menu is up is in front of it. The rule is the stacking the person sees, so each test
-// asks which element is on top at the centre of the thing that must be on top.
+// while the menu is up is in front of it, and what the page keeps sticky (the statusbar of a form)
+// goes under it. The rule is the stacking the person sees, so each test asks which element is on top
+// at the centre of the thing that must be on top, or under the menu.
 
 defineMailModels();
 
@@ -35,11 +36,26 @@ class StackingGadget extends models.Model {
     _name = "stacking.gadget";
 
     name = fields.Char({ string: "Name" });
+    state = fields.Selection({
+        string: "State",
+        selection: [
+            ["draft", "Draft"],
+            ["done", "Done"],
+        ],
+    });
 
-    _records = [{ id: 1, name: "Gadget" }];
+    _records = [{ id: 1, name: "Gadget", state: "draft" }];
 
     _views = {
         list: `<list><field name="name"/></list>`,
+        form: `
+            <form>
+                <header>
+                    <button name="action_confirm" string="Confirm" type="object"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet><field name="name"/></sheet>
+            </form>`,
         search: `<search/>`,
     };
 }
@@ -52,7 +68,10 @@ defineActions([
         name: "Gadgets",
         type: "ir.actions.act_window",
         res_model: "stacking.gadget",
-        views: [[false, "list"]],
+        views: [
+            [false, "list"],
+            [false, "form"],
+        ],
     },
 ]);
 defineMenus([{ id: 9602, appID: 9602, name: "Alpha Gadgets", xmlid: "app.alpha", actionID: 9601 }]);
@@ -67,14 +86,17 @@ function isOnTopAtCentre(selector) {
     return target.contains(document.elementFromPoint(x + width / 2, y + height / 2));
 }
 
-/** Stand on a real screen, so that the apps button opens the menu over it. */
-async function startOnGadgets() {
+/**
+ * Stand on a real screen, so that the apps button opens the menu over it: the list of gadgets, or
+ * the form of the first gadget (*view* "form") whose header is a sticky statusbar on a desktop.
+ */
+async function startOnGadgets(view = "list") {
     onRpc("mail.activity", "search_count", () => 0);
     onRpc("res.users", "read", () => [{ viin_home_app_order: false }]);
-    redirect("/odoo/action-9601");
+    redirect(view === "form" ? "/odoo/action-9601/1" : "/odoo/action-9601");
     await start();
     await animationFrame();
-    expect(".o_action_manager .o_list_view").toHaveCount(1, {
+    expect(`.o_action_manager .o_${view}_view`).toHaveCount(1, {
         message: "the test needs a real screen to stand on",
     });
 }
@@ -115,5 +137,29 @@ test("a dialog opened while the home menu is open is over it", async () => {
     expect(".o_dialog").toHaveCount(1);
     expect(isOnTopAtCentre(".o_dialog .modal-content")).toBe(true, {
         message: "the dialog is the element on top at its own centre",
+    });
+});
+
+test.tags("desktop");
+test("the home menu covers the statusbar of a form while a chat window stays over it", async () => {
+    patchWithCleanup(transitionConfig, { disabled: true });
+    const pyEnv = await startServer();
+    pyEnv["discuss.channel"].create({ name: "General" });
+    await startOnGadgets("form");
+    await click(".o_menu_systray i[aria-label='Messages']");
+    await click(".o-mail-NotificationItem");
+    await containsMail(".o-mail-ChatWindow");
+    expect(".o_form_statusbar").toHaveCount(1, { message: "the form shows a statusbar" });
+
+    await openHomeMenu();
+
+    const statusbar = queryFirst(".o_form_statusbar");
+    const { x, y, width, height } = statusbar.getBoundingClientRect();
+    const onTopOfStatusbar = document.elementFromPoint(x + width / 2, y + height / 2);
+    expect(queryFirst(".o_viin_home_overlay").contains(onTopOfStatusbar)).toBe(true, {
+        message: "the home menu covers the statusbar: its buttons and steps are not drawn over it",
+    });
+    expect(isOnTopAtCentre(".o-mail-ChatWindow")).toBe(true, {
+        message: "the chat window opened before the menu is still the element on top at its centre",
     });
 });
