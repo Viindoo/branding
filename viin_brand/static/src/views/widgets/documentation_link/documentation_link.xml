@@ -2,7 +2,7 @@
 <templates xml:space="preserve">
     <t t-inherit="web.DocumentationLink" t-inherit-mode="extension">
         <xpath expr="//a" position="attributes">
-            <attribute name="t-if">url</attribute>
+            <attribute name="t-if">this.url</attribute>
         </xpath>
     </t>
 </templates>
