@@ -225,7 +225,7 @@ class TestBrandingCatalogLoad(NoupdateTranslationCase):
         english = action.with_context(lang='en_US').help
         self.assertIn(brand_term, english)
         action.with_context(lang='en_US').help = english.replace(brand_term, stock_term)
-        self.load_stock_catalogs(['base'])
+        self.load_stock_catalogs(['base'], overwrite=True)
         action.with_context(lang='en_US').help = english
         stock_vi = self.catalog_translation('base', stock_term, xmlid, core=True)
         self.assertIn(stock_vi, self.translated(action, 'help'))
