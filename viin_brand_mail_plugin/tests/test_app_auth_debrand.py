@@ -14,7 +14,11 @@ class AppAuthDebrandTest(HttpCase):
 
     def test_auth_page_offers_viindoo_database_not_odoo(self):
         self.authenticate("mail_plugin_auth_internal_user", "mail_plugin_auth_internal_user")
-        response = self.url_open("/mail_plugin/auth", params={"friendlyname": "Test Add-in"})
+        # The Outlook add-in's own task pane: a redirect core accepts, as a real add-in sends it.
+        response = self.url_open("/mail_plugin/auth", params={
+            "friendlyname": "Test Add-in",
+            "redirect": "https://download.odoo.com/plugins/outlook/taskpane.html",
+        })
         self.assertEqual(
             response.status_code, 200,
             "auth page must render for an authenticated internal user",
