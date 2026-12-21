@@ -1,5 +1,6 @@
 from lxml import html
 
+from odoo.addons.mail_plugin.controllers.authenticate import PLUGIN_REDIRECT_URLS
 from odoo.tests.common import HttpCase, TransactionCase, new_test_user, tagged
 
 
@@ -19,7 +20,11 @@ class AppAuthDebrandTest(HttpCase):
 
     def test_auth_page_offers_viindoo_database_not_odoo(self):
         self.authenticate("mail_plugin_auth_internal_user", "mail_plugin_auth_internal_user")
-        response = self.url_open("/mail_plugin/auth", params={"friendlyname": "Test Add-in"})
+        # core refuses an auth page whose redirect is not a registered add-in page
+        response = self.url_open("/mail_plugin/auth", params={
+            "friendlyname": "Test Add-in",
+            "redirect": sorted(PLUGIN_REDIRECT_URLS)[0],
+        })
         self.assertEqual(
             response.status_code, 200,
             "auth page must render for an authenticated internal user",

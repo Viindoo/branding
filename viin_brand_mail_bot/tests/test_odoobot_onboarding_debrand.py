@@ -103,15 +103,16 @@ class TestOdoobotOnboardingDebrand(TransactionCase):
         self.assertEqual({link.path for link in links}, {"/documentation", "/slides"})
 
     def test_a_translated_tour_is_branded_viindoo(self):
-        self.env["res.lang"]._activate_lang("de_DE")
         _user, english_stages = self._walk_tour("en_US")
-        _user, translated_stages = self._walk_tour("de_DE")
 
-        for stage, bodies in translated_stages.items():
-            with self.subTest(stage=stage):
-                self.assertNotEqual(bodies, english_stages[stage], "the stage is not translated")
-                for body in bodies:
-                    self.assertNotIn("Odoo", body)
-        for stage in ("first_message", "ping_prompt", "ping_repeat", "end_of_tour"):
-            with self.subTest(stage=stage):
-                self._assert_branded_viindoo(translated_stages[stage])
+        for lang in ("de_DE", "vi_VN"):
+            self.env["res.lang"]._activate_lang(lang)
+            _user, translated_stages = self._walk_tour(lang)
+            for stage, bodies in translated_stages.items():
+                with self.subTest(lang=lang, stage=stage):
+                    self.assertNotEqual(bodies, english_stages[stage], "the stage is not translated")
+                    for body in bodies:
+                        self.assertNotIn("Odoo", body)
+            for stage in ("first_message", "ping_prompt", "ping_repeat", "end_of_tour"):
+                with self.subTest(lang=lang, stage=stage):
+                    self._assert_branded_viindoo(translated_stages[stage])

@@ -35,6 +35,19 @@ test("Settings > Users documentation link opens the Viindoo user guide", () => {
     );
 });
 
+test("Settings > Website analytics and Unsplash documentation links open the Viindoo pages", () => {
+    const optimize = VIINDOO_DOCUMENTATION + "applications/websites/website/optimize/";
+    const unsplash = optimize + "how-to-intergrate-with-free-image-library-at-unsplash.html";
+    const odooPage = "https://www.odoo.com/documentation/20.0/applications/websites/website/";
+    expect(computedUrl(odooPage + "reporting/analytics.html#analytics-plausible")).toBe(
+        optimize + "how-to-track-your-website-s-traffic-with-plausible.html"
+    );
+    expect(computedUrl(odooPage + "optimize/unsplash.html")).toBe(unsplash);
+    expect(
+        computedUrl(odooPage + "optimize/unsplash.html#generate-an-unsplash-access-key")
+    ).toBe(unsplash);
+});
+
 test("Settings > Discuss custom ICE server documentation links open the Viindoo page", () => {
     // mail hardcodes these as an absolute URL with a literal "latest" segment (not a relative
     // path), so they never go through version substitution at all - the mapping must key on
