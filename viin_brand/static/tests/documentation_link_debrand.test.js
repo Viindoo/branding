@@ -1,4 +1,5 @@
 import { describe, expect, test } from "@odoo/hoot";
+import { mountWithCleanup } from "@web/../tests/web_test_helpers";
 
 // Core DocumentationLink widget (web/static/src/views/widgets/documentation_link/documentation_link.js):
 // `super.url` returns the "documentation" attribute unmodified when it is already an absolute
@@ -10,17 +11,20 @@ import "@viin_brand/views/widgets/documentation_link/documentation_link";
 
 describe.current.tags("headless");
 
-/** Call the patched `url` getter with a fake widget instance, as Odoo's OWL template does at
- * render time (`t-att-href="url"` in web.DocumentationLink). */
+/** Call the patched `url` getter with a fake widget instance. */
 function computedUrl(path) {
     return Reflect.get(DocumentationLink.prototype, "url", { props: { path } });
 }
 
+/** Mount the widget the way a settings view does and return what the user sees of it. */
+async function renderedLinks(path) {
+    await mountWithCleanup(DocumentationLink, { props: { path, label: "How does it work?" } });
+    return [...document.querySelectorAll(".o_doc_link")];
+}
+
 // Business rule under protection: a documentation link never reaches odoo.com. A mapped key opens
-// the Viindoo page, a key mapped to "" or an unmapped odoo.com URL hides the link (the widget's own
-// `t-if="url"` override, documentation_link.xml, hides it when the patched getter returns a falsy
-// URL, so asserting the getter returns "" is asserting the link disappears), and a link to a third
-// party keeps its URL.
+// the Viindoo page and is rendered as a link to it, a key mapped to "" or an unmapped odoo.com URL
+// renders no link at all, and a link to a third party keeps its URL.
 
 const VIINDOO_DOCUMENTATION = "https://viindoo.com/documentation/20.0/";
 
@@ -33,6 +37,25 @@ test("Settings > Users documentation link opens the Viindoo user guide", () => {
         VIINDOO_DOCUMENTATION +
             "applications/getting-started/manage-users/user-account-setting-and-management.html"
     );
+});
+
+test("Settings > Website analytics and Unsplash documentation links open the Viindoo pages", async () => {
+    const optimize = VIINDOO_DOCUMENTATION + "applications/websites/website/optimize/";
+    const unsplash = optimize + "how-to-intergrate-with-free-image-library-at-unsplash.html";
+    const odooPage = "https://www.odoo.com/documentation/20.0/applications/websites/website/";
+    const plausible = odooPage + "reporting/analytics.html#analytics-plausible";
+    expect(computedUrl(plausible)).toBe(
+        optimize + "how-to-track-your-website-s-traffic-with-plausible.html"
+    );
+    expect(computedUrl(odooPage + "optimize/unsplash.html")).toBe(unsplash);
+    expect(
+        computedUrl(odooPage + "optimize/unsplash.html#generate-an-unsplash-access-key")
+    ).toBe(unsplash);
+
+    // The link is on the screen, not only computed: a mapped page renders an anchor to it.
+    const links = await renderedLinks(plausible);
+    expect(links).toHaveLength(1);
+    expect(links[0].getAttribute("href")).toBe(computedUrl(plausible));
 });
 
 test("Settings > Discuss custom ICE server documentation links open the Viindoo page", () => {
@@ -104,7 +127,7 @@ test("corrected links open the page of their own setting", () => {
     ).toBe("");
 });
 
-test("an unmapped odoo.com documentation link is hidden", () => {
+test("an unmapped odoo.com documentation link is hidden", async () => {
     expect(
         computedUrl(
             "https://www.odoo.com/documentation/20.0/applications/a/page/nobody/mapped.html"
@@ -114,6 +137,10 @@ test("an unmapped odoo.com documentation link is hidden", () => {
         ""
     );
     expect(computedUrl("https://odoo.com/app/unmapped")).toBe("");
+    // Hidden means nothing is rendered for it.
+    expect(
+        await renderedLinks("https://www.odoo.com/documentation/20.0/applications/a/page/nobody/mapped.html")
+    ).toHaveLength(0);
 });
 
 test("a link to a third party keeps its URL", () => {

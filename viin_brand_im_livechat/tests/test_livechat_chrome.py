@@ -65,13 +65,23 @@ class TestLivechatBundlesAndViews(TransactionCase):
             with self.subTest(file=path):
                 self.assertIn(path, external)
 
-    def test_agents_hint_names_viindoo(self):
+    def test_channel_form_names_viindoo_in_the_agents_hint_and_the_widget_tab(self):
         arch = self.env["im_livechat.channel"].get_views([[False, "form"]])["views"]["form"]["arch"]
-        paragraphs = etree.fromstring(arch).xpath("//page[@name='Agents']//p[contains(@class, 'text-muted')]")
+        form = etree.fromstring(arch)
+        paragraphs = form.xpath("//page[@name='Agents']//p[contains(@class, 'text-muted')]")
         texts = " ".join(text for paragraph in paragraphs for text in paragraph.xpath(".//text()"))
         self.assertTrue(paragraphs, "the Agents tab keeps its hint")
         self.assertIn("Viindoo", texts)
         self.assertNotIn("Odoo", texts)
+
+        widget_tab = form.xpath("//page[@name='configuration_widget']")[0]
+        headings = " ".join(widget_tab.xpath(".//separator/@string")).upper()
+        self.assertIn("VIINDOO", headings)
+        self.assertNotIn("ODOO", headings)
+        self.assertTrue(
+            widget_tab.xpath(".//field[@name='web_page']"),
+            "the widget tab keeps the URL to share with customers and suppliers",
+        )
 
     def _assert_support_page_powered_by_viindoo(self, arch):
         strongs = arch.xpath("//body/div[hasclass('main')]/div/strong")

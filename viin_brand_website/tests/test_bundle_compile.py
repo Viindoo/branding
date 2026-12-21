@@ -5,7 +5,15 @@
 # (`in file '<path>'`): in `css_errors` for a stylesheet, as an embedded `console.error(...)`
 # for JS and an embedded `throw new Error(...)` for an XML template. None of them raises out of
 # `.css()` / `.js()`, so each check looks for the asset's own path in the compiled payload.
+from odoo.addons.viin_brand.tests.test_brand_cascade_compile import _winning_declaration
 from odoo.tests.common import TransactionCase, tagged
+
+# The "Building your website" and "Finalizing" screen paints its logo on this element.
+LOADER_LOGO = {
+    "classes": frozenset({"o_website_loader_odoo_logo"}),
+    "ancestors": frozenset({"o_website_loader_container"}),
+    "prev_sibling": frozenset(),
+}
 
 
 @tagged("post_install", "-at_install")
@@ -45,6 +53,11 @@ class BundleCompileTest(TransactionCase):
             css,
             "web.assets_backend compiled without the Viindoo logo override from "
             "website_loader.scss.",
+        )
+        self.assertIn(
+            "/viin_brand/static/img/Viindoo-logo.svg",
+            _winning_declaration(css, LOADER_LOGO, ("background-image",)) or "",
+            "the logo of the screen shown while the website is built must be the Viindoo logo.",
         )
 
     def test_editor_bundle_compiles_the_resource_editor_warning_extension(self):
