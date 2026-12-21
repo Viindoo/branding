@@ -1,10 +1,11 @@
 import { registry } from "@web/core/registry";
+import { session } from "@web/session";
 
 // The "About" block of General Settings (rendered by the core `res_config_edition` view-widget)
 // must display the Viindoo brand and not the stock Odoo brand strings. viin_brand overrides the
 // core `res_config_edition` QWeb template (static/src/webclient/settings_form_view/widgets/
 // res_config_edition.xml, t-inherit) so that:
-//   - the version <h3> reads "Viindoo <serverVersion>" instead of "Odoo <serverVersion> (Community Edition)"
+//   - the version <h3> reads "Viindoo <server version>" instead of "Odoo <serverVersion> (Community Edition)"
 //   - the copyright <small> reads "... Viindoo. ... GNU LGPL Licensed" instead of "... Odoo S.A. ..."
 // The widget is placed inside <div id="about"> on the General Settings form
 // (base_setup/views/res_config_settings_views.xml). If the override is missing or broken, the
@@ -19,6 +20,10 @@ registry.category("web_tour.tours").add("viin_brand_about_debrand", {
         {
             content: "About heading shows the Viindoo brand (de-branded from Odoo)",
             trigger: "#about h3:contains('Viindoo')",
+        },
+        {
+            content: "About heading shows the version of the server next to the brand",
+            trigger: `#about h3:contains('Viindoo ${session.server_version}')`,
         },
         {
             content: "About copyright shows the Viindoo brand (de-branded from Odoo S.A.)",
