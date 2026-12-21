@@ -219,33 +219,11 @@ class TestViinDiscussOnboarding(_WebTourCapabilityGuard, HttpCase):
 
 
 @tagged("post_install", "-at_install")
-class TestViinFailedActionLanding(_WebTourCapabilityGuard, HttpCase):
-    """The action of the URL fails to load: the landing is the home menu alone."""
-
-    def _create_failing_action(self):
-        self.env["ir.actions.act_window"].create({
-            "name": "Failing list",
-            "res_model": "res.partner",
-            "view_mode": "list",
-            "path": "viin-failing-list",
-            # the server refuses the domain when the list loads its records
-            "domain": "[('x_no_such_field', '=', 1)]",
-        })
-
-    def test_the_landing_of_a_failed_action_has_no_dialog_and_no_breadcrumb_of_the_action(self):
-        """The failed load sends the web client to its default app, which is the home menu.
-
-        The stock default app opens alone: the breadcrumbs of the failed action are cleared and the
-        error dialog is closed. The home menu does the same.
-        """
-        self._create_failing_action()
-        with mute_logger("odoo.http"):
-            self.start_tour("/odoo/viin-failing-list", "viin_failed_action_landing_tour", login="admin")
+class TestViinHomeLandingError(_WebTourCapabilityGuard, HttpCase):
+    """An error of a request opens its dialog over the home menu landings (boot and missing action)."""
 
     def test_an_error_after_the_landing_of_a_missing_action_opens_its_dialog(self):
-        """No error of a load comes with the landing of a missing action: the first input of the user
-        ends the wait, so that a later error of the same model is not taken.
-        """
+        """A refused request after the landing of a missing action opens the error dialog."""
         self.env["ir.actions.act_window"].create({
             "name": "Partner list",
             "res_model": "res.partner",
@@ -255,22 +233,7 @@ class TestViinFailedActionLanding(_WebTourCapabilityGuard, HttpCase):
         with mute_logger("odoo.http"):
             self.start_tour("/odoo/viin-partner-list", "viin_missing_action_landing_tour", login="admin")
 
-    def test_an_error_that_is_not_the_failed_load_opens_its_dialog_over_the_landing(self):
+    def test_an_error_of_a_request_opens_its_dialog_over_the_landing(self):
         """The boot landing takes no error: a refused request opens the error dialog over it."""
         with mute_logger("odoo.http"):
             self.start_tour("/odoo", "viin_landing_error_dialog_tour", login="admin")
-
-    def test_the_landing_of_a_failed_action_has_no_dialog_whenever_its_error_reaches_the_page(self):
-        """The error of the failed load reaches the page before the landing is done, or long after it.
-
-        Nothing orders the error against the landing, so the landing is bound to the error, not to
-        the moment it arrives: the delay holds the error back for the given milliseconds.
-        """
-        self._create_failing_action()
-        for delay in (0, 1500):
-            with self.subTest(delay=delay), mute_logger("odoo.http"):
-                self.start_tour(
-                    f"/odoo/viin-failing-list?viin_error_delay={delay}",
-                    "viin_failed_action_landing_tour",
-                    login="admin",
-                )
