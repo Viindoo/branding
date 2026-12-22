@@ -26,7 +26,7 @@ Editions Supported
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
     'category': 'Productivity',
-    'version': '0.1.2',
+    'version': '0.1.3',
     'depends': ['html_editor', 'web', 'viin_brand'],
     'assets': {
         'html_editor.assets_media_dialog': [
@@ -46,9 +46,6 @@ Editions Supported
         'web.assets_unit_tests_setup': [
             ('before', 'html_editor/static/src/scss/html_editor.variables.scss',
              'viin_brand_html_editor/static/tests/scss/core_palette_pin.scss'),
-        ],
-        'web.assets_frontend': [
-            ('after', 'html_editor/static/src/scss/html_editor.common.scss', 'viin_brand_html_editor/static/src/scss/viin_brand_html_editor.common.scss'),
         ],
     },
     'installable': True,

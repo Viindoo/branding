@@ -1,88 +1,81 @@
-import re
-
+# Part of Viindoo. See LICENSE file for full copyright and licensing details.
+#
+# The label of the primary button of the public website follows its fill: white on the brand purple,
+# and on a light brand colour the dark label core picks. The tests read the compiled bundle, as a
+# browser would.
 from odoo.tests.common import TransactionCase, tagged
 
 from odoo.addons.viin_brand.tests.test_brand_cascade_compile import (
+    BACKGROUND_PROPS,
+    BRAND_PURPLE,
+    WCAG_AA_NORMAL_TEXT,
+    WHITE,
+    _computed_value,
     _contrast_ratio,
-    _declarations,
-    _iter_rules,
     _normalize_colour,
 )
 
 FRONTEND_BUNDLE = "web.assets_frontend"
+LIGHT_PRIMARY_SCSS = "viin_brand_html_editor/static/tests/scss/light_primary.scss"
+BRAND_VARIABLES_SCSS = "viin_brand/static/src/scss/brand_variables.scss"
 
-
-# The cascade below resolves one element only - a button carrying the classes 'btn',
-# 'btn-fill-primary' and 'btn-primary' - so every candidate selector is a single bare class, specificity
-# is constant across the candidates and the winner is decided by importance, then source order,
-# then declaration order.
-def _winning_declaration_for_button(css, prop_names):
-    """Cascade winner of prop_names among rules whose selector is exactly '.btn',
-    '.btn-fill-primary' or '.btn-primary', ordered by (importance, source order, declaration
-    order)."""
-    best_key, best_value = None, None
-    for order, selector, body in _iter_rules(css):
-        if selector not in (".btn", ".btn-fill-primary", ".btn-primary"):
-            continue
-        for decl_order, (value, important) in enumerate(_declarations(body, prop_names)):
-            key = (important, order, decl_order)
-            if best_key is None or key > best_key:
-                best_key, best_value = key, value
-    return best_value
-
-
-def _resolve_button_colour(css, prop_name):
-    """Resolve prop_name's winning colour on the button, following ``var(--x)`` references into the
-    button classes' own custom-property declarations."""
-    value = _winning_declaration_for_button(css, (prop_name,))
-    depth = 6
-    while value is not None and depth > 0:
-        var_match = re.match(r"^var\(\s*(--[\w-]+)\s*(?:,\s*(.*))?\)$", value.strip(), re.DOTALL)
-        if not var_match:
-            break
-        name, fallback = var_match.group(1), var_match.group(2)
-        resolved = _winning_declaration_for_button(css, (name,))
-        value = resolved if resolved is not None else fallback
-        depth -= 1
-    return _normalize_colour(value) if value else None
+# The global button, and the one of the first colour combination of the website blocks.
+BUTTONS = (
+    ("btn-primary", frozenset()),
+    ("btn-fill-primary", frozenset({"o_cc1"})),
+)
+# For each interaction: the classes the button gains and the pseudo-classes that hold.
+STATES = {
+    "resting": (frozenset(), frozenset()),
+    "hover": (frozenset(), frozenset({"hover"})),
+    "focus": (frozenset(), frozenset({"focus", "focus-visible"})),
+    "active": (frozenset({"active"}), frozenset({"active", "first-child"})),
+}
 
 
 @tagged("post_install", "-at_install")
 class HtmlEditorPrimaryButtonTest(TransactionCase):
 
-    def _frontend_css(self):
+    def _button_colours(self):
+        """Yield ``(description, label, fill)`` of every primary button in every state."""
         bundle = self.env["ir.qweb"]._get_asset_bundle(FRONTEND_BUNDLE, css=True, js=False)
-        attachments = bundle.css()
-        css_text = attachments[0].raw.decode() if attachments else ""
-        self.assertTrue(css_text)
-        return css_text
+        css = "".join(attachment.raw.decode() for attachment in bundle.css())
+        for button_class, ancestors in BUTTONS:
+            for state, (classes, pseudo_classes) in STATES.items():
+                element = {
+                    "classes": frozenset({"btn", button_class}) | classes,
+                    "states": pseudo_classes,
+                    "ancestors": ancestors,
+                    "prev_sibling": frozenset(),
+                }
+                description = "%s, %s" % (button_class, state)
+                label = _computed_value(css, [element], ("color",))
+                fill = _computed_value(css, [element], BACKGROUND_PROPS)
+                self.assertTrue(label and fill, "no compiled label or fill for %s" % description)
+                yield description, _normalize_colour(label), _normalize_colour(fill)
 
-    def test_primary_button_text_is_readable_on_its_background(self):
-        css_text = self._frontend_css()
+    def test_primary_button_label_is_white_on_the_brand_purple(self):
+        colours = list(self._button_colours())
 
-        text_colour = _resolve_button_colour(css_text, "color")
-        background_colour = _resolve_button_colour(css_text, "background-color")
-        self.assertIsNotNone(text_colour)
-        self.assertIsNotNone(background_colour)
+        self.assertEqual(colours[0][2], BRAND_PURPLE)
+        for description, label, fill in colours:
+            with self.subTest(description):
+                self.assertEqual(label, WHITE, "label of %s on %s" % (description, fill))
 
-        ratio = _contrast_ratio(text_colour, background_colour)
-        self.assertGreaterEqual(
-            ratio, 4.5,
-            "primary button text %s on %s clears only %.2f:1 (WCAG AA needs 4.5:1)"
-            % (text_colour, background_colour, ratio),
-        )
+    def test_primary_button_label_reads_on_a_light_primary_colour(self):
+        self.env["ir.asset"].create({
+            "name": "light primary colour",
+            "bundle": "web._assets_primary_variables",
+            "directive": "before",
+            "target": BRAND_VARIABLES_SCSS,
+            "path": LIGHT_PRIMARY_SCSS,
+        })
 
-    def test_the_editor_stylesheet_forces_a_white_primary_button_label(self):
-        """The stylesheet of the module is loaded: the primary button label is white by importance.
-
-        The contrast test above holds without that rule on the stock palette, so it cannot tell
-        whether the stylesheet reaches the bundle."""
-        forced_white = [
-            (order, selector)
-            for order, selector, body in _iter_rules(self._frontend_css())
-            if selector in (".btn-fill-primary", ".btn-primary")
-            for value, important in _declarations(body, ("color",))
-            if important and _normalize_colour(value) == "#ffffff"
-        ]
-
-        self.assertTrue(forced_white, "no important white colour on .btn-primary in %s" % FRONTEND_BUNDLE)
+        for description, label, fill in self._button_colours():
+            with self.subTest(description):
+                self.assertNotEqual(fill, BRAND_PURPLE, "the light colour did not reach %s" % description)
+                self.assertNotEqual(label, WHITE, "label of %s on %s" % (description, fill))
+                self.assertGreaterEqual(
+                    _contrast_ratio(label, fill), WCAG_AA_NORMAL_TEXT,
+                    "label %s of %s does not read on %s" % (label, description, fill),
+                )
