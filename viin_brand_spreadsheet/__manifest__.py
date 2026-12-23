@@ -41,7 +41,7 @@ thoại, ví dụ trong ô liên kết, thông báo lỗi) đều là Viindoo.
     'support': "apps.support@viindoo.com",
 
     'category': 'Productivity/Dashboard',
-    'version': '0.1.3',
+    'version': '0.1.4',
 
     'depends': ['spreadsheet', 'viin_brand', 'viin_brand_mail'],
 
@@ -63,6 +63,7 @@ thoại, ví dụ trong ô liên kết, thông báo lỗi) đều là Viindoo.
         'spreadsheet.o_spreadsheet': [
             'viin_brand_spreadsheet/static/src/chart/odoo_chart_core_plugin.js',
             'viin_brand_spreadsheet/static/src/chart/chart_menu.js',
+            'viin_brand_spreadsheet/static/src/chart/chart_extensions_release.js',
             'viin_brand_spreadsheet/static/src/data_sources/server_data.js',
             'viin_brand_spreadsheet/static/src/dialog/spreadsheet_dialog_title.js',
             'viin_brand_spreadsheet/static/src/functions/function_category.js',
@@ -70,6 +71,7 @@ thoại, ví dụ trong ô liên kết, thông báo lỗi) đều là Viindoo.
         ],
         'web.assets_unit_tests': [
             'viin_brand_spreadsheet/static/tests/spreadsheet_dialog_title_debrand.test.js',
+            'viin_brand_spreadsheet/static/tests/chart_extensions.test.js',
             ('remove', 'viin_brand_spreadsheet/static/src/chart/odoo_chart_core_plugin.js'),
             ('remove', 'viin_brand_spreadsheet/static/src/chart/chart_menu.js'),
             ('remove', 'viin_brand_spreadsheet/static/src/data_sources/server_data.js'),
