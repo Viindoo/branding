@@ -64,3 +64,13 @@ msgstr "vd. Buổi trò chuyện khách hàng thường niên"
 #: model_terms:ir.ui.view,arch_db:viin_brand_marketing_card.card_campaign_view_form
 msgid "e.g. Join our Customer Day 2024"
 msgstr "vd. Tham gia Ngày Khách hàng 2024 của chúng tôi"
+
+#. module: marketing_card
+#: model:card.campaign,content_sub_header:marketing_card.card_campaign_campaign_1
+msgid "Welcome to our community"
+msgstr "Chào mừng đến với cộng đồng của chúng tôi"
+
+#. module: marketing_card
+#: model_terms:card.campaign,reward_message:marketing_card.card_campaign_campaign_1
+msgid "Check out our website for more!"
+msgstr "Truy cập trang web của chúng tôi để xem thêm!"
