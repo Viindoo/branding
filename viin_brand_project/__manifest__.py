@@ -38,7 +38,7 @@ Mô-đun này thay đổi giao diện Dự án theo thương hiệu Viindoo: tou
     'support': "apps.support@viindoo.com",
 
     'category': 'Services/Project',
-    'version': '0.1.0',
+    'version': '0.1.1',
 
     'depends': ['project', 'viin_brand'],
 
@@ -46,6 +46,9 @@ Mô-đun này thay đổi giao diện Dự án theo thương hiệu Viindoo: tou
         'web.assets_backend': [
             'viin_brand_project/static/src/js/tours/project_tour.js',
             'viin_brand_project/static/src/xml/project_task_kanban_examples.xml',
+        ],
+        'web.assets_web_dark': [
+            'viin_brand_project/static/src/scss/welcome_note.dark.scss',
         ],
         'project.webclient': [
             'viin_brand/static/src/core/dialog/dialog.js',

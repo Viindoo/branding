@@ -1,0 +1,11 @@
+// The welcome note core writes for a new user stores a dark gray on its
+// title, which vanishes on the dark sheet. The editor lightens it only to a
+// faint tone and keeps the stored colour in data-original-color. A text that
+// carries a background of its own keeps its colour.
+.o_field_html [style*="color: #374151"],
+.o_field_html [style*="color: rgb(55, 65, 81)"],
+.o_field_html [data-original-color="rgb(55, 65, 81)"] {
+    &:not([style*="background"]) {
+        color: $o-main-text-color !important;
+    }
+}
