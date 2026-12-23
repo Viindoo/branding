@@ -1,0 +1,59 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* viin_brand_mysubscription
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 08:00+0000\n"
+"PO-Revision-Date: 2026-12-22 08:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: viin_brand_mysubscription
+#: model:ir.module.module,description:base.module_viin_brand_mysubscription
+msgid ""
+"\n"
+"What it does\n"
+"============\n"
+"This module removes the \"My Subscription\" entry from the user menu: it opens the Odoo plan\n"
+"dashboard (Community and Enterprise plans, In-App Purchases, upgrade), which is not a Viindoo\n"
+"offer.\n"
+"\n"
+"* It is installed automatically with `mysubscription` and `viin_brand`, and carries no feature.\n"
+"\n"
+"Editions Supported\n"
+"==================\n"
+"1. Community Edition\n"
+"2. Enterprise Edition\n"
+"\n"
+msgstr ""
+"\n"
+"Chức năng\n"
+"============\n"
+"Phân hệ này bỏ mục \"Đăng ký của tôi\" khỏi trình đơn người dùng: mục đó mở bảng thông tin gói dịch vụ\n"
+"của Odoo (gói Community và Enterprise, mua hàng trong ứng dụng, nâng cấp), không phải dịch vụ của\n"
+"Viindoo.\n"
+"\n"
+"* Phân hệ được cài tự động cùng `mysubscription` và `viin_brand`, và không có tính năng nào.\n"
+"\n"
+"Phiên bản được hỗ trợ\n"
+"=====================\n"
+"1. Phiên bản Community\n"
+"2. Phiên bản Enterprise\n"
+"\n"
+
+#. module: viin_brand_mysubscription
+#: model:ir.module.module,summary:base.module_viin_brand_mysubscription
+msgid "Hide the My Subscription entry of the user menu"
+msgstr "Ẩn mục Đăng ký của tôi trong trình đơn người dùng"
+
+#. module: viin_brand_mysubscription
+#: model:ir.module.module,shortdesc:base.module_viin_brand_mysubscription
+msgid "My Subscription Branding For Viindoo"
+msgstr "Thương hiệu Viindoo cho Đăng ký của tôi"

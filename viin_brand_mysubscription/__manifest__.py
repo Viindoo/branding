@@ -42,7 +42,7 @@ Module này gỡ mục "My Subscription" khỏi menu người dùng: mục này 
     'support': "apps.support@viindoo.com",
 
     'category': 'Hidden',
-    'version': '0.1.0',
+    'version': '0.1.1',
 
     'depends': ['mysubscription', 'viin_brand'],
 
