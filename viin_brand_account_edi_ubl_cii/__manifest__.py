@@ -8,9 +8,9 @@
     'description': """
 What it does
 ============
-This module brands as Viindoo the name of the invoice PDF that is generated for a vendor bill
-received without one, and the name of its report. The metadata of the PDF documents, Factur-X
-invoices included, is set by the Viindoo branding module.
+This module brands as Viindoo the invoice PDF that is generated for a vendor bill received
+without one: the line it carries, its file name and the name of its report. The metadata of the
+PDF documents, Factur-X invoices included, is set by the Viindoo branding module.
 
 Editions Supported
 ==================
@@ -21,8 +21,8 @@ Editions Supported
     'description_vi_VN': """
 Ứng dụng này làm gì
 ===================
-Module này đặt thương hiệu Viindoo cho tên tệp PDF hóa đơn được tạo cho hóa đơn nhà cung cấp nhận về
-không kèm PDF và cho tên báo cáo của nó. Siêu dữ liệu của các tệp PDF, gồm cả hóa đơn Factur-X,
+Module này đặt thương hiệu Viindoo cho tệp PDF hóa đơn được tạo cho hóa đơn nhà cung cấp nhận về
+không kèm PDF: dòng chữ trong tệp, tên tệp và tên báo cáo của nó. Siêu dữ liệu của các tệp PDF, gồm cả hóa đơn Factur-X,
 do module thương hiệu Viindoo thiết lập.
 
 Ấn bản được Hỗ trợ
@@ -44,7 +44,7 @@ do module thương hiệu Viindoo thiết lập.
     # Check https://github.com/odoo/odoo/blob/20.0/odoo/addons/base/data/ir_module_category_data.xml
     # for the full list
     'category': 'Accounting/Accounting',
-    'version': '0.1',
+    'version': '0.1.1',
 
     # any module necessary for this one to work correctly
     # 'viin_brand' writes the metadata of the PDF documents that the tests of this module read.

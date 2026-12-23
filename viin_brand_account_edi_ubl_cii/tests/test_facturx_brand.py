@@ -86,6 +86,34 @@ class TestGeneratedInvoiceReport(TransactionCase):
             '//*[contains(translate(@style, "ABCDEF", "abcdef"), "%s")]' % ODOO_PURPLE.lower())
         self.assertFalse(odoo_purple_users)
 
+    def _note_under_the_badge(self, bill, lang):
+        """Return the lines the generated report of ``bill`` shows beside the preview badge."""
+        report = self.env['ir.actions.report'].with_context(lang=lang)
+        body, _type = report._render_qweb_html(GENERATED_REPORT, bill.ids)
+        notes = etree.HTML(body).xpath("//div[contains(@style, 'text-align: right')]/div[last()]")
+        self.assertEqual(len(notes), 1)
+        return ' '.join(notes[0].itertext()).strip()
+
+    def test_the_generated_bill_says_it_was_generated_by_viindoo_in_every_language(self):
+        for lang in ('vi_VN', 'fr_FR'):
+            self.env['res.lang']._activate_lang(lang)
+        self.env['ir.module.module']._load_module_terms(
+            ['account_edi_ubl_cii', 'viin_brand_account_edi_ubl_cii'], ['vi_VN', 'fr_FR'], overwrite=True)
+        vendor = self.env['res.partner'].create({'name': 'Vendor'})
+        bill = self.env['account.move'].create({'move_type': 'in_invoice', 'partner_id': vendor.id})
+
+        english = self._note_under_the_badge(bill, 'en_US')
+        vietnamese = self._note_under_the_badge(bill, 'vi_VN')
+
+        for note in (english, vietnamese):
+            self.assertNotRegex(note, r'\bOdoo\b')
+            self.assertIn('Viindoo', note)
+        self.assertNotEqual(vietnamese, english, 'the note is translated')
+        self.assertEqual(
+            self._note_under_the_badge(bill, 'fr_FR'), english,
+            'a language Viindoo does not translate reads the Viindoo English, not the French of core',
+        )
+
 
 @tagged('post_install', '-at_install')
 class TestGeneratedPdfName(TransactionCase):
@@ -127,6 +155,18 @@ class TestGeneratedPdfName(TransactionCase):
     def test_substitute_pdf_name_names_viindoo_not_odoo(self):
         attachment = self._generate_substitute_pdf()
         self.assertEqual(attachment.res_id, self.move.id)
+        self.assertNotRegex(attachment.name, r'\bOdoo\b')
+        self.assertIn('Viindoo', attachment.name)
+
+    def test_substitute_pdf_of_an_import_without_a_context_language_names_viindoo(self):
+        """An e-mail or API import carries no language: core names the PDF in the language of the user."""
+        self.env['res.lang']._activate_lang('vi_VN')
+        self.env['ir.module.module']._load_module_terms(
+            ['account_edi_ubl_cii', 'viin_brand_account_edi_ubl_cii'], ['vi_VN'], overwrite=True)
+        self.env.user.lang = 'vi_VN'
+
+        attachment = self._generate_substitute_pdf()
+
         self.assertNotRegex(attachment.name, r'\bOdoo\b')
         self.assertIn('Viindoo', attachment.name)
 
