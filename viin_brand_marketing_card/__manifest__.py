@@ -40,7 +40,7 @@ Module này đặt thương hiệu Viindoo cho trang thẻ được chia sẻ, g
     # Check https://github.com/odoo/odoo/blob/20.0/odoo/addons/base/data/ir_module_category_data.xml
     # for the full list
     'category': 'Marketing/Marketing Card',
-    'version': '0.1',
+    'version': '0.1.1',
 
     # any module necessary for this one to work correctly
     'depends': ['marketing_card'],
