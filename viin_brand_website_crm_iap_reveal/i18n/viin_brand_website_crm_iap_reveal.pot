@@ -1,0 +1,83 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* viin_brand_website_crm_iap_reveal
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 08:00+0000\n"
+"PO-Revision-Date: 2026-12-22 08:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: viin_brand_website_crm_iap_reveal
+#: model:ir.module.module,description:base.module_viin_brand_website_crm_iap_reveal
+msgid ""
+"\n"
+"What it does\n"
+"============\n"
+"This module hides the menus of Visits to Leads, a paid service operated by Odoo S.A., switches off its scheduled action\n"
+"and stops it from recording visits. The module stays installed.\n"
+"\n"
+"Editions Supported\n"
+"==================\n"
+"1. Community Edition\n"
+"2. Enterprise Edition\n"
+"\n"
+msgstr ""
+
+#. module: viin_brand_website_crm_iap_reveal
+#: model:ir.model,name:viin_brand_website_crm_iap_reveal.model_crm_reveal_rule
+msgid "CRM Lead Generation Rule"
+msgstr ""
+
+#. module: viin_brand_website_crm_iap_reveal
+#: model:ir.model.fields,field_description:viin_brand_website_crm_iap_reveal.field_crm_reveal_rule__display_name
+#: model:ir.model.fields,field_description:viin_brand_website_crm_iap_reveal.field_crm_lead__display_name
+#: model:ir.model.fields,field_description:viin_brand_website_crm_iap_reveal.field_ir_cron__display_name
+#: model:ir.model.fields,field_description:viin_brand_website_crm_iap_reveal.field_ir_ui_menu__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: viin_brand_website_crm_iap_reveal
+#: model:ir.module.module,summary:base.module_viin_brand_website_crm_iap_reveal
+msgid "Hides Visits to Leads, a paid service operated by Odoo S.A."
+msgstr ""
+
+#. module: viin_brand_website_crm_iap_reveal
+#: model:ir.model.fields,field_description:viin_brand_website_crm_iap_reveal.field_crm_reveal_rule__id
+#: model:ir.model.fields,field_description:viin_brand_website_crm_iap_reveal.field_ir_cron__id
+#: model:ir.model.fields,field_description:viin_brand_website_crm_iap_reveal.field_crm_lead__id
+#: model:ir.model.fields,field_description:viin_brand_website_crm_iap_reveal.field_ir_ui_menu__id
+msgid "ID"
+msgstr ""
+
+#. module: viin_brand_website_crm_iap_reveal
+#: model:ir.model,name:viin_brand_website_crm_iap_reveal.model_ir_cron
+msgid "Scheduled Action"
+msgstr ""
+
+#. module: viin_brand_website_crm_iap_reveal
+#: model:ir.module.module,shortdesc:base.module_viin_brand_website_crm_iap_reveal
+msgid "Visits to Leads Branding For Viindoo"
+msgstr ""
+
+#. module: viin_brand_website_crm_iap_reveal
+#: model:ir.model,name:viin_brand_website_crm_iap_reveal.model_crm_lead
+msgid "Lead"
+msgstr ""
+
+#. module: viin_brand_website_crm_iap_reveal
+#: model:ir.model,name:viin_brand_website_crm_iap_reveal.model_ir_ui_menu
+msgid "Menu"
+msgstr ""
+
+#. module: viin_brand_website_crm_iap_reveal
+#: model:ir.model,website_form_label:viin_brand_website_crm_iap_reveal.model_crm_lead
+msgid "Create an Opportunity"
+msgstr ""

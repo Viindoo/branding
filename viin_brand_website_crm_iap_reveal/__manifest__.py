@@ -42,7 +42,7 @@ nó ghi nhận lượt truy cập. Mô-đun vẫn được giữ nguyên trạng
     # Check https://github.com/odoo/odoo/blob/20.0/odoo/addons/base/data/ir_module_category_data.xml
     # for the full list
     'category': 'Hidden',
-    'version': '0.1.0',
+    'version': '0.1.1',
 
     # any module necessary for this one to work correctly
     'depends': ['website_crm_iap_reveal', 'viin_brand'],
