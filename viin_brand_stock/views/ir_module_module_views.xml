@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The only text of this empty list offers Odoo Enterprise; the list of providers stays. -->
+    <record id="stock.ir_module_module_action_delivery_provider_modules" model="ir.actions.act_window">
+        <field name="help" eval="False"/>
+    </record>
+</odoo>

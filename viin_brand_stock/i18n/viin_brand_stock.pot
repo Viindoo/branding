@@ -203,3 +203,13 @@ msgid ""
 "            location to the Stock location. Each report can be performed on\n"
 "            physical, partner or virtual locations."
 msgstr ""
+
+#. module: stock
+#: model_terms:digest.tip,tip_description:stock.digest_tip_stock_0
+msgid ""
+"Enjoy a quick-paced experience with the Viindoo barcode app. It is blazing "
+"fast and works even without a stable internet connection. It supports all "
+"flows: inventory adjustments, batch picking, moving lots or pallets, low "
+"inventory checks, etc. Go to the \"Apps\" menu to activate the barcode "
+"interface."
+msgstr ""

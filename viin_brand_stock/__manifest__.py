@@ -36,13 +36,14 @@ Module này sẽ thay đổi giao diện các module Stock theo thương hiệu 
     'support': "apps.support@viindoo.com",
 
     'category': 'Supply Chain/Inventory',
-    'version': '0.1.3',
+    'version': '0.1.4',
 
     # viin_brand: owns the hook that hides the Enterprise upsell of the settings
     'depends': ['stock', 'viin_brand', 'viin_brand_digest'],
 
     'data': [
         'data/digest_data.xml',
+        'views/ir_module_module_views.xml',
         'views/stock_orderpoint_views.xml',
         'views/stock_location_views.xml',
         'views/stock_picking_type_views.xml',
