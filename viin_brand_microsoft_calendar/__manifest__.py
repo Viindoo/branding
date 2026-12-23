@@ -35,7 +35,7 @@ Module này đặt thương hiệu Viindoo cho lựa chọn đặt lại tài kh
     'support': "apps.support@viindoo.com",
 
     'category': 'Productivity',
-    'version': '0.1',
+    'version': '0.1.1',
 
     'depends': ['microsoft_calendar', 'viin_brand'],
 
