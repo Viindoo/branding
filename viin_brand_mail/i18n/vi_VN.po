@@ -134,6 +134,7 @@ msgstr "Thương hiệu Viindoo cho Thảo luận"
 #: model:ir.model.fields,field_description:viin_brand_mail.field_res_company__display_name
 #: model:ir.model.fields,field_description:viin_brand_mail.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:viin_brand_mail.field_res_users__display_name
+#: model:ir.model.fields,field_description:viin_brand_mail.field_res_partner__display_name
 msgid "Display Name"
 msgstr "Tên hiển thị"
 
@@ -197,6 +198,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:viin_brand_mail.field_res_company__id
 #: model:ir.model.fields,field_description:viin_brand_mail.field_res_config_settings__id
 #: model:ir.model.fields,field_description:viin_brand_mail.field_res_users__id
+#: model:ir.model.fields,field_description:viin_brand_mail.field_res_partner__id
 msgid "ID"
 msgstr ""
 
@@ -316,7 +318,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:viin_brand_mail.mail_notification_layout
 #: model_terms:ir.ui.view,arch_db:viin_brand_mail.mail_notification_light
 msgid "Viindoo"
-msgstr "Hệ thống Viindoo"
+msgstr "Viindoo"
 
 #. module: viin_brand_mail
 #: model_terms:ir.ui.view,arch_db:viin_brand_mail.email_compose_message_wizard_form
@@ -327,3 +329,18 @@ msgstr "vd: \"info@mycompany.viindoo.com\""
 #: model:res.groups,name:mail.group_mail_notification_type_inbox
 msgid "Receive notifications in Viindoo"
 msgstr "Nhận thông báo trong Viindoo"
+
+#. module: viin_brand_mail
+#: model:ir.model,name:viin_brand_mail.model_res_partner
+msgid "Contact"
+msgstr "Liên hệ"
+
+#. module: viin_brand_mail
+#: model:ir.model,website_form_label:viin_brand_mail.model_mail_mail
+msgid "Send an E-mail"
+msgstr "Gửi một email"
+
+#. module: viin_brand_mail
+#: model:ir.model,website_form_label:viin_brand_mail.model_res_partner
+msgid "Create a Customer"
+msgstr "Tạo một khách hàng"
