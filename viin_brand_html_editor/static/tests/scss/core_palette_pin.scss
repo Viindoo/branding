@@ -1,4 +1,6 @@
-// Test-only (web.assets_unit_tests_setup). The seed colour of the content palette, as core ships
-// it. Core's editor tests compare the computed colour of `o-color-1` with core's own literal, and
-// the palette is seeded from this variable by the file this one is placed before.
+// Test-only (web.assets_unit_tests_setup). The seed colour of the content palette and the accents
+// of the editor, as core ships them. Core's editor tests compare computed colours with core's own
+// literals, and these variables seed them in the file this one is placed before.
 $o-enterprise-color: #714B67;
+$o-we-color-success: #00ff9e;
+$o-we-color-global: #dbfe5c;

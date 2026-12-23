@@ -21,6 +21,7 @@ CORE_CONTENT_O_COLOR_1 = "#714b67"
 PIN_SCSS = "viin_brand_html_editor/static/tests/scss/core_palette_pin.scss"
 CORE_PRIMARY_VARIABLES = "web/static/src/scss/primary_variables.scss"
 SEED_RE = re.compile(r"^\$o-enterprise-color:\s*(#[0-9A-Fa-f]{6})\b", re.MULTILINE)
+EDITOR_VARIABLES = "html_editor/static/src/scss/html_editor.variables.scss"
 
 
 def _swatch(css_class):
@@ -57,3 +58,18 @@ class TestCorePalettePin(TransactionCase):
         self.assertTrue(core_seed, "core does not declare $o-enterprise-color in %s" % CORE_PRIMARY_VARIABLES)
         self.assertTrue(pinned, "%s does not pin $o-enterprise-color" % PIN_SCSS)
         self.assertEqual(pinned.group(1).lower(), core_seed.group(1).lower())
+
+    def test_pinned_editor_accents_are_the_ones_core_ships(self):
+        """Core's editor tests compare computed colours with core's accents, seeded from these two."""
+        with open(file_path(EDITOR_VARIABLES), encoding="utf-8") as core, \
+                open(file_path(PIN_SCSS), encoding="utf-8") as pin:
+            core_source, pin_source = core.read(), pin.read()
+
+        for variable in ("o-we-color-success", "o-we-color-global"):
+            declaration = re.compile(r"^\$%s:\s*(#[0-9A-Fa-f]{6})\b" % variable, re.MULTILINE)
+            with self.subTest(variable=variable):
+                core_value = declaration.search(core_source)
+                pinned = declaration.search(pin_source)
+                self.assertTrue(core_value, "core does not declare $%s" % variable)
+                self.assertTrue(pinned, "%s does not pin $%s" % (PIN_SCSS, variable))
+                self.assertEqual(pinned.group(1).lower(), core_value.group(1).lower())
