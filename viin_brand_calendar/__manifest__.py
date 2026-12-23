@@ -32,7 +32,7 @@ Module này sẽ thay đổi giao diện module Calendar theo thương hiệu Vi
     'support': "apps.support@viindoo.com",
 
     'category': 'Productivity/Calendar',
-    'version': '0.1.3',
+    'version': '0.1.4',
 
     'depends': ['calendar', 'viin_brand'],
 
