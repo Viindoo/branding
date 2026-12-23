@@ -26,7 +26,7 @@ Editions Supported
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
     'category': 'Productivity',
-    'version': '0.1.3',
+    'version': '0.1.4',
     'depends': ['html_editor', 'web', 'viin_brand'],
     'assets': {
         'html_editor.assets_media_dialog': [
@@ -39,13 +39,19 @@ Editions Supported
         'web.assets_unit_tests': [
             'viin_brand_html_editor/static/tests/html_editor_brand.test.js',
         ],
-        # Core's colour tests of the editor compare the computed colour of the content palette
-        # with core's literal (rgb(113, 75, 103)). The unit-test bundle seeds that palette with
-        # core's colour; the production bundles keep the brand's (tests/test_core_palette_pin.py and
+        # Core's colour tests of the editor compare computed colours with core's literals, those of
+        # the content palette and of the editor's accents. The unit-test bundle seeds core's
+        # colours; the production bundles keep the brand's (tests/test_core_palette_pin.py and
         # tests/test_brand_scheme.py).
         'web.assets_unit_tests_setup': [
             ('before', 'html_editor/static/src/scss/html_editor.variables.scss',
              'viin_brand_html_editor/static/tests/scss/core_palette_pin.scss'),
+        ],
+        # Ahead of the editor's defaults: the accent of its switches and of the website and email
+        # builders is the brand cyan.
+        'web._assets_primary_variables': [
+            ('before', 'html_editor/static/src/scss/html_editor.variables.scss',
+             'viin_brand_html_editor/static/src/scss/html_editor_accent.scss'),
         ],
     },
     'installable': True,

@@ -1,22 +1,32 @@
 # Part of Viindoo. See LICENSE file for full copyright and licensing details.
 #
 # What the editor adds to the compiled bundles: the `--black` it declares on :root keeps its meaning
-# in the dark scheme, and the colour of the content palette the editor seeds is the brand purple.
+# in the dark scheme, the colour of the content palette the editor seeds is the brand purple, and the
+# accent of the editor's own controls is the brand cyan.
 # The tests resolve the values from the compiled bundles, as a browser would.
+import re
+
 from odoo.tests.common import TransactionCase, tagged
 
 from odoo.addons.viin_brand.tests.test_brand_cascade_compile import (
     BACKGROUND_PROPS,
     DARK_BUNDLE,
     _computed_value,
+    _iter_rules,
     _normalize_colour,
 )
 from odoo.addons.viin_brand.tests.test_dark_gray_ramp_compile import _root_value
 
 BACKEND_BUNDLE = "web.assets_backend"
 BRAND_PURPLE = "#7f4282"
+BRAND_CYAN = "#00bbce"
 CORE_CONTENT_O_COLOR_1 = "#714b67"
 ODOO_COMMUNITY_PURPLE = "#71639e"
+
+
+def _is_switched_on(selector):
+    is_switch = "o_switch_danger_success" in selector and ":checked" in selector
+    return is_switch and ":not(:checked)" not in selector
 
 
 @tagged("post_install", "-at_install")
@@ -59,3 +69,13 @@ class TestEditorBrandScheme(TransactionCase):
         colour = _normalize_colour(value)
         self.assertEqual(colour, BRAND_PURPLE)
         self.assertNotIn(colour, (CORE_CONTENT_O_COLOR_1, ODOO_COMMUNITY_PURPLE))
+
+    def test_a_switched_on_editor_switch_is_filled_with_the_brand_cyan(self):
+        fills = {
+            _normalize_colour(value)
+            for _order, selector, body in _iter_rules(self._css(BACKEND_BUNDLE))
+            if _is_switched_on(selector)
+            for value in re.findall(r"background(?:-color)?:\s*([^;}]+)", body)
+        }
+
+        self.assertEqual(fills, {BRAND_CYAN})
