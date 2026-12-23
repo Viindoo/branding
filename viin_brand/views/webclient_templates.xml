@@ -5,6 +5,13 @@
 	     the portal pages. The variables are set after the first <meta>, so a website's layout keeps
 	     its own title and favicon; neither <title> nor the typed icon link is located. -->
 	<template id="web_layout" inherit_id="web.layout" name="Viindoo Web layout">
+		<!-- Stamps Bootstrap's color mode on every page carrying the o_web_client class, from the
+		     server-resolved color_scheme before any JS runs. Besides the web client these are the
+		     project and subcontracting pages embedded in the portal, which pass no color_scheme and
+		     stay light. -->
+		<xpath expr="//html" position="attributes">
+			<attribute name="t-att-data-bs-theme">('dark' if color_scheme == 'dark' else 'light') if 'o_web_client' in (body_classname or '') else None</attribute>
+		</xpath>
 		<xpath expr="//head/meta[1]" position="after">
 			<t t-set="title" t-value="title or 'Viindoo'"/>
 			<t t-set="x_icon" t-value="x_icon or '/viin_brand/static/img/favicon.ico'"/>
@@ -132,10 +139,49 @@
 		<xpath expr="//meta[@name='theme-color']" position="attributes">
 			<attribute name="content">#007F8E</attribute>
 		</xpath>
-		<!-- Stamps Bootstrap's color mode on the html root from the server-resolved color_scheme before
-		     any JS runs, so the first paint matches the scheme. -->
-		<xpath expr="//t[@t-call='web.layout']" position="attributes">
-			<attribute name="html_data">{'data-bs-theme': 'dark' if color_scheme == 'dark' else 'light'}</attribute>
+		<!-- A scheme that follows the device is known to the browser only. Before anything renders,
+		     this records the device scheme in the cookie the server reads and reloads once when the
+		     served appearance differs. The tab remembers the reload, so a page served again in the
+		     same scheme is kept, as is a page receiving shared files. Core reads the cookie at
+		     runtime, so a kept page sets it back to the appearance it was served in. -->
+		<xpath expr="//t[@t-set='head']/script[1]" position="before">
+			<script t-if="viin_color_scheme_auto" type="text/javascript">
+				{
+					const key = "viin_color_scheme_reload";
+					const served = document.documentElement.dataset.bsTheme;
+					const device = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+					const storeScheme = (scheme) => {
+						document.cookie = `color_scheme=${scheme}; path=/; max-age=31536000`;
+					};
+					try {
+						if (device === served) {
+							sessionStorage.removeItem(key);
+						} else if (
+							sessionStorage.getItem(key) !== device
+							&amp;&amp; !new URLSearchParams(location.search).has("share_target")
+						) {
+							sessionStorage.setItem(key, device);
+							storeScheme(device);
+							if (document.cookie.split("; ").includes(`color_scheme=${device}`)) {
+								// stops the parser, so the served appearance is never painted
+								window.stop();
+								// On a script reload WebKit fetches cached assets again, which fails
+								// offline; replacing the address keeps them, but not a fragment one.
+								if (location.href.includes("#")) {
+									location.reload();
+								} else {
+									location.replace(location.href);
+								}
+							}
+						} else {
+							sessionStorage.removeItem(key);
+							storeScheme(served);
+						}
+					} catch {
+						// without storage the page keeps the appearance it was served in
+					}
+				}
+			</script>
 		</xpath>
 	</template>
 </odoo>

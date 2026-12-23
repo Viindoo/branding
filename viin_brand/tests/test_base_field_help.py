@@ -16,10 +16,6 @@ class TestBaseFieldHelp(NoupdateTranslationCase):
         """Return the help the web client receives for a field, in a language."""
         return self.env[model].with_context(lang=lang).fields_get([name], ['help'])[name]['help']
 
-    def _load_language(self, lang):
-        self.env['res.lang']._activate_lang(lang)
-        self.env['ir.module.module']._load_module_terms(['base', 'viin_brand'], [lang])
-
     def test_helps_in_english_name_no_odoo(self):
         for model, (name, _xmlid) in HELPS.items():
             with self.subTest(field='%s.%s' % (model, name)):
@@ -27,7 +23,7 @@ class TestBaseFieldHelp(NoupdateTranslationCase):
 
     def test_languages_with_a_catalog_take_its_translation(self):
         for lang in ('vi_VN', 'de_DE', 'ja_JP'):
-            self._load_language(lang)
+            self.load_language(lang)
             for model, (name, xmlid) in HELPS.items():
                 with self.subTest(lang=lang, field='%s.%s' % (model, name)):
                     english = self._help(model, name, 'en_US')
@@ -37,7 +33,7 @@ class TestBaseFieldHelp(NoupdateTranslationCase):
                     )
 
     def test_a_language_without_a_catalog_shows_the_branding_english(self):
-        self._load_language('fr_FR')
+        self.load_language('fr_FR')
         for model, (name, _xmlid) in HELPS.items():
             with self.subTest(field='%s.%s' % (model, name)):
                 self.assertEqual(self._help(model, name, 'fr_FR'), self._help(model, name, 'en_US'))

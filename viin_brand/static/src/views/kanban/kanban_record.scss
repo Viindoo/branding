@@ -1,7 +1,7 @@
-// Kanban card: a clean, elevated card with an additive hover-lift. Column headers, progressbars and
-// record tags stay native.
+// Kanban card: a clean, elevated card with an additive hover-lift and the brand wash when selected.
+// Column headers, progressbars and record tags stay native.
 //
-// Only `.o_kanban_record` is restyled. The card surface and border are core's own
+// Only `.o_kanban_record` is restyled. The resting card surface and border are core's own
 // ($o-view-background-color / $border-color): white in light, the panel tier in the recompiled dark
 // bundle. The surface is not re-pointed at --body-bg, the app-shell grey in light and also the
 // kanban canvas tier: the card would lose its raised look and the muted and deadline text on it
@@ -24,5 +24,13 @@
         transform: translateY(-2px);
         box-shadow: 0 6px 16px color-mix(in srgb, var(--emphasis-color) 12%, transparent);
         border-color: color-mix(in srgb, #{$o-brand-primary} 35%, var(--border-color));
+    }
+}
+
+// A selected card takes the wash of a selected list row; core fills it with a pale blue. Its edge
+// already follows the brand, and the dark scheme paints the fill in dark_secondary_surfaces.dark.scss.
+@if not $o-viin-dark-bundle {
+    .o_kanban_renderer .o_kanban_record.o_record_selected {
+        --KanbanColumn__highlight-selected: #{$o-viin-selection-wash};
     }
 }

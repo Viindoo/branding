@@ -1,13 +1,14 @@
 // Notebook tabs: active and hover tab underline in the brand colour.
 //
-// Horizontal notebook only (the vertical variant keeps core chrome). The accent reads
+// Horizontal notebook only (the vertical variant keeps core chrome), and only the tabs of its own
+// header: a page may hold other tabs, such as the sidebar of the email builder. The accent reads
 // $o-component-active-border, core's "current component" colour: the brand purple #7F4282 in light
-// (brand_variables.scss) and the light-on-dark teal #4FD4E2 in dark (dark_palette.scss), so the
+// (brand_variables.scss) and the brand cyan #00BBCE in dark (dark_palette.scss), so the
 // label clears 4.5:1 on either panel. Neutral tab text and the header baseline read the native
 // unprefixed runtime props (--secondary-color / --body-color / --border-color / --body-bg) so tabs
 // stay correct in dark mode.
 
-.o_notebook:not(.vertical) {
+.o_notebook:not(.vertical) > .o_notebook_headers {
     // The notebook header keeps core's own surface: no background-color, no border-bottom here.
     // Only the active/hover tab underline and label below are ours.
     .nav-link {

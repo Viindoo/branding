@@ -3,10 +3,17 @@
 
   <!-- Tags the selection box so selection_box.scss can tint the whole native selection container
        (the "N selected" count and the bulk ActionMenus, its siblings in o_selection_container) as
-       one brand bar. Only a hook class is added. -->
+       one brand bar, and gives "Select all" the colour of the main button instead of the info blue,
+       in its desktop and its phone form. -->
   <t t-inherit="web.SelectionBox" t-inherit-mode="extension">
     <xpath expr="//div[hasclass('o_selection_box')]" position="attributes">
       <attribute name="class" add="o_viin_selection_bar" separator=" "/>
+    </xpath>
+    <xpath expr="//div[hasclass('o_selection_box')]/span//button[hasclass('o_select_domain')]" position="attributes">
+      <attribute name="class" add="btn-primary" remove="btn-info" separator=" "/>
+    </xpath>
+    <xpath expr="//div[hasclass('o_selection_box')]/button[hasclass('o_select_domain')]" position="attributes">
+      <attribute name="class" add="btn-primary" remove="btn-info" separator=" "/>
     </xpath>
   </t>
 

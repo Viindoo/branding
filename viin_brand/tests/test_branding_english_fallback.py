@@ -27,15 +27,11 @@ class TestBrandingEnglishFallback(NoupdateTranslationCase):
         cls.from_filter = cls.env.ref(FROM_FILTER)
         cls.contacts = cls.env.ref(CONTACTS)
 
-    def _load_language(self, lang, modules=('base', 'viin_brand')):
-        """Activate a language and load the catalogs of ``modules`` in it, as activating it does."""
-        self.env['res.lang']._activate_lang(lang)
-        self.env['ir.module.module']._load_module_terms(list(modules), [lang])
-
     def _install_viin_brand_after_the_language(self):
         """Give the records their stock English and French, then load viin_brand as its install does."""
         self.contacts.with_context(lang='en_US').help = STOCK_CONTACTS_HELP
-        self._load_language(FRENCH, modules=('base',))
+        # overwrite: a database built with French already holds the branding English in it
+        self.load_language(FRENCH, modules=('base',), overwrite=True)
         convert_file(self.env, 'viin_brand', 'data/ir_actions_data.xml', None, 'init')
         self.assertRegex(self._help(self.contacts, FRENCH), PRODUCT_NAME_IN_ENGLISH, 'the stock French survives')
         self.env['ir.module.module']._load_module_terms(['viin_brand'], [FRENCH])
@@ -50,7 +46,7 @@ class TestBrandingEnglishFallback(NoupdateTranslationCase):
         return [term for term in ParsedTranslation(field, self._help(record, 'en_US')).terms if term not in stock]
 
     def test_language_added_after_the_branding_shows_the_branding_english(self):
-        self._load_language(FRENCH)
+        self.load_language(FRENCH)
         self.assertEqual(self._help(self.from_filter, FRENCH), self._help(self.from_filter, 'en_US'))
         french = self._help(self.contacts, FRENCH)
         self.assertNotRegex(french, PRODUCT_NAME_IN_ENGLISH)
@@ -58,7 +54,7 @@ class TestBrandingEnglishFallback(NoupdateTranslationCase):
             self.assertIn(term, french)
 
     def test_core_catalog_loaded_alone_shows_the_branding_english(self):
-        self._load_language(FRENCH, modules=('base',))
+        self.load_language(FRENCH, modules=('base',))
         self.assertEqual(self._help(self.from_filter, FRENCH), self._help(self.from_filter, 'en_US'))
 
     def test_branding_installed_after_the_language_shows_the_branding_english(self):
@@ -73,18 +69,18 @@ class TestBrandingEnglishFallback(NoupdateTranslationCase):
 
     def test_language_with_a_branding_catalog_keeps_its_translation(self):
         english = self._help(self.from_filter, 'en_US')
-        self._load_language('vi_VN')
+        self.load_language('vi_VN')
         self.assertEqual(
             self._help(self.from_filter, 'vi_VN'),
             self.catalog_translation('viin_brand', english, FROM_FILTER, lang='vi_VN'),
         )
-        self._load_language('de_DE')
+        self.load_language('de_DE')
         german = self._help(self.contacts, 'de_DE')
         for term in self._branding_terms(self.contacts):
             self.assertIn(self.catalog_translation('viin_brand', term, CONTACTS, lang='de_DE'), german)
 
     def test_translation_a_user_wrote_is_kept(self):
-        self._load_language(FRENCH, modules=('base',))
+        self.load_language(FRENCH, modules=('base',))
         self.from_filter.update_field_translations('help', {FRENCH: 'Mon aide sur odoo.com'})
         self.env['ir.module.module']._load_module_terms(['base', 'viin_brand'], [FRENCH])
         self.assertEqual(self._help(self.from_filter, FRENCH), 'Mon aide sur odoo.com')

@@ -15,6 +15,7 @@ class IrHttp(models.AbstractModel):
         # the cookie would otherwise load the light lazy bundle for its first pivot or graph view
         # even when the resolved scheme is dark.
         context = super().webclient_rendering_context()
+        context['viin_color_scheme_auto'] = self.env.user.viin_color_scheme == 'auto'
         scheme = context['color_scheme']
         if request and request.httprequest.cookies.get('color_scheme') != scheme:
             request.future_response.set_cookie('color_scheme', scheme)

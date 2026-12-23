@@ -42,7 +42,7 @@ msgid ""
 "  * dialogs and error dialogs carry the Viindoo name, and documentation links point to Viindoo's\n"
 "    documentation\n"
 "\n"
-"* Let every user choose a Light, Dark or System color scheme in their Preferences, with the\n"
+"* Let every user choose a Light, Dark or Device color scheme in their Preferences, with the\n"
 "  Viindoo brand palette in both schemes\n"
 "\n"
 "* Do not bother users with Enterprise-only offers\n"
@@ -81,7 +81,7 @@ msgstr ""
 "  * các hộp thoại và hộp thoại lỗi mang tên Viindoo, và liên kết tài liệu trỏ tới\n"
 "    tài liệu của Viindoo\n"
 "\n"
-"* Cho phép mỗi người dùng chọn bảng màu Sáng, Tối hoặc Theo hệ thống trong Tùy chọn của mình, với\n"
+"* Cho phép mỗi người dùng chọn bảng màu Sáng, Tối hoặc Theo thiết bị trong Tùy chọn của mình, với\n"
 "  bảng màu thương hiệu Viindoo ở cả hai bảng màu\n"
 "\n"
 "* Không làm phiền người dùng với các chào mời chỉ có ở bản Enterprise\n"
@@ -132,9 +132,9 @@ msgstr "Cửa sổ tác vụ"
 
 #. module: viin_brand
 #: model:ir.model.fields,help:viin_brand.field_res_users__viin_color_scheme
-msgid ""
-"Backend appearance: Light, Dark, or System (follow the device preference)."
-msgstr "Giao diện nền: Sáng, Tối, hoặc Hệ thống (theo tùy chọn của thiết bị)."
+msgid "Backend appearance: Light, Dark, or Device (follow the device setting)."
+msgstr ""
+"Giao diện nền: Sáng, Tối, hoặc Theo thiết bị (theo cài đặt của thiết bị)."
 
 #. module: viin_brand
 #: model_terms:ir.ui.view,arch_db:viin_brand.view_view_form
@@ -190,6 +190,11 @@ msgstr ""
 #: model:ir.model,name:viin_brand.model_res_company
 msgid "Company"
 msgstr "Công ty"
+
+#. module: viin_brand
+#: model:ir.model.fields,field_description:viin_brand.field_res_config_settings__company_favicon
+msgid "Current Company Favicon"
+msgstr "Biểu tượng tab của công ty hiện tại"
 
 #. module: viin_brand
 #: model:ir.model.fields,field_description:viin_brand.field_res_company__favicon
@@ -383,8 +388,8 @@ msgstr "Hỗ trợ"
 
 #. module: viin_brand
 #: model:ir.model.fields.selection,name:viin_brand.selection__res_users__viin_color_scheme__auto
-msgid "System"
-msgstr "Hệ thống"
+msgid "Device"
+msgstr "Theo thiết bị"
 
 #. module: viin_brand
 #. odoo-python
@@ -394,6 +399,7 @@ msgstr "Không thể cài các mô-đun Odoo IAP từ giao diện: %s"
 
 #. module: viin_brand
 #: model:ir.model.fields,help:viin_brand.field_res_company__favicon
+#: model:ir.model.fields,help:viin_brand.field_res_config_settings__company_favicon
 #: model:ir.model.fields,help:viin_brand.field_res_config_settings__favicon
 msgid ""
 "This field holds the image used to display a favicon for a given company."
@@ -427,7 +433,7 @@ msgstr "Người dùng"
 #: model_terms:ir.ui.view,arch_db:viin_brand.brand_promotion_message
 #: model_terms:ir.ui.view,arch_db:viin_brand.res_config_settings_view_form
 msgid "Viindoo"
-msgstr "Hệ thống Viindoo"
+msgstr "Viindoo"
 
 #. module: viin_brand
 #: model:ir.module.module,shortdesc:base.module_viin_brand
@@ -540,3 +546,68 @@ msgid ""
 msgstr ""
 "Tạo và quản lý các công ty sẽ được quản lý tại Viindoo ở đây. Các cửa hàng "
 "hoặc công ty con cũng có thể được tạo và điều hành từ đây."
+
+#. module: base
+#: model_terms:ir.actions.act_window,help:base.act_ir_actions_todo_form
+msgid ""
+"The configuration wizards are used to help you configure a new instance of "
+"Viindoo. They are launched during the installation of new modules, but you "
+"can choose to restart some wizards manually from this menu."
+msgstr ""
+"Công cụ cấu hình được sử dụng để giúp bạn cấu hình phiên bản mới của Viindoo."
+" Chúng được khởi chạy trong quá trình cài đặt các phân hệ mới, nhưng bạn có "
+"thể chọn khởi động lại một số công cụ từ menu này theo cách thủ công."
+
+#. module: base
+#: model_terms:ir.actions.act_window,help:base.grant_menu_access
+msgid ""
+"Manage and customize the items available and displayed in your Viindoo system"
+" menu. You can delete an item by clicking on the box at the beginning of each"
+" line and then delete it through the button that appeared. Items can be "
+"assigned to specific groups in order to make them accessible to some users "
+"within the system."
+msgstr ""
+"Quản lý và tùy chỉnh các mục có sẵn và hiển thị trong menu hệ thống Viindoo "
+"của bạn. Bạn có thể xóa một mục bằng cách chọn ở đầu mỗi dòng và sau đó xóa "
+"bằng nút xuất hiện trên màn hình. Các mục có thể được gán cho các nhóm cụ thể"
+" để một số người dùng trong hệ thống có thể truy cập chúng."
+
+#. module: base
+#: model_terms:ir.actions.act_window,help:base.action_ui_view
+msgid ""
+"Views allows you to personalize each view of Viindoo. You can add new fields,"
+" move fields, rename them or delete the ones that you do not need."
+msgstr ""
+"Giao diện cho phép bạn cá nhân hóa từng giao diện trong Viindoo. Bạn có thể "
+"thêm trường, di chuyển trường, đặt lại tên cho chúng hoặc xóa bỏ những cái mà"
+" bạn không cần."
+
+#. module: base
+#: model:res.groups,comment:base.group_portal
+msgid ""
+"Portal members have specific access rights (such as record rules and restricted menus).\n"
+"                They usually do not belong to the usual Viindoo groups."
+msgstr ""
+"Các thành viên cổng thông tin có quyền truy cập riêng (chẳng hạn như quy tắc bản ghi và menu bị hạn chế).\n"
+"                Chúng thường không thuộc về các nhóm Viindoo thông thường."
+
+#. module: base
+#: model:res.groups,comment:base.group_public
+msgid ""
+"Public users have specific access rights (such as record rules and restricted menus).\n"
+"                They usually do not belong to the usual Viindoo groups.\n"
+"                This makes group restrictions more convenient."
+msgstr ""
+"Người dùng công khai có quyền truy cập riêng (như quy tắc bản ghi và menu bị hạn chế).\n"
+"                Họ thường không thuộc các nhóm quyền thông thường của Viindoo.\n"
+"                Điều này giúp việc áp dụng hạn chế theo nhóm trở nên thuận tiện hơn."
+
+#. module: viin_brand
+#: model:ir.model.fields,field_description:viin_brand.field_res_company__primary_color
+msgid "Primary Color"
+msgstr "Màu chính"
+
+#. module: viin_brand
+#: model:ir.model.fields,field_description:viin_brand.field_res_company__secondary_color
+msgid "Secondary Color"
+msgstr "Màu phụ"

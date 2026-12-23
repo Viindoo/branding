@@ -1,8 +1,6 @@
 import re
 from unittest.mock import patch
 
-from lxml import etree
-
 from odoo.exceptions import RedirectWarning, UserError
 from odoo.tests.common import TransactionCase, tagged
 
@@ -68,7 +66,9 @@ class TestCoreMessageDebrand(TransactionCase):
         self.assertViindoo(str(caught.exception))
 
     def test_archiving_the_setup_language_names_viindoo(self):
-        lang = self.env['res.lang']._activate_lang('fr_FR')
+        # a language of its own, so that only the guard of base can refuse to archive it
+        lang = self.env['res.lang'].create(
+            {'name': 'Debrand language', 'code': 'xx_DEBRAND', 'url_code': 'xx_DEBRAND', 'active': True})
         user = self.env['res.users'].create({
             'name': 'Debrand inactive', 'login': 'debrand_inactive', 'lang': lang.code,
         })
@@ -99,17 +99,3 @@ class TestCoreMessageDebrand(TransactionCase):
         arch = re.sub(r'\s+', ' ', self.env['base.partner.merge.automatic.wizard'].get_view(view_type='form')['arch'])
 
         self.assertViindoo(arch)
-
-    def test_translation_export_wizard_keeps_the_core_paragraph_about_the_odoo_project(self):
-        """The paragraph that points to the Odoo translation project is core's own."""
-        paragraph = "//p[a[contains(@href, 'github.com/odoo/odoo/wiki/Translations')]]"
-
-        def text_of(arch):
-            [node] = etree.fromstring(arch).xpath(paragraph)
-            return ' '.join(''.join(node.itertext()).split())
-
-        core_arch = self.env.ref('base.wizard_lang_export').with_context(lang='en_US').arch
-        merged_arch = self.env['base.language.export'].with_context(
-            lang='en_US').get_view(view_type='form')['arch']
-
-        self.assertEqual(text_of(merged_arch), text_of(core_arch))

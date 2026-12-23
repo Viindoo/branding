@@ -8,7 +8,10 @@ from . import test_brand_ssot
 from . import test_branding_english_fallback
 from . import test_bundle_compile
 from . import test_catalog_cache
+from . import test_catalog_coverage
+from . import test_color_scheme_device
 from . import test_color_scheme_pref
+from . import test_company_favicon_setting
 from . import test_core_message_debrand
 from . import test_css_rule_reader
 from . import test_dark_gray_ramp_compile
@@ -47,8 +50,10 @@ from . import test_settings_entry_points
 from . import test_social_links
 from . import test_statusbar_steps_compile
 from . import test_surface_text_contrast_compile
+from . import test_technical_texts_debrand
 from . import test_template_inherit_id_targets_view
 from . import test_text_action_tier_compile
 from . import test_uninstall_hook
+from . import test_view_anchors
 from . import test_view_editor_hint
 from . import test_webmanifest

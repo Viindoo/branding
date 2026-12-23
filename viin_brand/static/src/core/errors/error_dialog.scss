@@ -1,0 +1,23 @@
+// Core paints the details link with the info blue and its date with a near-white gray, both
+// unreadable on the dialog; both utility classes carry !important.
+// On the panel of the technical details core's code pink and info blue fall under 4.5:1, so the
+// code and the context line take the body text.
+.o_error_dialog .o_error_detail {
+    code {
+        color: $body-color;
+    }
+
+    .text-info {
+        color: $body-color !important;
+    }
+}
+
+.o_error_dialog summary {
+    &.link-info {
+        color: $o-main-link-color !important;
+    }
+
+    .text-400 {
+        color: $o-viin-text-secondary !important;
+    }
+}

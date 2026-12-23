@@ -1,7 +1,7 @@
 # Dark-mode preference and the server-side ir.http.color_scheme() resolver, both owned by
 # viin_brand so dark mode resolves server-side without the redesign theme.
 #
-#  1. res.users.viin_color_scheme is a per-user Selection (light/dark/auto, default light).
+#  1. res.users.viin_color_scheme is a per-user Selection (light/dark/auto, default auto).
 #  2. SECURITY: it is SELF-writeable - a plain internal user sets their OWN preference with no admin
 #     rights, but writing ANOTHER user's preference raises AccessError. This is the only security
 #     surface of the feature (no ir.access / sudo), so the SELF scope is what must
@@ -15,6 +15,7 @@
 #     `request` (it reads request.httprequest.cookies).
 from unittest.mock import patch
 
+from odoo.tests import Form
 from odoo.tests.common import TransactionCase, new_test_user, tagged
 from odoo.exceptions import AccessError
 
@@ -38,22 +39,20 @@ class TestViinColorSchemePref(TransactionCase):
         cls.user_a = new_test_user(cls.env, login="viin_pref_a", groups="base.group_user")
         cls.user_b = new_test_user(cls.env, login="viin_pref_b", groups="base.group_user")
 
-    def test_field_shape_and_default(self):
-        """The preference is a light/dark/auto Selection defaulting to light."""
-        field = self.env["res.users"]._fields.get("viin_color_scheme")
-        self.assertIsNotNone(
-            field,
-            "res.users.viin_color_scheme was not added by viin_brand (the base that owns the "
-            "dark-mode preference).",
-        )
-        self.assertEqual(
-            {key for key, _label in field.selection}, {"light", "dark", "auto"},
-            "viin_color_scheme must offer exactly light/dark/auto.",
-        )
-        self.assertEqual(
-            self.user_a.viin_color_scheme, "light",
-            "viin_color_scheme must default to 'light'.",
-        )
+    def test_the_preference_offers_light_dark_and_following_the_device(self):
+        field = self.env["res.users"]._fields["viin_color_scheme"]
+
+        self.assertEqual({key for key, _label in field.selection}, {"light", "dark", "auto"})
+
+    def test_a_user_the_administrator_creates_follows_the_device(self):
+        """The administrator reads the scheme on the user form of the account they create."""
+        users = self.env["res.users"].with_user(self.env.ref("base.user_admin"))
+        with Form(users, view="base.view_users_form") as user_form:
+            user_form.name = "Device Scheme Newcomer"
+            user_form.login = "viin_pref_newcomer"
+            self.assertEqual(user_form.viin_color_scheme, "auto")
+
+        self.assertEqual(user_form.record.viin_color_scheme, "auto")
 
     def test_user_sets_own_scheme_without_admin(self):
         """A non-admin internal user writes their OWN scheme (user_writeable) - no admin rights."""

@@ -46,6 +46,16 @@ class BrandWebManifest(WebManifest):
         } for size in icon_sizes]
         return manifest
 
+    # TODO: drop this override once web's service_worker route declares save_session=False.
+    @http.route(save_session=False)
+    def service_worker(self):
+        """Serve the service worker without touching the session.
+
+        WebKit updates a service worker without the cookies, and core would answer that request
+        with the cookie of a new anonymous session, logging the user out.
+        """
+        return super().service_worker()
+
     @http.route()
     def scoped_app_manifest(self, app_id, path, app_name=''):
         """Re-brand the colours of the scoped-app PWA manifest; name, scope and icons stay app-scoped.

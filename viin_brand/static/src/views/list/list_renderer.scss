@@ -10,8 +10,7 @@
 // $o-webclient-background-color), so each is re-pointed at the native unprefixed runtime props
 // (--tertiary-bg / --border-color). Row decoration colours render as Bootstrap .text-* utilities, so
 // they already ride the semantic retint and are not touched, and neither are the selection
-// checkboxes, which read $primary. The selected-row wash uses color-mix over transparent so it
-// composites on either scheme.
+// checkboxes, which read $primary.
 
 .o_list_renderer {
     // Header: subtle raised surface + scheme-aware hairline (core uses a compile-time app-bg hex).
@@ -39,9 +38,18 @@
             --table-accent-bg: var(--tertiary-bg);
         }
 
-        // Bulk-selected rows: a brand wash composited over the cell surface.
-        .o_data_row_selected {
-            --table-accent-bg: color-mix(in srgb, #{$o-brand-primary} 8%, transparent);
+        // Bulk-selected rows: core gives them `.table-info`, whose tokens paint the cells info blue
+        // in every state, so each background and border token is taken over with the brand wash.
+        // The dark scheme paints these cells itself (dark_secondary_surfaces.dark.scss).
+        @if not $o-viin-dark-bundle {
+            .o_data_row_selected {
+                --table-bg: #{$o-viin-selection-wash};
+                --table-hover-bg: #{mix($o-brand-primary, $o-view-background-color, 20%)};
+                --table-active-bg: #{mix($o-brand-primary, $o-view-background-color, 20%)};
+                --table-striped-bg: transparent;
+                --table-accent-bg: transparent;
+                --table-border-color: var(--border-color);
+            }
         }
     }
 }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="base.group_portal" model="res.groups">
+        <field name="comment">Portal members have specific access rights (such as record rules and restricted menus).
+                They usually do not belong to the usual Viindoo groups.</field>
+    </record>
+
+    <record id="base.group_public" model="res.groups">
+        <field name="comment">Public users have specific access rights (such as record rules and restricted menus).
+                They usually do not belong to the usual Viindoo groups.
+                This makes group restrictions more convenient.</field>
+    </record>
+</odoo>
