@@ -38,7 +38,7 @@ các trang sự kiện dùng màu tím nội dung của Viindoo thay cho màu t�
     'support': "apps.support@viindoo.com",
 
     'category': 'Hidden',
-    'version': '0.1.0',
+    'version': '0.1.1',
 
     'depends': ['website_event_track', 'viin_brand'],
 
