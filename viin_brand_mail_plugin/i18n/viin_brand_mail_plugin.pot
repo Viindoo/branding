@@ -46,3 +46,14 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:viin_brand_mail_plugin.app_auth
 msgid "to access your Viindoo database?"
 msgstr ""
+
+#. module: mail_plugin
+#: model:digest.tip,name:mail_plugin.digest_tip_mail_plugin
+#: model_terms:digest.tip,tip_description:mail_plugin.digest_tip_mail_plugin
+msgid "Tip: Connect Viindoo to your inbox"
+msgstr ""
+
+#. module: mail_plugin
+#: model_terms:digest.tip,tip_description:mail_plugin.digest_tip_mail_plugin
+msgid "Connect Viindoo to your inbox to access your data from any email."
+msgstr ""

@@ -29,7 +29,7 @@ Editions Supported
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
     'category': 'Sales/CRM',
-    'version': '0.1.2',
+    'version': '0.1.3',
 
     'depends': ['mail_plugin', 'viin_brand'],
 
