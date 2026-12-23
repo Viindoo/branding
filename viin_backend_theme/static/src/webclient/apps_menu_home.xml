@@ -9,8 +9,8 @@
        The button carries core's `o_nav_entry` class, so core's navbar cascade paints its icon (white
        via `$o-navbar-entry-color`) and keeps it on the navbar row; the stylesheet declares no
        colour. `text-reset` or `btn` would resolve the colour to the body colour (black on the navbar).
-       `dropdown-toggle` is deliberately absent: it would satisfy clickbot_home_menu.js's
-       `isThemedShell()` and send core's clickbot down its dropdown path. -->
+       `dropdown-toggle` is deliberately absent: clickbot_home_menu.js's `isThemedShell()` reads
+       its absence to give core's clickbot an app list to walk. -->
   <t t-inherit="web.NavBar.AppsMenu" t-inherit-mode="extension">
     <xpath expr="//div[hasclass('o_navbar_apps_menu')]/Dropdown" position="replace">
       <button type="button" class="o_nav_entry o_viin_apps_home border-0"

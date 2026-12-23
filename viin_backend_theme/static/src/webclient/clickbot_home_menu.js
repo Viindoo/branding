@@ -1,210 +1,75 @@
 /** @odoo-module **/
 
-// Make core's clickbot navigate apps through the theme's flat home menu. The theme replaces the
-// inner <Dropdown> of `.o_navbar_apps_menu` (apps_menu_home.xml), so core's clickbot community path
-// (web/static/src/webclient/clickbot/clickbot.js) finds no `.o_navbar_apps_menu .dropdown-toggle`
-// and throws `No element "apps menu toggle button" found`; its `.o-dropdown--menu .o_app` /
-// `.dropdown-item` selectors are gone as well.
+// Let core's clickbot (web/static/src/webclient/clickbot/clickbot.js) run on the themed shell. A
+// button opening the flat home menu replaces the navbar apps <Dropdown> there (apps_menu_home.xml),
+// so core finds neither the dropdown toggle nor its app entries.
 //
-// clickbot.js exposes only `window.clickEverywhere`; its app-enumeration functions are module-private
-// closures, so an OWL `patch()` cannot reach them. The seam is `window.clickEverywhere`, which the
-// lazy `web.assets_clickbot` bundle assigns at run time: this eager web.assets_backend file installs
-// an accessor on it to capture that assignment (the core function) and hand callers a theme-aware
-// wrapper.
+// Core runs the whole walk: apps, menus, views, filters, counts, errors and the success signal. It
+// only gets the app list it looks for, hidden: one entry per app, opening it through the home menu.
+// The list is in place before the walk starts, as `window.clickEverywhere` only schedules the walk
+// and returns nothing to wait for.
 //
-// On the themed shell (core's `.dropdown-toggle` is gone) the wrapper clicks the apps button to
-// open the home menu, then enumerates and clicks the `.o_viin_home_menu .o_app[data-menu-xmlid]`
-// tiles (home_menu.xml), keeping the clickbot's observable contract: settle on pending RPCs and the
-// OWL scheduler, close modals, throw on `.o_error_dialog`. In FULL mode it pre-marks the opened app
-// "tested" and hands drilling back to the core clickbot, which crawls menus, views and filters on
-// theme-safe selectors. On any non-themed shell (theme-free, enterprise, scoped app) it delegates
-// verbatim to core.
+// The lazy `web.assets_clickbot` bundle assigns `window.clickEverywhere`: this eager
+// web.assets_backend file installs an accessor on it to capture core's function and hand callers
+// the wrapper. On any other shell (enterprise, scoped app, small screen) the wrapper adds no app
+// list and core walks on its own.
 
-import { App } from "@odoo/owl";
 import { browser } from "@web/core/browser/browser";
-import { rpcBus } from "@web/core/network/rpc";
 
-// Core's blacklist (clickbot.js), duplicated rather than imported so this eager backend file never
-// force-loads the lazy clickbot module.
-const BLACKLISTED_MENUS = [
-    "base.menu_theme_store",
-    "base.menu_third_party",
-    "event.menu_event_registration_desk",
-    "hr_attendance.menu_action_open_form",
-    "hr_attendance.menu_hr_attendance_onboarding",
-    "mrp_workorder.menu_mrp_workorder_root",
-    "pos_enterprise.menu_point_kitchen_display_root",
-];
-
-const HOME_TILE = ".o_viin_home_menu .o_app[data-menu-xmlid]";
 const APPS_BUTTON = ".o_navbar_apps_menu button";
+const APPS_LIST = "o_viin_clickbot_apps";
 
-let calledRPC = {};
-let errorRPC;
-
-function onRPCRequest({ detail }) {
-    calledRPC[detail.data.id] = detail.url;
-}
-
-function onRPCResponse({ detail }) {
-    delete calledRPC[detail.data.id];
-    if (detail.error) {
-        errorRPC = { ...detail };
-    }
-}
-
-function hasPendingRPC() {
-    return Object.keys(calledRPC).length > 0;
-}
-
-function hasScheduledTask() {
-    let size = 0;
-    for (const app of App.apps) {
-        size += app.scheduler.tasks.size;
-    }
-    return size > 0;
-}
-
-function errorDialog() {
-    const dialog = document.querySelector(".o_error_dialog");
-    if (dialog) {
-        if (errorRPC) {
-            browser.console.error(
-                "A RPC in error was detected, maybe it's related to the error dialog : " +
-                    JSON.stringify(errorRPC)
-            );
+/** Resolves with the first truthy value of `getValue`, polled for up to 20 seconds. */
+async function waitFor(getValue, description) {
+    for (let attempt = 0; attempt < 800; attempt++) {
+        const value = getValue();
+        if (value) {
+            return value;
         }
-        throw new Error("Error dialog detected" + dialog.innerHTML);
+        await new Promise((resolve) => browser.setTimeout(resolve, 25));
     }
-    return false;
+    throw new Error(`Click everywhere: ${description} did not show up.`);
 }
 
-async function waitForNextAnimationFrame() {
-    await new Promise((resolve) => browser.setTimeout(resolve));
-    await new Promise((resolve) => requestAnimationFrame(resolve));
+async function openFromHomeMenu(xmlid) {
+    const getTile = () =>
+        document.querySelector(`.o_viin_home_menu .o_app[data-menu-xmlid="${xmlid}"]`);
+    if (!getTile()) {
+        document.querySelector(APPS_BUTTON).click();
+    }
+    const tile = await waitFor(getTile, `the home menu tile of ${xmlid}`);
+    browser.console.log(`Clicking on: home-menu app tile "${xmlid}"`);
+    tile.click();
 }
 
-async function triggerClick(target, description) {
-    if (!target) {
-        throw new Error(`No element "${description}" found.`);
-    }
-    browser.console.log(`Clicking on: ${description}`);
-    for (const type of ["mouseover", "mouseenter", "mousedown", "mouseup", "click"]) {
-        target.dispatchEvent(
-            new MouseEvent(type, { bubbles: true, cancelable: true, view: window })
+function listApps(apps) {
+    document.querySelector(`.${APPS_LIST}`)?.remove();
+    const list = document.createElement("div");
+    list.className = `${APPS_LIST} o-dropdown--menu d-none`;
+    for (const app of apps.filter((app) => app.xmlid)) {
+        const entry = document.createElement("a");
+        entry.className = "dropdown-item o_app";
+        entry.dataset.menuXmlid = app.xmlid;
+        entry.textContent = app.name;
+        entry.addEventListener("click", () =>
+            openFromHomeMenu(app.xmlid).catch((error) => browser.console.error(error))
         );
+        list.append(entry);
     }
-    await waitForNextAnimationFrame();
+    document.body.append(list);
 }
 
-async function waitForCondition(stopCondition) {
-    const interval = 25;
-    let timeLimit = 30000;
-    while (errorDialog() || !stopCondition() || hasPendingRPC() || hasScheduledTask()) {
-        if (timeLimit <= 0) {
-            throw new Error("Timeout while waiting for the themed home-menu walk to settle (30s).");
-        }
-        await new Promise((resolve) => browser.setTimeout(resolve, interval));
-        timeLimit -= interval;
+async function walkOnceShown(core, args) {
+    // The web client is ready before it shows its first screen, the boot landing included: a home
+    // menu opened before that screen is up stays over it.
+    const webClient = await waitFor(() => {
+        const root = odoo.__WOWL_DEBUG__?.root;
+        return root?.env.services.action.currentController && root;
+    }, "the first screen");
+    if (isThemedShell()) {
+        listApps(webClient.env.services.menu.getApps());
     }
-}
-
-async function ensureHomeMenuOpen() {
-    // The web client is ready before it shows its first screen, the boot landing included: core's
-    // clickbot starts a second later, this walk waits for that screen. Else the apps button opens
-    // the overlay above a landing still to come, the tile clicked is the landing's, under the
-    // overlay, and the overlay stays up.
-    await waitForCondition(() =>
-        Boolean(odoo.__WOWL_DEBUG__.root.env.services.action.currentController)
-    );
-    if (document.querySelector(HOME_TILE)) {
-        return; // themed /odoo already landed on the home menu, or it is still open
-    }
-    await triggerClick(document.querySelector(APPS_BUTTON), "apps menu toggle button");
-    await waitForCondition(() => Boolean(document.querySelector(HOME_TILE)));
-}
-
-async function enumerateApps() {
-    await ensureHomeMenuOpen();
-    return [...document.querySelectorAll(HOME_TILE)]
-        .map((tile) => tile.dataset.menuXmlid)
-        .filter((xmlid) => xmlid && !BLACKLISTED_MENUS.includes(xmlid));
-}
-
-async function openApp(xmlid) {
-    await ensureHomeMenuOpen();
-    const tile = document.querySelector(`.o_viin_home_menu .o_app[data-menu-xmlid="${xmlid}"]`);
-    let isModal = false;
-    await triggerClick(tile, `home-menu app tile "${xmlid}"`);
-    // Settle: a modal opened, or the home menu went away (the boot-landing client action is replaced
-    // by the app; the navbar overlay closes itself when a tile is chosen) - and no pending RPC or OWL
-    // scheduler task remains, so an async render error still surfaces.
-    await waitForCondition(() => {
-        if (document.querySelector(".o_dialog:not(.o_error_dialog)")) {
-            isModal = true;
-            return true;
-        }
-        return !document.querySelector(HOME_TILE);
-    });
-    if (isModal) {
-        await triggerClick(
-            document.querySelector(".o_dialog header > .btn-close"),
-            "modal close button"
-        );
-        await waitForCondition(() => !document.querySelector(".o_dialog:not(.o_error_dialog)"));
-    }
-}
-
-// FULL-mode drilling is delegated to the untouched core clickbot: pre-mark the app tested so core
-// skips opening the dropdown and drills only its theme-safe menu/view/filter selectors.
-function drillState(xmlid) {
-    return {
-        light: false,
-        app: xmlid,
-        xmlId: xmlid,
-        testedApps: [xmlid],
-        studioCount: 0,
-        testedMenus: [xmlid],
-        testedFilters: 0,
-        testedModals: 0,
-        appIndex: 0,
-        menuIndex: 0,
-        subMenuIndex: 0,
-    };
-}
-
-async function viinClickEverywhere(xmlId, light, core) {
-    calledRPC = {};
-    errorRPC = undefined;
-    rpcBus.addEventListener("RPC:REQUEST", onRPCRequest);
-    rpcBus.addEventListener("RPC:RESPONSE", onRPCResponse);
-    browser.console.log("Starting ClickEverywhere test (Viindoo themed home-menu walk)");
-    const startTime = performance.now();
-    try {
-        const xmlids = xmlId ? [xmlId] : await enumerateApps();
-        let tested = 0;
-        for (const id of xmlids) {
-            if (BLACKLISTED_MENUS.includes(id)) {
-                continue;
-            }
-            browser.console.log(`Testing app menu: ${id}`);
-            await openApp(id);
-            tested++;
-            if (!light && core) {
-                await core(id, false, drillState(id));
-            }
-        }
-        browser.console.log(`Test took ${(performance.now() - startTime) / 1000} seconds`);
-        browser.console.log(`Successfully tested ${tested} apps`);
-        // Core's success signal, a literal so this file does not import the lazy clickbot module.
-        browser.console.log("clickbot test succeeded");
-    } catch (err) {
-        browser.console.log(`Test took ${(performance.now() - startTime) / 1000} seconds`);
-        browser.console.error(err || "test failed");
-    } finally {
-        rpcBus.removeEventListener("RPC:REQUEST", onRPCRequest);
-        rpcBus.removeEventListener("RPC:RESPONSE", onRPCResponse);
-    }
+    core(...args);
 }
 
 // Themed means core's apps-menu <Dropdown> toggle is gone: the home-menu button is present and
@@ -219,14 +84,17 @@ function isThemedShell() {
 let coreClickEverywhere = null;
 
 function clickEverywhereWrapper(xmlId, light, currentState) {
-    if (!isThemedShell()) {
-        // theme-free / enterprise / scoped app: run core verbatim (incl. reload-resume state).
-        return coreClickEverywhere ? coreClickEverywhere(xmlId, light, currentState) : undefined;
+    // A walk resumed after a page reload is called before the navbar is rendered, so its shell can
+    // only be told apart once the first screen is up.
+    if (!currentState && !isThemedShell()) {
+        return coreClickEverywhere?.(xmlId, light, currentState);
     }
-    // Themed: walk via the home menu. A reload-resume `currentState` is core's dropdown-shaped
-    // state we do not consume; a fresh idempotent walk is correct for the "opens without error"
-    // contract (light mode never triggers a full reload, so this is a defensive fallback).
-    return viinClickEverywhere(xmlId, light, coreClickEverywhere);
+    walkOnceShown(coreClickEverywhere, [xmlId, light, currentState]).catch((error) => {
+        // Core drops its saved walk only when a walk it runs ends: one it never started would be
+        // resumed by every later page load.
+        browser.localStorage.removeItem("running.clickbot");
+        browser.console.error(error);
+    });
 }
 
 Object.defineProperty(window, "clickEverywhere", {
