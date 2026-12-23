@@ -53,3 +53,16 @@ msgstr "Thương hiệu Viindoo cho Mail Plugin"
 #: model_terms:ir.ui.view,arch_db:viin_brand_mail_plugin.app_auth
 msgid "to access your Viindoo database?"
 msgstr "truy cập cơ sở dữ liệu Viindoo?"
+
+#. module: mail_plugin
+#: model:digest.tip,name:mail_plugin.digest_tip_mail_plugin
+#: model_terms:digest.tip,tip_description:mail_plugin.digest_tip_mail_plugin
+msgid "Tip: Connect Viindoo to your inbox"
+msgstr "Mẹo: Kết nối Viindoo với hộp thư đến của bạn"
+
+#. module: mail_plugin
+#: model_terms:digest.tip,tip_description:mail_plugin.digest_tip_mail_plugin
+msgid "Connect Viindoo to your inbox to access your data from any email."
+msgstr ""
+"Kết nối Viindoo với hộp thư đến của bạn để truy cập dữ liệu từ bất kỳ email "
+"nào."
