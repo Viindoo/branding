@@ -12,6 +12,12 @@
         </xpath>
     </template>
 
+    <template id="portal_my_security" inherit_id="portal.portal_my_security">
+        <xpath expr="//a[contains(@href, 'external_api')]" position="attributes">
+            <attribute name="href">https://viindoo.com/documentation/20.0/developer/development/integrate-with-third-party-resources.html</attribute>
+        </xpath>
+    </template>
+
     <!-- Rendered straight by ir.qweb, so the colour is read from the company when the link is built. -->
     <template id="portal_share_template" inherit_id="portal.portal_share_template">
         <xpath expr="//a[@t-attf-href]" position="attributes">
