@@ -1,0 +1,5 @@
+// Core writes the due dates of the payment term preview in a dark plum fixed
+// in the value, which the dark sheet swallows: they take the link colour.
+.o_field_widget[name="example_preview"] [style*="color: #704A66"] {
+    color: $o-main-link-color !important;
+}
