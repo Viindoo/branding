@@ -1,7 +1,14 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
 """Load the real public pages in a browser: a template extension is applied lazily at mount time,
 so a bundle that merely compiles (test_bundle_compile) can still render a blank page."""
+import json
+
+from lxml import etree
+
 from odoo.tests.common import HttpCase, tagged
+from odoo.tools import file_open
+
+CORE_LOGO = "point_of_sale/static/src/app/components/odoo_logo/odoo_logo.xml"
 
 
 @tagged("post_install", "-at_install")
@@ -10,6 +17,13 @@ class TestCustomerDisplayRender(HttpCase):
     def _display_url(self):
         config = self.env["pos.config"].create({"name": "Customer display shop"})
         return "/pos_customer_display/%s/test-device?access_token=%s" % (config.id, config.access_token)
+
+    def _core_logo_shapes(self):
+        """Return the path data of the mark core draws, which the display must not show."""
+        with file_open(CORE_LOGO, "rb") as source:
+            shapes = etree.fromstring(source.read()).xpath("//*[local-name()='path']/@d")
+        self.assertTrue(shapes, "core draws its logo some other way: nothing tells it apart")
+        return shapes
 
     def test_customer_display_shows_the_viindoo_logo_and_title_in_every_state(self):
         code = """
@@ -23,15 +37,30 @@ class TestCustomerDisplayRender(HttpCase):
                     }
                     throw new Error("timeout waiting for: " + label);
                 };
-                const footerLogos = () =>
-                    [...document.querySelectorAll(".o_customer_display svg")].map((s) => s.getAttribute("viewBox"));
+                const footerLogos = () => [...document.querySelectorAll(".o_customer_display svg")];
+                const coreShapes = new Set(%(core_shapes)s);
                 const assertViindooFooter = (state) => {
                     if (!footerLogos().length) {
                         throw new Error(state + ": no Powered by logo rendered");
                     }
-                    for (const viewBox of footerLogos()) {
-                        if (viewBox !== "%(viindoo)s") {
-                            throw new Error(state + ": unexpected logo " + viewBox);
+                    for (const logo of footerLogos()) {
+                        const shapes = [...logo.querySelectorAll("path")].map((path) => path.getAttribute("d"));
+                        if (!shapes.length || shapes.some((shape) => coreShapes.has(shape))) {
+                            throw new Error(state + ": the footer does not draw the Viindoo logo");
+                        }
+                    }
+                    // a footer of the display is hidden at some widths: only a drawn logo has a place
+                    const drawn = footerLogos().filter((logo) => logo.getBoundingClientRect().width);
+                    if (!drawn.length) {
+                        throw new Error(state + ": no Powered by logo is drawn");
+                    }
+                    // the mark keeps a margin after "Powered by", as core's own mark does
+                    for (const logo of drawn) {
+                        const margin = Math.min(
+                            ...[...logo.querySelectorAll("path")].map((path) => path.getBoundingClientRect().left)
+                        ) - logo.getBoundingClientRect().left;
+                        if (margin < 4) {
+                            throw new Error(state + ": the logo sits on the words before it, margin " + margin);
                         }
                     }
                 };
@@ -52,7 +81,7 @@ class TestCustomerDisplayRender(HttpCase):
                 }
                 console.log("test successful");
             })().catch((error) => console.error(error.message));
-        """ % {"viindoo": "0 0 850 201"}  # viewBox of the Viindoo logo; core's Odoo logo is "0 0 919 495"
+        """ % {"core_shapes": json.dumps(self._core_logo_shapes())}
         self.browser_js(self._display_url(), code, timeout=120)
 
     def test_customer_display_error_dialogs_do_not_name_odoo(self):
