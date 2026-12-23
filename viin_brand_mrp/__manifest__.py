@@ -36,7 +36,7 @@ Module này sẽ thay đổi giao diện các module Manufacturing theo thương
     'support': "apps.support@viindoo.com",
 
     'category': 'Supply Chain/Manufacturing',
-    'version': '0.1.3',
+    'version': '0.1.4',
 
     'depends': ['mrp'],
 
