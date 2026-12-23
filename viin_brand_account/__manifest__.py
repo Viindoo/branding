@@ -36,7 +36,7 @@ Module này sẽ thay đổi giao diện module Invoicing theo thương hiệu V
     'support': "apps.support@viindoo.com",
 
     'category': 'Accounting/Accounting',
-    'version': '0.1.2',
+    'version': '0.1.3',
 
     'depends': ['account', 'viin_brand', 'viin_brand_digest'],
 
@@ -54,6 +54,9 @@ Module này sẽ thay đổi giao diện module Invoicing theo thương hiệu V
             # Same specificity as core's rules: it wins on source position, at every width.
             ('after', 'account/static/src/components/account_dashboard_kpis/account_dashboard_kpis.scss',
              'viin_brand_account/static/src/components/account_dashboard_kpis/account_dashboard_kpis.scss'),
+        ],
+        'web.assets_web_dark': [
+            'viin_brand_account/static/src/scss/payment_term_preview.dark.scss',
         ],
     },
     'installable': True,

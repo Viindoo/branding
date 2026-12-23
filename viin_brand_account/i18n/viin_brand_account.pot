@@ -356,3 +356,8 @@ msgid ""
 "                you receive from your vendor according to the draft\n"
 "                document in Viindoo."
 msgstr ""
+
+#. module: viin_brand_account
+#: model:ir.model,website_form_label:viin_brand_account.model_res_partner
+msgid "Create a Customer"
+msgstr ""
