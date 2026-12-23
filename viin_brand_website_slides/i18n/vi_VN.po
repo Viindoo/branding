@@ -66,3 +66,17 @@ msgstr ""
 #: model:ir.module.module,shortdesc:base.module_viin_brand_website_slides
 msgid "eLearning Debranding for Viindoo"
 msgstr "Thương hiệu Viindoo cho eLearning"
+
+#. module: website_slides
+#: model_terms:slide.slide,html_content:website_slides.slide_slide_demo_1_4
+#: model_terms:slide.slide,html_content:website_slides.slide_slide_demo_2_1
+#: model_terms:slide.slide,html_content:website_slides.slide_slide_demo_4_0
+msgid "Image and Text"
+msgstr "Văn bản và hình ảnh"
+
+#. module: website_slides
+#: model_terms:slide.slide,html_content:website_slides.slide_slide_demo_1_4
+#: model_terms:slide.slide,html_content:website_slides.slide_slide_demo_2_1
+#: model_terms:slide.slide,html_content:website_slides.slide_slide_demo_4_0
+msgid "Start with the customer - find out what they want and give it to them."
+msgstr "Bắt đầu từ khách hàng - tìm hiểu họ muốn gì và đáp ứng điều đó."

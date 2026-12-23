@@ -29,7 +29,7 @@ Editions Supported
     'support': "apps.support@viindoo.com",
 
     'category': 'Website/eLearning',
-    'version': '0.1.2',
+    'version': '0.1.3',
 
     'depends': ['website_slides', 'viin_brand'],
 
