@@ -1,5 +1,5 @@
 # Part of Odoo. See LICENSE file for full copyright and licensing details.
-# Compiled-CSS guards for the white ring that separates a semantic fill from the teal chrome.
+# Compiled-CSS guards for the chat-window header and the counters on the teal chrome.
 # Rules are read from the compiled bundles the way a browser resolves them: the last matching
 # declaration wins.
 import re
@@ -13,15 +13,23 @@ from .test_mail_contrast_compile import (
     ContrastCompileHelpers,
     _bodies_matching,
     _declared_values,
+    _selector_subject,
 )
 
-_BORDER_RE = re.compile(r"(?<![\w-])border\s*:\s*([^;]+)", re.IGNORECASE)
+# `border` and its side, width, style and colour forms, not `border-radius`
+_BORDER_RE = re.compile(
+    r"(?<![\w-])border(?:-(?:top|right|bottom|left))?(?:-(?:width|style|color))?\s*:\s*([^;]+)",
+    re.IGNORECASE,
+)
 _OPACITY_RE = re.compile(r"(?<![\w-])opacity\s*:\s*([^;]+)", re.IGNORECASE)
 
-# selector of the element carrying the ring, as compiled: a call glyph, which is not a counter
-CHROME_FILL_SELECTORS = (
-    ".o-mail-ChatWindow-header .o-tag-JOIN_LEAVE_CALL > i",
-)
+
+def _is_call_glyph(selector):
+    """Tell whether ``selector`` styles the icon of a call button."""
+    return (
+        "o-tag-JOIN_LEAVE_CALL" in selector
+        and re.match(r"i(?![\w-])", _selector_subject(selector)) is not None
+    )
 
 
 def _last_declared_in(test, css, selector, pattern):
@@ -35,26 +43,22 @@ def _last_declared_in(test, css, selector, pattern):
 @tagged("post_install", "-at_install")
 class TestDiscussChromeCompile(ContrastCompileHelpers, TransactionCase):
 
-    def _last_declared(self, css, selector, pattern):
-        return _last_declared_in(self, css, selector, pattern)
-
-    def test_a_semantic_fill_on_the_teal_chrome_carries_a_white_ring_in_both_schemes(self):
+    def test_the_call_button_glyph_carries_no_border_in_both_schemes(self):
+        """A call button is the round fill core draws with a bare glyph on it."""
         for bundle in (BACKEND_BUNDLE, DARK_BUNDLE):
             css = self._compiled_css(bundle)
-            for selector in CHROME_FILL_SELECTORS:
-                with self.subTest(bundle=bundle, selector=selector):
-                    border = self._last_declared(css, selector, _BORDER_RE)
-                    self.assertIn(
-                        border,
-                        ("1px solid #fff", "1px solid #ffffff", "1px solid white"),
-                        "%s must carry a 1px white ring on all four sides" % selector,
-                    )
+            with self.subTest(bundle=bundle):
+                bodies = _bodies_matching(css, _is_call_glyph, ANY_ANCESTORS)
+                self.assertTrue(bodies, "no compiled rule styles the call glyph in %s" % bundle)
+                self.assertEqual(
+                    _declared_values(bodies, _BORDER_RE), [],
+                    "a rule gives the call button glyph a border in %s" % bundle,
+                )
 
     def test_the_systray_counters_carry_no_ring(self):
         """The counters are the plain identity-purple badge core draws: no rule of the cluster gives
         the navbar counters or the chat-window header counter a border or a ring. Both sit on the
-        teal chrome, and the counter of the header belongs to the same family as the sidebar ones.
-        The ring of a call glyph is not a counter and stays."""
+        teal chrome, and the counter of the header belongs to the same family as the sidebar ones."""
         for bundle in (BACKEND_BUNDLE, DARK_BUNDLE):
             css = self._compiled_css(bundle)
             for counter in (
