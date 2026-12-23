@@ -9,6 +9,10 @@
 // The layers use color-mix() against transparent, so they composite over --secondary-bg in either
 // scheme.
 .o_viin_home_menu {
+    // The one space between two sections of the page: header, apps, menu items.
+    $-section-gap: ($o-spacer * 1.5);
+    $-section-gap-phone: ($o-spacer * 0.875);
+
     // The backdrop is application chrome. Light tints the decorative frame colours (they never carry
     // text here): the chrome base for the first facet and the wash, the secondary cyan for the second.
     // Dark uses the deep chrome rung and the deep cyan at lower percentages, because a dark canvas has
@@ -62,7 +66,7 @@
 
     .o_viin_home_header {
         gap: $o-spacer;
-        margin-block-end: ($o-spacer * 1.5);
+        margin-block-end: $-section-gap;
 
         .o_viin_home_greeting {
             margin: 0;
@@ -125,6 +129,7 @@
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
         gap: $o-spacer;
+        margin-block-end: $-section-gap;
     }
 
     .o_viin_home_app {
@@ -192,6 +197,67 @@
 
     .o_viin_home_empty {
         min-height: 40vh;
+    }
+
+    // A phone shows four apps to a row, under a tighter header, so a first screen holds them by
+    // the dozen.
+    @include media-breakpoint-down(md) {
+        padding-block: ($o-spacer * 0.5) $o-spacer;
+
+        .o_viin_home_content {
+            padding-inline: ($o-spacer * 0.75);
+        }
+
+        .o_viin_home_header {
+            gap: ($o-spacer * 0.5);
+            margin-block-end: $-section-gap-phone;
+
+            .o_viin_home_greeting {
+                font-size: 1.125rem;
+            }
+
+            // A name that does not fit beside the greeting takes the next line whole; one wider than
+            // the screen is shortened there, so the apps below keep their place.
+            .o_viin_home_user {
+                display: inline-block;
+                max-width: 100%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                vertical-align: top;
+            }
+
+            .o_viin_home_subtitle {
+                font-size: 0.85rem;
+            }
+        }
+
+        .o_viin_home_section_label {
+            margin-block-end: ($o-spacer * 0.5);
+        }
+
+        .o_viin_home_grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: ($o-spacer * 0.5);
+            margin-block-end: $-section-gap-phone;
+        }
+
+        .o_viin_home_app {
+            gap: ($o-spacer * 0.375);
+            padding: ($o-spacer * 0.5625) ($o-spacer * 0.1875) ($o-spacer * 0.4375);
+
+            .o_viin_home_app_icon {
+                width: 44px;
+                height: 44px;
+            }
+
+            // A box hugging the text shaves its last letter; a word wider than the tile still
+            // keeps its own width.
+            .o_viin_home_app_name {
+                min-width: 100%;
+                font-size: 0.75rem;
+            }
+        }
     }
 }
 

@@ -1,10 +1,9 @@
 # Part of Viindoo. See LICENSE file for full copyright and licensing details.
 #
 # A dark-preference user's very first page load of a brand-new browser session must already be dark
-# end-to-end with this module installed. The module boots a plugin that reconciles the scheme with the
-# stored preference and writes the `color_scheme` cookie after its own read resolves; that write must
-# agree with the server's response cookie, never undo it. The viin_brand suite of the same behaviour
-# runs without this module, so the race between the plugin and the response cookie is proven here.
+# end-to-end with this module installed. The module boots a plugin that reconciles the choice with
+# the stored preference; the page stays in the scheme served and in the server's cookie. The
+# viin_brand suite of the same behaviour runs without this module.
 import json
 
 from odoo.tests import HttpCase, new_test_user, tagged

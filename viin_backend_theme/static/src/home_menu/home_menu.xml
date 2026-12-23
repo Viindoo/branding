@@ -13,7 +13,7 @@
 
         <header class="o_viin_home_header d-flex flex-column">
           <h1 class="o_viin_home_greeting">
-            <t t-out="this.greeting"/><t t-if="this.userName">, <t t-out="this.userName"/></t>
+            <t t-out="this.greeting"/><t t-if="this.userName">, <span class="o_viin_home_user" t-out="this.userName"/></t>
           </h1>
           <div class="o_viin_home_subtitle">
             <t t-out="this.dateLabel"/><t t-if="this.activityCount"> &#183; <t t-out="this.activityCount"/> <t t-out="this.activityLabel"/></t>

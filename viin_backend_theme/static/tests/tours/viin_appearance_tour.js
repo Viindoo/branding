@@ -4,15 +4,15 @@
 // the step and fails.
 //
 // Dark is a recompiled server bundle (web.assets_web_dark) that cannot swap without a reload, so
-// choosing Dark persists the choice (res.users.viin_color_scheme + the color_scheme cookie) and
-// reloads; the server then serves the dark bundle and boot-stamps data-bs-theme=dark. Density is an
-// instant flip backed by a cookie, with no server field.
+// choosing Dark persists the choice (res.users.viin_color_scheme) and reloads; the server then
+// serves the dark bundle and boot-stamps data-bs-theme=dark. Density is an instant flip backed by
+// a cookie, with no server field.
 
 import { registry } from "@web/core/registry";
 
 const tours = registry.category("web_tour.tours");
 
-// Toggling Dark persists the choice and the effective cookie, then reloads; there is no in-place
+// Toggling Dark persists the choice, then reloads; there is no in-place
 // flip, so the click step expects the page to unload.
 tours.add("viin_dark_toggle_tour", {
     url: "/odoo",
@@ -23,9 +23,8 @@ tours.add("viin_dark_toggle_tour", {
             run: "click",
         },
         {
-            content:
-                "choose the Dark scheme - this persists the pref + cookie and reloads the page",
-            trigger: ".o_viin_appearance_option:contains(Dark)",
+            content: "choose the Dark scheme - this persists the pref and reloads the page",
+            trigger: ".o_viin_appearance_option[data-value='dark']",
             run: "click",
             // The choice reloads so the server can serve the recompiled dark bundle.
             expectUnloadPage: true,
@@ -63,7 +62,7 @@ tours.add("viin_density_tour", {
         },
         {
             content: "choose Compact density",
-            trigger: ".o_viin_appearance_option:contains(Compact)",
+            trigger: ".o_viin_appearance_option[data-value='compact']",
             run: "click",
         },
         {
@@ -92,11 +91,18 @@ tours.add("viin_home_menu_tour", {
         {
             content: "the flat home menu is the default landing; type a partial app name",
             trigger: ".o_viin_home_menu .o_viin_home_search_input",
-            run: "edit Settin",
+            // The app is named in the user's language.
+            run(helpers) {
+                const tile = document.querySelector(
+                    ".o_viin_home_app[data-menu-xmlid='base.menu_administration']"
+                );
+                return helpers.edit(tile.title.slice(0, -1));
+            },
         },
         {
             content: "fuzzy search surfaces the Settings app tile",
-            trigger: ".o_viin_home_grid .o_viin_home_app[title='Settings']",
+            trigger:
+                ".o_viin_home_grid .o_viin_home_app[data-menu-xmlid='base.menu_administration']",
         },
         {
             content: "arrow-navigate to the first match",
@@ -105,7 +111,8 @@ tours.add("viin_home_menu_tour", {
         },
         {
             content: "the first match is highlighted",
-            trigger: ".o_viin_home_app.o_viin_home_app_focus[title='Settings']",
+            trigger:
+                ".o_viin_home_app.o_viin_home_app_focus[data-menu-xmlid='base.menu_administration']",
         },
         {
             content: "Enter launches the highlighted app",

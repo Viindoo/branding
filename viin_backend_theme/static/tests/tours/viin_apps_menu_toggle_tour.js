@@ -15,7 +15,8 @@ registry.category("web_tour.tours").add("viin_apps_menu_toggle_tour", {
     steps: () => [
         {
             content: "the flat home menu is the boot landing - launch a real view from it",
-            trigger: ".o_viin_home_grid .o_viin_home_app[title='Settings']",
+            trigger:
+                ".o_viin_home_grid .o_viin_home_app[data-menu-xmlid='base.menu_administration']",
             run: "click",
         },
         {
@@ -78,7 +79,8 @@ registry.category("web_tour.tours").add("viin_apps_menu_overlay_dismiss_tour", {
     steps: () => [
         {
             content: "the flat home menu is the boot landing - launch a real view from it",
-            trigger: ".o_viin_home_grid .o_viin_home_app[title='Settings']",
+            trigger:
+                ".o_viin_home_grid .o_viin_home_app[data-menu-xmlid='base.menu_administration']",
             run: "click",
         },
         {

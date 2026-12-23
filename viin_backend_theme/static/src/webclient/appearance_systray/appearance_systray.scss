@@ -24,7 +24,7 @@
     }
 }
 
-// Dropdown menu contents (rendered in the dropdown popover, NOT under .o_viin_appearance).
+// The choices, in the dropdown popover (NOT under .o_viin_appearance) or in the user menu.
 .o_viin_appearance_group {
     padding: $o-spacer * 0.5 $o-spacer * 0.75 $o-spacer * 0.25;
     color: var(--secondary-color);
@@ -43,4 +43,48 @@
     .oi[data-icon="check"] {
         color: $o-main-link-color;
     }
+}
+
+// The user menu of a phone: no popover frames the choices, so the groups read as plain headings and
+// the current choices are filled like a selected item.
+.o_viin_appearance_menu {
+    .o_viin_appearance_group {
+        margin-block-start: ($o-spacer * 0.5);
+        padding-inline: 0;
+        letter-spacing: normal;
+        text-transform: none;
+        font-size: 0.875rem;
+    }
+
+    .o_viin_appearance_option.active {
+        background-color: $o-component-active-bg;
+    }
+}
+
+// The notice of a device switch. core gives a notification button no padding at all (`p-0`, hence
+// the `!important`) and, on a phone, lets the message run into it.
+.o_viin_device_notice {
+    .o_notification_body {
+        gap: ($o-spacer * 0.5);
+    }
+
+    // The message and the close button start level with the label of the button.
+    .o_notification_content {
+        padding-block: ($o-spacer * 0.5);
+    }
+
+    .o_notification_close {
+        margin-block-start: ($o-spacer * 0.5);
+    }
+
+    .o_notification_buttons .btn {
+        padding: ($o-spacer * 0.5) ($o-spacer * 0.75) !important;
+    }
+}
+
+// The notice of a device switch stays until it is dealt with, unlike core's passing notifications,
+// so their stack gives way to any menu opened over it while it holds one. Core gives the stack and
+// the menus one z-index, and the stack comes later.
+.o_notification_manager:has(.o_viin_device_notice) {
+    z-index: $zindex-modal - 1;
 }

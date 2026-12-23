@@ -67,8 +67,8 @@ tours.add("viin_appearance_marker_count_dark_tour", {
             run: "click",
         },
         {
-            content: "choose the Dark scheme - persists the pref + cookie and reloads",
-            trigger: ".o_viin_appearance_option:contains(Dark)",
+            content: "choose the Dark scheme - persists the pref and reloads",
+            trigger: ".o_viin_appearance_option[data-value='dark']",
             run: "click",
             expectUnloadPage: true,
         },
