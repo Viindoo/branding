@@ -178,10 +178,8 @@ class TestViinClickbotHomeMenu(_WebTourCapabilityGuard, HttpCaseWithUserDemo):
         """The core clickbot (light mode) opens EVERY app through the flat home menu and finishes
         with the success signal.
 
-        The theme replaces the navbar dropdown with a home-menu button, so the clickbot clicks
-        ``.o_navbar_apps_menu button``, enumerates and clicks the
-        ``.o_viin_home_menu .o_app[data-menu-xmlid]`` tiles, settles on pending RPCs and the OWL
-        scheduler, and asserts no ``.o_error_dialog`` per app.
+        The theme replaces the navbar dropdown with a home-menu button: each app the clickbot
+        picks is opened through its ``.o_viin_home_menu .o_app[data-menu-xmlid]`` tile.
         """
         self.user_demo.tour_enabled = False
         # With website installed and the demo user not a designer, landing on the website dashboard

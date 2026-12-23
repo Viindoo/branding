@@ -26,7 +26,7 @@ recompile live in ``viin_brand``, read from its brand-primary SSOT.
     'author': "Viindoo",
     'website': "https://viindoo.com",
     'category': 'Hidden',
-    'version': '0.1.4',
+    'version': '0.1.5',
     'installable': True,
     'auto_install': True,
     'license': 'OPL-1',
