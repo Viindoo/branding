@@ -167,3 +167,43 @@ msgid ""
 msgstr ""
 "Viindoo giúp bạn theo dõi quy trình bán hàng để bám sát\n"
 "                    các cơ hội bán hàng và dự báo tốt hơn doanh thu tương lai của bạn."
+
+#. module: crm
+#: model:digest.tip,name:crm.digest_tip_crm_1
+#: model_terms:digest.tip,tip_description:crm.digest_tip_crm_1
+msgid "Tip: Did you know lead mining is built in?"
+msgstr "Mẹo: Bạn có biết tính năng tìm tiềm năng đã được tích hợp sẵn không?"
+
+#. module: crm
+#: model_terms:digest.tip,tip_description:crm.digest_tip_crm_1
+msgid ""
+"For a sales team, there is nothing worse than being dry on leads. "
+"Fortunately, in just a few clicks, you can generate leads specifically "
+"targeted to your needs: company size, industry, etc."
+msgstr ""
+"Đối với một đội bán hàng, không có gì tệ hơn là thiếu tiềm năng. May mắn "
+"thay, chỉ với vài cú nhấp chuột, bạn có thể tạo các tiềm năng nhắm đúng nhu "
+"cầu của mình: quy mô công ty, ngành nghề, v.v."
+
+#. module: crm
+#: model_terms:digest.tip,tip_description:crm.digest_tip_crm_4
+msgid ""
+"Did you know you can search a company by name or VAT number to instantly "
+"fill in all its data? The autocompletion fills in everything for you: logo, "
+"address, company size, business information, social media accounts, etc."
+msgstr ""
+"Bạn có biết rằng bạn có thể tìm một công ty theo tên hoặc mã số thuế để điền"
+" ngay tất cả dữ liệu của công ty đó không? Tính năng tự động hoàn thành điền"
+" mọi thứ cho bạn: logo, địa chỉ, quy mô công ty, thông tin doanh nghiệp, tài"
+" khoản mạng xã hội,..."
+
+#. module: crm
+#: model_terms:ir.actions.act_window,help:crm.crm_case_form_view_salesteams_opportunity
+msgid ""
+"You will be able to plan meetings and phone calls from\n"
+"                opportunities, convert them into quotations, attach related\n"
+"                documents, track all discussions, and much more."
+msgstr ""
+"Bạn sẽ có thể lên kế hoạch các cuộc gặp và cuộc gọi từ\n"
+"                    các cơ hội, chuyển đổi chúng thành báo giá, đính kèm\n"
+"                    các tài liệu liên quan, theo dõi các cuộc thảo luận, và hơn thế nữa."

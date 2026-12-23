@@ -43,7 +43,7 @@ và mục Lead Sourcing của menu Generate; mục Mail plugins của menu này 
     'support': "apps.support@viindoo.com",
 
     'category': 'Sales/CRM',
-    'version': '0.1.4',
+    'version': '0.1.5',
 
     # viin_brand: owns the hook that hides the upsell settings
     'depends': ['crm', 'viin_brand', 'viin_brand_digest'],
