@@ -70,7 +70,7 @@ msgstr ""
 #. module: viin_brand_microsoft_calendar
 #: model:ir.model,name:viin_brand_microsoft_calendar.model_microsoft_calendar_account_reset
 msgid "Microsoft Calendar Account Reset"
-msgstr ""
+msgstr "Đặt lại tài khoản Microsoft Calendar"
 
 #. module: viin_brand_microsoft_calendar
 #: model:ir.module.module,shortdesc:base.module_viin_brand_microsoft_calendar
