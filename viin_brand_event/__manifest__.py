@@ -35,7 +35,7 @@ Module này đặt thương hiệu Viindoo cho các giai đoạn, gợi ý trư�
     'support': "apps.support@viindoo.com",
 
     'category': 'Marketing/Events',
-    'version': '0.1',
+    'version': '0.1.1',
 
     'depends': ['event', 'viin_brand'],
 

@@ -63,3 +63,23 @@ msgid ""
 msgstr ""
 "Sự kiện đã kết thúc. Viindoo sẽ tự động chuyển chúng đến giai đoạn này sau "
 "khi qua ngày kết thúc."
+
+#. module: viin_brand_event
+#: model:ir.model,name:viin_brand_event.model_event_event_ticket
+msgid "Event Ticket"
+msgstr "Vé sự kiện"
+
+#. module: viin_brand_event
+#: model:ir.model.fields,field_description:viin_brand_event.field_event_event_ticket__color
+msgid "Color"
+msgstr "Màu sắc"
+
+#. module: viin_brand_event
+#: model:ir.model.fields,field_description:viin_brand_event.field_event_event_ticket__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: viin_brand_event
+#: model:ir.model.fields,field_description:viin_brand_event.field_event_event_ticket__id
+msgid "ID"
+msgstr ""
