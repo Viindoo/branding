@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-22 02:53+0000\n"
-"PO-Revision-Date: 2026-11-22 02:53+0000\n"
+"POT-Creation-Date: 2026-12-22 05:47+0000\n"
+"PO-Revision-Date: 2026-12-22 05:47+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,112 +16,217 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: viin_brand_mass_mailing_themes
-#: model:ir.module.module,summary:base.module_viin_brand_mass_mailing_themes
-msgid "Theme branding Viindoo for module Mass Mailing Themes"
-msgstr "Giao diện brand Viindoo cho module Mass Mailing Themes"
-
-#. module: viin_brand_mass_mailing_themes
 #: model:ir.module.module,description:base.module_viin_brand_mass_mailing_themes
 msgid ""
 "\n"
 "What it does\n"
 "============\n"
-"This module will change color navigate bar, button and logo,v.v in Mass Mailing Themes following Viindoo's brand\n"
+"Makes the sample content of the email marketing themes neutral, so that a company can send it\n"
+"under its own name: the texts, pictures, links and thumbnails advertise no software vendor, and\n"
+"the newsletter footer and social links are those of the sending company.\n"
+"\n"
 "Editions Supported\n"
 "==================\n"
 "1. Community Edition\n"
 "2. Enterprise Edition\n"
 msgstr ""
 "\n"
-"Chức năng\n"
-"============\n"
-"Phân hệ này sẽ đổi màu thanh điều hướng, nút bấm, logo, v.v. trong Chủ đề gửi thư hàng loạt theo thương hiệu của Viindoo\n"
-"Phiên bản được hỗ trợ\n"
+"Ứng dụng này làm gì\n"
+"===================\n"
+"Làm cho nội dung mẫu của các mẫu email marketing trở nên trung tính, để doanh nghiệp gửi đi dưới\n"
+"tên của mình: chữ, hình, liên kết và ảnh thu nhỏ không quảng cáo nhà cung cấp phần mềm nào, chân\n"
+"thư bản tin và liên kết mạng xã hội là của công ty gửi.\n"
+"\n"
+"Ấn bản được Hỗ trợ\n"
 "==================\n"
-"1. Phiên bản Community\n"
-"2. Phiên bản Enterprise\n"
+"1. Ấn bản Community\n"
+"2. Ấn bản Enterprise\n"
 
 #. module: viin_brand_mass_mailing_themes
-#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_event_template
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
 msgid ""
-"<font style=\"color: rgb(255, 255, 255);\">Viindoo is free for "
-"everyone!</font>"
+"<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, "
+"199);\">.</font></span>"
 msgstr ""
-"<font style=\"color: rgb(255, 255, 255);\">Viindoo miễn phí cho mọi "
-"người!</font>"
 
 #. module: viin_brand_mass_mailing_themes
-#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_template
-msgid "@jane_viindoo"
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid ""
+"<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, "
+"199);\">To unsubscribe, </font></span>"
 msgstr ""
+"<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, "
+"199);\">Để hủy đăng ký, </font></span>"
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid ""
+"<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, "
+"199);\">You received this email from </font></span>"
+msgstr ""
+"<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, "
+"199);\">Bạn nhận được email này từ </font></span>"
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid ""
+"<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, "
+"199);\">click here</font></span>"
+msgstr ""
+"<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, "
+"199);\">nhấp vào đây</font></span>"
 
 #. module: viin_brand_mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow1_template
 msgid ""
-"Discover Viindoo, the all-in-one management platform, and its apps designed "
-"to improve employees' daily tasks. From sales and deliveries, to logistics, "
-"marketing and accounting ; learn what are the best available options to "
-"digitize your company."
+"<span style=\"font-style: italic;\"><font class=\"text-600\">The first 20 "
+"participants will get a free [gift].</font></span>"
 msgstr ""
-"Khám phá Viindoo, nền tảng quản lý tất cả trong một, và các ứng dụng của nó "
-"được thiết kế để cải thiện các công việc hàng ngày của nhân viên. Từ bán "
-"hàng và giao hàng, đến logistics, tiếp thị và kế toán; tìm hiểu những lựa "
-"chọn tốt nhất để số hóa công ty của bạn."
+"<span style=\"font-style: italic;\"><font class=\"text-600\">20 người tham gia đầu "
+"tiên sẽ được nhận miễn phí [quà tặng].</font></span>"
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid "A short quote from the customer makes the story more convincing."
+msgstr "Một câu trích ngắn của khách hàng làm câu chuyện thuyết phục hơn."
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid "A story from a customer"
+msgstr "Câu chuyện từ khách hàng"
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid "Coming next"
+msgstr "Sắp diễn ra"
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid "Cover image"
+msgstr "Ảnh bìa"
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow1_template
+msgid ""
+"Discover [product] and see how it can help with your team's daily tasks. Our"
+" experts will show you the best options for your company."
+msgstr ""
+"Khám phá [sản phẩm] và xem nó giúp gì cho công việc hằng ngày của đội ngũ "
+"bạn. Các chuyên gia của chúng tôi sẽ chỉ cho bạn những lựa chọn tốt nhất cho"
+" công ty bạn."
 
 #. module: viin_brand_mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow2_template
-msgid "Do you wish to use Viindoo?"
-msgstr "Bạn có muốn sử dụng Viindoo không?"
+msgid "Do you wish to use [product]?"
+msgstr "Bạn có muốn sử dụng [sản phẩm] không?"
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_social_links
+msgid "Facebook"
+msgstr ""
 
 #. module: viin_brand_mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_event_template
-msgid "From idea to implementation, build smarter and faster in Viindoo."
-msgstr ""
-"Từ ý tưởng đến triển khai, xây dựng thông minh và nhanh hơn trên Viindoo."
+msgid "From idea to implementation, build smarter and faster as a team."
+msgstr "Từ ý tưởng đến triển khai, cả đội cùng làm thông minh hơn, nhanh hơn."
 
 #. module: viin_brand_mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_event_template
-msgid "Go beyond the basics and unlock the full power of Viindoo."
+msgid "Go beyond the basics and get more from the tools you use every day."
 msgstr ""
-"Vượt ra ngoài những điều cơ bản và khai phá toàn bộ sức mạnh của Viindoo."
+"Vượt qua những điều cơ bản và khai thác nhiều hơn từ công cụ bạn dùng hằng "
+"ngày."
 
 #. module: viin_brand_mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow2_template
 msgid ""
-"If you wish to evaluate Viindoo while taking into account your company's "
+"If you wish to evaluate [product] while taking into account your company's "
 "specific needs, you can book a free appointment with one of our"
 msgstr ""
-"Nếu bạn muốn đánh giá Viindoo trong khi xem xét các nhu cầu cụ thể của công "
-"ty bạn, bạn có thể đặt lịch hẹn miễn phí với một trong những"
-
-#. module: viin_brand_mass_mailing_themes
-#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_template
-msgid "In May 2019, we renamed the company and product to Viindoo."
-msgstr "Vào năm 2019, chúng tôi đổi tên công ty và sản phẩm thành Viindoo."
+"Nếu bạn muốn đánh giá [sản phẩm] theo nhu cầu cụ thể của công ty mình, bạn "
+"có thể đặt lịch hẹn miễn phí với một trong những"
 
 #. module: viin_brand_mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow1_template
-msgid "Interactive Viindoo demo"
-msgstr "Bản demo của Viindoo"
+msgid "Interactive [product] demo"
+msgstr "Trình diễn [sản phẩm] có tương tác"
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_event_template
+msgid "Join us at"
+msgstr "Tham gia cùng chúng tôi tại"
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid "Keep each paragraph short. Add a link when there is more to read."
+msgstr "Viết mỗi đoạn thật ngắn. Thêm liên kết khi còn nội dung để đọc thêm."
 
 #. module: viin_brand_mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_event_template
 msgid ""
-"Learn through workshops, product demos, and inspiring talks from Viindoo "
-"Experts and Partners."
+"Learn through workshops, product demos, and inspiring talks from our experts"
+" and partners."
 msgstr ""
-"Học qua các buổi hội thảo, bản demo sản phẩm, và những buổi nói chuyện đầy "
-"cảm hứng từ các Chuyên gia và Đối tác của Viindoo."
+"Học hỏi qua các buổi hội thảo, trình diễn sản phẩm và những bài nói chuyện "
+"truyền cảm hứng từ các chuyên gia và đối tác của chúng tôi."
 
 #. module: viin_brand_mass_mailing_themes
-#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_template
-msgid "The Rise of Viindoo"
-msgstr "Sự Trỗi Dậy của Viindoo"
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_social_links
+msgid "LinkedIn"
+msgstr ""
 
 #. module: viin_brand_mass_mailing_themes
-#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_template
-msgid "The story of Viindoo"
-msgstr "Câu chuyện về Viindoo"
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid ""
+"List your next events, launches or opening hours, with dates and a link to "
+"register."
+msgstr ""
+"Liệt kê sự kiện, đợt ra mắt sắp tới hoặc giờ mở cửa, kèm ngày và liên kết "
+"đăng ký."
+
+#. module: viin_brand_mass_mailing_themes
+#: model:ir.module.module,summary:base.module_viin_brand_mass_mailing_themes
+msgid "Neutral sample content for the Mass Mailing Themes"
+msgstr "Nội dung mẫu trung tính cho các mẫu email marketing"
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid "News of the week from our team"
+msgstr "Tin trong tuần từ đội ngũ chúng tôi"
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid ""
+"Share the two or three pieces of news your readers care about most. Start "
+"with the one that changes something for them, and say it in the first "
+"sentence."
+msgstr ""
+"Chia sẻ hai, ba tin mà người đọc quan tâm nhất. Bắt đầu bằng tin làm thay "
+"đổi điều gì đó cho họ và nói ngay trong câu đầu tiên."
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid ""
+"Tell how one customer solved a problem with your help: what was difficult, "
+"what you did together, and what is better now."
+msgstr ""
+"Kể cách một khách hàng giải quyết vấn đề nhờ sự hỗ trợ của bạn: khó khăn ở "
+"đâu, hai bên đã cùng làm gì và giờ đã tốt hơn thế nào."
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_event_template
+msgid "The event is free for everyone!"
+msgstr "Sự kiện miễn phí cho mọi người!"
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid "The story of the week"
+msgstr "Câu chuyện trong tuần"
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid "View in Browser"
+msgstr "Xem trong trình duyệt"
 
 #. module: viin_brand_mass_mailing_themes
 #: model:ir.module.module,shortdesc:base.module_viin_brand_mass_mailing_themes
@@ -129,42 +234,52 @@ msgid "Viin Brand Mass Mailing Themes"
 msgstr "Thương hiệu Viindoo cho Chủ đề gửi thư hàng loạt"
 
 #. module: viin_brand_mass_mailing_themes
-#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_event_template
-msgid "Viindoo Event."
-msgstr "Sự kiện Viindoo."
-
-#. module: viin_brand_mass_mailing_themes
-#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow2_template
-msgid "Viindoo Experts"
-msgstr "Các Chuyên gia của Viindoo"
-
-#. module: viin_brand_mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow1_template
 msgid ""
-"Viindoo invites you on <span class=\"font-weight: bolder\">[date]</span> at "
-"<span class=\"font-weight: bolder\">[time]</span> for their infamous "
-"roadshow in <span class=\"font-weight: bolder\">[city]</span>: an event that"
-" combines learning and networking in a casual afterwork-like atmosphere."
+"We invite you on <span class=\"font-weight: bolder\">[date]</span> at <span "
+"class=\"font-weight: bolder\">[time]</span> for our roadshow in <span "
+"class=\"font-weight: bolder\">[city]</span>: an event that combines learning"
+" and networking in a casual afterwork-like atmosphere."
 msgstr ""
-"Viindoo mời bạn vào <span class=\"font-weight: bolder\">[ngày]</span> lúc "
-"<span class=\"font-weight: bolder\">[giờ]</span> để tham gia vào sự kiện "
-"roadshow nổi tiếng của họ tại <span class=\"font-weight: bolder\">[thành "
-"phố]</span>: một sự kiện kết hợp học hỏi và kết nối trong không khí thoải "
-"mái giống như một buổi sau giờ làm việc."
+"Chúng tôi mời bạn vào <span class=\"font-weight: bolder\">[ngày]</span> lúc "
+"<span class=\"font-weight: bolder\">[giờ]</span> tham dự roadshow của chúng "
+"tôi tại <span class=\"font-weight: bolder\">[thành phố]</span>: một sự kiện "
+"kết hợp học hỏi và kết nối trong không khí thoải mái như buổi gặp mặt sau "
+"giờ làm."
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid "Weekly Musings"
+msgstr "Bản tin tuần"
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid "What is new this week"
+msgstr "Tin mới trong tuần"
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_social_links
+msgid "X"
+msgstr ""
 
 #. module: viin_brand_mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow2_template
 msgid ""
-"You had the chance to discover Viindoo during a full 3 hours, how great is that?\n"
-"            <br/>Now that you've seen Viindoo in action and asked some questions, you likely need more information to move forward in your project and to work with us. You'll find additional points just below."
+"You had the chance to discover [product] during a full 3 hours, how great is that?\n"
+"            <br/>Now that you've seen [product] in action and asked some questions, you likely need more information to move forward in your project and to work with us. You'll find additional points just below."
 msgstr ""
-"Bạn đã có cơ hội khám phá Viindoo trong suốt 3 giờ, thật tuyệt vời phải không?\n"
-"            <br/>Bây giờ khi bạn đã thấy Viindoo hoạt động và đặt một số câu hỏi, bạn có thể cần thêm thông tin để tiến xa hơn trong dự án của mình và làm việc với chúng tôi. Bạn sẽ tìm thấy những điểm bổ sung ngay dưới đây."
+"Bạn đã có cơ hội khám phá [sản phẩm] trong suốt 3 giờ, thật tuyệt phải không?\n"
+"            <br/>Giờ bạn đã thấy [sản phẩm] hoạt động và đặt vài câu hỏi, có lẽ bạn cần thêm thông tin để triển khai dự án và làm việc cùng chúng tôi. Bạn sẽ thấy các thông tin bổ sung ngay bên dưới."
 
 #. module: viin_brand_mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow2_template
-msgid "You may test Viindoo for free by clicking"
-msgstr "Bạn có thể thử nghiệm Viindoo miễn phí bằng cách nhấp vào"
+msgid "You may test [product] for free by clicking"
+msgstr "Bạn có thể dùng thử [sản phẩm] miễn phí bằng cách nhấp vào"
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow2_template
+msgid "experts"
+msgstr "chuyên gia"
 
 #. module: viin_brand_mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow2_template
@@ -177,6 +292,11 @@ msgid "or"
 msgstr "hoặc"
 
 #. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_event_template
+msgid "our annual event."
+msgstr "sự kiện thường niên."
+
+#. module: viin_brand_mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow2_template
-msgid "read our books about the product"
-msgstr "Đọc các cuốn sách của chúng tôi về sản phẩm"
+msgid "watch our videos about the product"
+msgstr "xem các video của chúng tôi về sản phẩm"

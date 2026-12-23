@@ -1,120 +1,207 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-	<template id="email_designer_themes" inherit_id="mass_mailing.email_designer_themes">
-		<xpath expr="//div[contains(@data-name, 'event')]" position="attributes">
-			<attribute name="data-img">/viin_brand_mass_mailing_themes/static/src/img/theme_imgs/viindoo_thumb</attribute>
-		</xpath>
-        <xpath expr="//div[contains(@data-name, 'newsletter')]" position="attributes">
-            <attribute name="data-img">/viin_brand_mass_mailing_themes/static/src/img/theme_imgs/viindoo_newsletter_thumb</attribute>
+    <template id="email_designer_themes" inherit_id="mass_mailing.email_designer_themes">
+        <xpath expr="//t[@t-set='company_id']" position="after">
+            <t t-set="theme_neutral_social_links" t-value="True"/>
         </xpath>
-	</template>
+        <xpath expr="//t[@t-call='mass_mailing_themes.theme_newsletter_template']" position="attributes">
+            <attribute name="t-call">viin_brand_mass_mailing_themes.theme_newsletter_neutral_template</attribute>
+        </xpath>
+        <xpath expr="//div[@data-name='newsletter']" position="attributes">
+            <attribute name="data-img">/viin_brand_mass_mailing_themes/static/src/img/theme_imgs/newsletter_thumb</attribute>
+        </xpath>
+        <xpath expr="//div[@data-name='bignews']" position="attributes">
+            <attribute name="data-img">/viin_brand_mass_mailing_themes/static/src/img/theme_imgs/bignews_thumb</attribute>
+        </xpath>
+        <xpath expr="//div[@data-name='event']" position="attributes">
+            <attribute name="data-img">/viin_brand_mass_mailing_themes/static/src/img/theme_imgs/event_thumb</attribute>
+        </xpath>
+        <xpath expr="//div[@data-name='roadshow1']" position="attributes">
+            <attribute name="data-img">/viin_brand_mass_mailing_themes/static/src/img/theme_imgs/roadshow_schedule_thumb</attribute>
+        </xpath>
+        <xpath expr="//div[@data-name='roadshow2']" position="attributes">
+            <attribute name="data-img">/viin_brand_mass_mailing_themes/static/src/img/theme_imgs/roadshow_followup_thumb</attribute>
+        </xpath>
+    </template>
 
-	<template id="theme_event_template" inherit_id="mass_mailing_themes.theme_event_template">
-		<xpath expr="//div[hasclass('col-md-4')]/a/img" position="attributes">
-			<attribute name="src">/viin_brand_mass_mailing_themes/static/src/img/theme_default/s_default_img_header_logo.png</attribute>
-		</xpath>
-		<xpath expr="//span[hasclass('display-1-fs')]/font[contains(., 'Odoo Experience')]" position="replace" mode="inner">
-			Viindoo Event.
-		</xpath>
-		<xpath expr="//section[hasclass('s_company_team_shapes')]//p/font[contains(., 'framework')]" position="replace" mode="inner">
-			Go beyond the basics and unlock the full power of Viindoo.
-		</xpath>
-		<xpath expr="//section[hasclass('s_company_team_shapes')]//p/font[contains(., 'smarter and faster')]" position="replace" mode="inner">
-			From idea to implementation, build smarter and faster in Viindoo.
-		</xpath>
-		<xpath expr="//div[contains(@data-name, 'Media item')]//div/p" position="replace" mode="inner">
-			<p>Learn through workshops, product demos, and inspiring talks from Viindoo Experts and Partners.</p>
-		</xpath>
-		<xpath expr="//section[contains(@data-name, 'Call to Action')]//p/font" position="replace" mode="inner">
-			<font style="color: rgb(255, 255, 255);">Viindoo is free for everyone!</font>
-		</xpath>
-		<xpath expr="//div[contains(@data-name, 'Media item')][1]//img" position="attributes">
-			<attribute name="src">/viin_brand_mass_mailing_themes/static/src/img/theme_default/s_default_img_1.png</attribute>
-		</xpath>
-		<xpath expr="//div[contains(@data-name, 'Media item')][2]//img" position="attributes">
-			<attribute name="src">/viin_brand_mass_mailing_themes/static/src/img/theme_default/s_default_img_2.png</attribute>
-		</xpath>
-		<xpath expr="//div[contains(@data-name, 'Media item')][3]//img" position="attributes">
-			<attribute name="src">/viin_brand_mass_mailing_themes/static/src/img/theme_default/s_default_img_3.png</attribute>
-		</xpath>
-	</template>
+    <!-- A sample theme links no account the sending company does not have. -->
+    <template id="social_links" inherit_id="mass_mailing.social_links">
+        <xpath expr="//t[@t-set='updated_links']" position="before">
+            <t t-if="theme_neutral_social_links" t-set="base_social_links" t-value="dict.fromkeys(base_social_links, '#')"/>
+        </xpath>
+    </template>
 
-    <template id="theme_newsletter_template" inherit_id="mass_mailing_themes.theme_newsletter_template">
-        <xpath expr="//h2" position="replace" mode="inner">
-            The story of Viindoo
+    <template id="theme_event_template" inherit_id="mass_mailing_themes.theme_event_template">
+        <xpath expr="//div[hasclass('col-md-4')]/a/img" position="attributes">
+            <attribute name="src">/viin_brand_mass_mailing_themes/static/src/img/theme_event/s_default_image_logo.png</attribute>
         </xpath>
-        <xpath expr="//a[./img[contains(@src, 'social-facebook')]]" position="attributes">
-            <attribute name="href">https://www.facebook.com/Viindoo</attribute>
-            <attribute name="t-att-href">res_company.social_facebook or 'https://www.facebook.com/Viindoo'</attribute>
+        <xpath expr="//div[hasclass('oe_img_bg')]" position="attributes">
+            <attribute name="data-original-src">/viin_brand_mass_mailing_themes/static/src/img/theme_event/s_cover_default_image.jpg</attribute>
+            <attribute name="style">background-image: url('/viin_brand_mass_mailing_themes/static/src/img/theme_event/s_cover_default_image.jpg');</attribute>
         </xpath>
-        <xpath expr="//a[./img[contains(@src, 'social-twitter')]]" position="attributes">
-            <attribute name="href">https://twitter.com/OfficialViindoo</attribute>
-            <attribute name="t-att-href">res_company.social_twitter or 'https://twitter.com/OfficialViindoo'</attribute>
+        <xpath expr="//h1/span[1]/font" position="replace" mode="inner">Join us at</xpath>
+        <xpath expr="//h1/span[2]/font" position="replace" mode="inner">our annual event.</xpath>
+        <xpath expr="//section[hasclass('s_company_team_shapes')]//div[hasclass('row')]/div[1]/p/font" position="replace" mode="inner">Go beyond the basics and get more from the tools you use every day.</xpath>
+        <xpath expr="//section[hasclass('s_company_team_shapes')]//div[hasclass('row')]/div[2]/p/font" position="replace" mode="inner">From idea to implementation, build smarter and faster as a team.</xpath>
+        <xpath expr="//div[@data-name='Media item'][1]//div[hasclass('s_media_list_body')]/p[1]" position="replace" mode="inner">Learn through workshops, product demos, and inspiring talks from our experts and partners.</xpath>
+        <xpath expr="//div[@data-name='Media item'][1]//img" position="attributes">
+            <attribute name="src">/viin_brand_mass_mailing_themes/static/src/img/theme_event/s_default_image_media_list_1.jpg</attribute>
         </xpath>
-        <xpath expr="//a[./img[contains(@src, 'social-linkedin')]]" position="attributes">
-            <attribute name="href">https://www.linkedin.com/company/viindoo</attribute>
-            <attribute name="t-att-href">res_company.social_linkedin or 'https://www.linkedin.com/company/viindoo'</attribute>
+        <xpath expr="//div[@data-name='Media item'][2]//img" position="attributes">
+            <attribute name="src">/viin_brand_mass_mailing_themes/static/src/img/theme_event/s_default_image_media_list_2.jpg</attribute>
         </xpath>
-        <xpath expr="//p[hasclass('text-muted')]/a" position="attributes">
-            <attribute name="href">https://twitter.com/OfficialViindoo</attribute>
-            <attribute name="t-att-href">res_company.social_twitter or 'https://twitter.com/OfficialViindoo'</attribute>
+        <xpath expr="//div[@data-name='Media item'][3]//img" position="attributes">
+            <attribute name="src">/mass_mailing/static/src/img/theme_default/s_default_image_event_1.jpg</attribute>
         </xpath>
-        <xpath expr="//p[hasclass('text-muted')]/a" position="replace" mode="inner">
-            @jane_viindoo
+        <xpath expr="//section[@data-name='Call to Action']//p/font" position="replace" mode="inner">The event is free for everyone!</xpath>
+    </template>
+
+    <template id="theme_bignews_template" inherit_id="mass_mailing_themes.theme_bignews_template">
+        <xpath expr="//img[@data-shape='html_builder/devices/galaxy_front_portrait_half']" position="attributes">
+            <attribute name="src">/html_editor/image_shape/viin_brand_mass_mailing_themes.s_picture_default_image_2/html_builder/devices/galaxy_front_portrait_half.svg</attribute>
         </xpath>
-        <xpath expr="//section[@data-snippet='s_title'][8]/div[hasclass('s_allow_columns')]/h3" position="replace" mode="inner">
-            The Rise of Viindoo
-        </xpath>
-        <xpath expr="//section[@data-snippet='s_text_block'][7]/div/p[5]" position="replace" mode="inner">
-            <p>In May 2019, we renamed the company and product to Viindoo.</p>
-        </xpath>
-        <xpath expr="//section[hasclass('s_footer_social')]//a[./img[contains(@src, 'social-facebook')]]" position="attributes">
-            <attribute name="href">https://www.facebook.com/Viindoo</attribute>
-            <attribute name="t-att-href">res_company.social_facebook or 'https://www.facebook.com/Viindoo'</attribute>
-        </xpath>
-        <xpath expr="//section[hasclass('s_footer_social')]//a[./img[contains(@src, 'social-twitter')]]" position="attributes">
-            <attribute name="href">https://twitter.com/OfficialViindoo</attribute>
-            <attribute name="t-att-href">res_company.social_twitter or 'https://twitter.com/OfficialViindoo'</attribute>
-        </xpath>
-        <xpath expr="//section[hasclass('s_footer_social')]//a[./img[contains(@src, 'social-linkedin')]]" position="attributes">
-            <attribute name="href">https://www.linkedin.com/company/viindoo</attribute>
-            <attribute name="t-att-href">res_company.social_linkedin or 'https://www.linkedin.com/company/viindoo'</attribute>
-        </xpath>
+    </template>
+
+    <template id="theme_newsletter_social_links">
+        <a aria-label="Facebook" title="Facebook" target="_blank" rel="noreferrer" t-att-href="company_id.social_facebook or '#'">
+            <img class="img-fluid o_we_custom_image" alt="Facebook" src="/mass_mailing_themes/static/src/img/theme_newsletter/social-facebook.png" style="width: 30px;"/>
+        </a>&#160;&#160;
+        <a aria-label="X" title="X" target="_blank" rel="noreferrer" t-att-href="company_id.social_twitter or '#'">
+            <img class="img-fluid o_we_custom_image" alt="X" src="/mass_mailing_themes/static/src/img/theme_newsletter/social-twitter.png" style="width: 30px;"/>
+        </a>&#160;&#160;
+        <a aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noreferrer" t-att-href="company_id.social_linkedin or '#'">
+            <img class="img-fluid o_we_custom_image" alt="LinkedIn" src="/mass_mailing_themes/static/src/img/theme_newsletter/social-linkedin.png" style="width: 30px;"/>
+        </a>
+    </template>
+
+    <template id="theme_newsletter_neutral_template">
+        <style id="design-element">
+            .o_layout .o_mail_wrapper .o_mail_wrapper_td {
+                --h1-color: #CE0000;
+                --h1-font-size: 54px;
+
+                --h2-font-weight: bolder;
+
+                --h3-font-size: 16px;
+                --h3-font-weight: bolder;
+
+                --text-font-size: 16px;
+
+                --link-text-decoration-line: underline;
+                --link-color: #212529;
+
+                --btn-primary-background-color: #CE0000;
+                --btn-primary-border-color: #CE0000;
+
+                --btn-secondary-color: #CE0000;
+                --btn-secondary-background-color: #FFFFFF;
+                --btn-secondary-border-color: #CE0000;
+            }
+        </style>
+        <section class="o_snippet_view_in_browser o_mail_snippet_general pt16 pb0" style="text-align: left; padding-left: 15px; padding-right: 15px;" data-vxml="001" data-name="View in Browser">
+            <p><a href="/view" target="_blank">View in Browser</a> - <font style="color: rgb(183, 191, 199);"><span style="font-size: 12.25px" t-out="datetime.datetime.now().strftime('%B %d %Y')"/></font></p>
+        </section>
+        <section class="s_title o_mail_snippet_general pt32 pb32" data-vxml="001" data-snippet="s_title" data-name="Title" style="background-color: rgb(255, 255, 255) !important;">
+            <div class="container s_allow_columns">
+                <h1 style="text-align:center">Weekly Musings</h1>
+            </div>
+        </section>
+        <section class="s_title o_mail_snippet_general px-3 pb0 pt0" data-vxml="001" data-snippet="s_title" data-name="Title">
+            <div class="container s_allow_columns">
+                <h2>The story of the week</h2>
+            </div>
+        </section>
+        <section class="s_header_social o_mail_block_header_social o_mail_snippet_general bg-white px-3 pt24 pb24" data-vxml="001" data-snippet="s_mail_block_header_social" data-name="Left Logo">
+            <div class="container">
+                <div class="col-md-12 o_mail_header_social" style="background-color: rgb(255, 255, 255) !important; text-align: left;">
+                    <t t-call="viin_brand_mass_mailing_themes.theme_newsletter_social_links"/>
+                </div>
+            </div>
+        </section>
+        <section class="s_text_block o_mail_snippet_general px-3 pb24" data-vxml="001" data-snippet="s_text_block" data-name="Text">
+            <div class="container s_allow_columns">
+                <p style="font-size: 14px;" class="small text-muted">News of the week from our team</p>
+            </div>
+        </section>
+        <section class="s_title o_mail_snippet_general px-3 pb0 pt0" data-vxml="001" data-snippet="s_title" data-name="Title">
+            <div class="container s_allow_columns">
+                <h3>What is new this week</h3>
+            </div>
+        </section>
+        <section class="s_text_block o_mail_snippet_general px-3 pt16 pb24" data-vxml="001" data-snippet="s_text_block" data-name="Text">
+            <div class="container s_allow_columns">
+                <p>Share the two or three pieces of news your readers care about most. Start with the one that changes something for them, and say it in the first sentence.</p>
+                <p>Keep each paragraph short. Add a link when there is more to read.</p>
+            </div>
+        </section>
+        <section class="s_cover o_mail_snippet_general" data-vxml="001" data-snippet="s_cover" data-name="Cover">
+            <img src="/mass_mailing_themes/static/src/img/theme_newsletter/s_default_image_block_banner.jpg" alt="Cover image" class="img-fluid w-100 mx-auto"/>
+        </section>
+        <section class="s_title o_mail_snippet_general px-3 pb0 pt0" data-vxml="001" data-snippet="s_title" data-name="Title">
+            <div class="container s_allow_columns">
+                <h3>A story from a customer</h3>
+            </div>
+        </section>
+        <section class="s_text_block o_mail_snippet_general px-3 pt16 pb24" data-vxml="001" data-snippet="s_text_block" data-name="Text">
+            <div class="container s_allow_columns">
+                <p>Tell how one customer solved a problem with your help: what was difficult, what you did together, and what is better now.</p>
+                <p>A short quote from the customer makes the story more convincing.</p>
+            </div>
+        </section>
+        <section class="s_title o_mail_snippet_general px-3 pb0 pt0" data-vxml="001" data-snippet="s_title" data-name="Title">
+            <div class="container s_allow_columns">
+                <h3>Coming next</h3>
+            </div>
+        </section>
+        <section class="s_text_block o_mail_snippet_general px-3 pt16 pb24" data-vxml="001" data-snippet="s_text_block" data-name="Text">
+            <div class="container s_allow_columns">
+                <p>List your next events, launches or opening hours, with dates and a link to register.</p>
+            </div>
+        </section>
+        <section class="s_footer_social o_mail_block_footer_social o_mail_footer_social_center o_mail_snippet_general o_cc o_cc1 pt0 pb0" data-vxml="001" data-snippet="s_mail_block_footer_social" data-name="Footer Center">
+            <div class="container">
+                <div class="col-md-12 o_mail_footer_social pt0 pb0" style="text-align: center;">
+                    <t t-call="viin_brand_mass_mailing_themes.theme_newsletter_social_links"/>
+                </div>
+            </div>
+        </section>
+        <div class="s_hr o_mail_snippet_general pt16 pb16" data-vxml="001" data-snippet="s_hr" data-name="Separator">
+            <hr class="s_hr_1px s_hr_solid" style="border-top-color: rgb(108, 117, 125) !important;"/>
+        </div>
+        <section class="s_footer_social o_mail_block_footer_social o_mail_footer_social_center o_mail_snippet_general o_cc o_cc1 pt0 pb0" data-vxml="001" data-snippet="s_mail_block_footer_social" data-name="Footer Center">
+            <div class="container" style="text-align: center; color:rgb(183, 191, 199) !important;">
+                <t t-foreach="company_id.partner_id._display_address(without_name=True).splitlines()" t-as="address_line">
+                    <span style="font-size: 12px;"><font style="color: rgb(183, 191, 199);" t-out="address_line"/></span>
+                    <br/>
+                </t>
+                <t t-if="company_id.email">
+                    <span style="font-size: 12px;"><font style="color: rgb(183, 191, 199);">You received this email from </font></span>
+                    <a t-attf-href="mailto:{{ company_id.email }}" target="_blank"><span style="font-size: 12px;"><font style="color: rgb(183, 191, 199);" t-out="company_id.email"/></span></a>
+                    <br/>
+                </t>
+                <span style="font-size: 12px;"><font style="color: rgb(183, 191, 199);">To unsubscribe, </font></span><a href="/unsubscribe_from_list" target="_blank"><span style="font-size: 12px;"><font style="color: rgb(183, 191, 199);">click here</font></span></a><span style="font-size: 12px;"><font style="color: rgb(183, 191, 199);">.</font></span>
+            </div>
+        </section>
     </template>
 
     <template id="theme_roadshow1_template" inherit_id="mass_mailing_themes.theme_roadshow1_template">
-        <xpath expr="//section[hasclass('o_mail_snippet_general')]/div/p[./span]" position="replace" mode="inner">
-            Viindoo invites you on <span class="font-weight: bolder">[date]</span> at <span class="font-weight: bolder">[time]</span> for their infamous roadshow in <span class="font-weight: bolder">[city]</span>: an event that combines learning and networking in a casual afterwork-like atmosphere.
-        </xpath>
-        <xpath expr="//section[hasclass('o_mail_snippet_general')][3][./div/p]/div/p" position="replace" mode="inner">
-            Discover Viindoo, the all-in-one management platform, and its apps designed to improve employees' daily tasks. From sales and deliveries, to logistics, marketing and accounting ; learn what are the best available options to digitize your company.
-        </xpath>
-        <xpath expr="//li[1]" position="replace" mode="inner">
-            Interactive Viindoo demo
-        </xpath>
+        <xpath expr="//section[1]/div/p" position="replace" mode="inner">We invite you on <span class="font-weight: bolder">[date]</span> at <span class="font-weight: bolder">[time]</span> for our roadshow in <span class="font-weight: bolder">[city]</span>: an event that combines learning and networking in a casual afterwork-like atmosphere.</xpath>
+        <xpath expr="//section[3]/div/p" position="replace" mode="inner">Discover [product] and see how it can help with your team's daily tasks. Our experts will show you the best options for your company.</xpath>
+        <xpath expr="//tr[@data-name='Schedule Item'][2]//li[1]" position="replace" mode="inner">Interactive [product] demo</xpath>
+        <xpath expr="//section[last()]/div/p[last()]" position="replace" mode="inner"><span style="font-style: italic;"><font class="text-600">The first 20 participants will get a free [gift].</font></span></xpath>
     </template>
 
     <template id="theme_roadshow2_template" inherit_id="mass_mailing_themes.theme_roadshow2_template">
-        <xpath expr="//p[./br]" position="replace" mode="inner">
-            You had the chance to discover Viindoo during a full 3 hours, how great is that?
-            <br/>Now that you've seen Viindoo in action and asked some questions, you likely need more information to move forward in your project and to work with us. You'll find additional points just below.
+        <xpath expr="//section[2]/div/p" position="replace" mode="inner">You had the chance to discover [product] during a full 3 hours, how great is that?
+            <br/>Now that you've seen [product] in action and asked some questions, you likely need more information to move forward in your project and to work with us. You'll find additional points just below.</xpath>
+        <xpath expr="//section[3]//h3" position="replace" mode="inner">Do you wish to use [product]?</xpath>
+        <xpath expr="//section[3]/div/p" position="replace" mode="inner">If you wish to evaluate [product] while taking into account your company's specific needs, you can book a free appointment with one of our <a href="#" target="_blank">experts</a> or <a href="#" target="_blank">watch our videos about the product</a>.</xpath>
+        <xpath expr="//section[4]/div/p[last()]" position="replace" mode="inner">You may test [product] for free by clicking <a href="#" target="_blank">here</a>.</xpath>
+        <xpath expr="//section[5]/div/p[1]/a" position="attributes">
+            <attribute name="href">#</attribute>
         </xpath>
-        <xpath expr="//h3[1]" position="replace" mode="inner">
-            Do you wish to use Viindoo?
-        </xpath>
-        <xpath expr="//p[./a[@href='https://odoo.com/page/tour']]" position="replace" mode="inner">
-            If you wish to evaluate Viindoo while taking into account your company's specific needs, you can book a free appointment with one of our <a href="https://viindoo.com/appointment/a-solution-consultation-1" target="_blank">Viindoo Experts</a> or <a href="https://viindoo.com/viindoo-ebook" target="_blank">read our books about the product</a>.
-        </xpath>
-        <xpath expr="//p[./a[@href='https://odoo.com/trial']]" position="replace" mode="inner">
-            You may test Viindoo for free by clicking <a href="https://viindoo.com/pricing_instance_plan_choose_apps" target="_blank">here</a>.
-        </xpath>
-        <xpath expr="//p[./a[@href='https://odoo.com/r/meeting']][1]/a" position="attributes">
-            <attribute name="href">https://viindoo.com/appointment/a-solution-consultation-1</attribute>
-        </xpath>
-        <!-- Because the xpath is already 2 times above, there is only this 1 element left that has href like this on the DOM -->
-        <xpath expr="//p[./a[@href='https://odoo.com/r/meeting']][1]/a" position="attributes">
-            <attribute name="href">https://viindoo.com/appointment/a-solution-consultation-1</attribute>
+        <xpath expr="//section[5]/div/p[2]/a" position="attributes">
+            <attribute name="href">#</attribute>
         </xpath>
     </template>
-
 </odoo>

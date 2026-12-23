@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="s_picture_default_image_2" model="ir.attachment">
+        <field name="name">s_picture_default_image_2.jpg</field>
+        <field name="type">url</field>
+        <field name="url">/viin_brand_mass_mailing_themes/static/src/img/theme_bignews/s_picture_default_image_2.jpg</field>
+        <field name="public" eval="True"/>
+    </record>
+</odoo>

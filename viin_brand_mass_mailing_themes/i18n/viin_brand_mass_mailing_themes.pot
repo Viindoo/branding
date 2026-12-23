@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-22 02:53+0000\n"
-"PO-Revision-Date: 2026-11-22 02:53+0000\n"
+"POT-Creation-Date: 2026-12-22 05:47+0000\n"
+"PO-Revision-Date: 2026-12-22 05:47+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,17 +16,15 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: viin_brand_mass_mailing_themes
-#: model:ir.module.module,summary:base.module_viin_brand_mass_mailing_themes
-msgid "Theme branding Viindoo for module Mass Mailing Themes"
-msgstr ""
-
-#. module: viin_brand_mass_mailing_themes
 #: model:ir.module.module,description:base.module_viin_brand_mass_mailing_themes
 msgid ""
 "\n"
 "What it does\n"
 "============\n"
-"This module will change color navigate bar, button and logo,v.v in Mass Mailing Themes following Viindoo's brand\n"
+"Makes the sample content of the email marketing themes neutral, so that a company can send it\n"
+"under its own name: the texts, pictures, links and thumbnails advertise no software vendor, and\n"
+"the newsletter footer and social links are those of the sending company.\n"
+"\n"
 "Editions Supported\n"
 "==================\n"
 "1. Community Edition\n"
@@ -34,73 +32,166 @@ msgid ""
 msgstr ""
 
 #. module: viin_brand_mass_mailing_themes
-#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_event_template
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
 msgid ""
-"<font style=\"color: rgb(255, 255, 255);\">Viindoo is free for "
-"everyone!</font>"
+"<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, "
+"199);\">.</font></span>"
 msgstr ""
 
 #. module: viin_brand_mass_mailing_themes
-#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_template
-msgid "@jane_viindoo"
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid ""
+"<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, "
+"199);\">To unsubscribe, </font></span>"
+msgstr ""
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid ""
+"<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, "
+"199);\">You received this email from </font></span>"
+msgstr ""
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid ""
+"<span style=\"font-size: 12px;\"><font style=\"color: rgb(183, 191, "
+"199);\">click here</font></span>"
 msgstr ""
 
 #. module: viin_brand_mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow1_template
 msgid ""
-"Discover Viindoo, the all-in-one management platform, and its apps designed "
-"to improve employees' daily tasks. From sales and deliveries, to logistics, "
-"marketing and accounting ; learn what are the best available options to "
-"digitize your company."
+"<span style=\"font-style: italic;\"><font class=\"text-600\">The first 20 "
+"participants will get a free [gift].</font></span>"
+msgstr ""
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid "A short quote from the customer makes the story more convincing."
+msgstr ""
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid "A story from a customer"
+msgstr ""
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid "Coming next"
+msgstr ""
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid "Cover image"
+msgstr ""
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow1_template
+msgid ""
+"Discover [product] and see how it can help with your team's daily tasks. Our"
+" experts will show you the best options for your company."
 msgstr ""
 
 #. module: viin_brand_mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow2_template
-msgid "Do you wish to use Viindoo?"
+msgid "Do you wish to use [product]?"
+msgstr ""
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_social_links
+msgid "Facebook"
 msgstr ""
 
 #. module: viin_brand_mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_event_template
-msgid "From idea to implementation, build smarter and faster in Viindoo."
+msgid "From idea to implementation, build smarter and faster as a team."
 msgstr ""
 
 #. module: viin_brand_mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_event_template
-msgid "Go beyond the basics and unlock the full power of Viindoo."
+msgid "Go beyond the basics and get more from the tools you use every day."
 msgstr ""
 
 #. module: viin_brand_mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow2_template
 msgid ""
-"If you wish to evaluate Viindoo while taking into account your company's "
+"If you wish to evaluate [product] while taking into account your company's "
 "specific needs, you can book a free appointment with one of our"
 msgstr ""
 
 #. module: viin_brand_mass_mailing_themes
-#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_template
-msgid "In May 2019, we renamed the company and product to Viindoo."
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow1_template
+msgid "Interactive [product] demo"
 msgstr ""
 
 #. module: viin_brand_mass_mailing_themes
-#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow1_template
-msgid "Interactive Viindoo demo"
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_event_template
+msgid "Join us at"
+msgstr ""
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid "Keep each paragraph short. Add a link when there is more to read."
 msgstr ""
 
 #. module: viin_brand_mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_event_template
 msgid ""
-"Learn through workshops, product demos, and inspiring talks from Viindoo "
-"Experts and Partners."
+"Learn through workshops, product demos, and inspiring talks from our experts"
+" and partners."
 msgstr ""
 
 #. module: viin_brand_mass_mailing_themes
-#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_template
-msgid "The Rise of Viindoo"
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_social_links
+msgid "LinkedIn"
 msgstr ""
 
 #. module: viin_brand_mass_mailing_themes
-#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_template
-msgid "The story of Viindoo"
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid ""
+"List your next events, launches or opening hours, with dates and a link to "
+"register."
+msgstr ""
+
+#. module: viin_brand_mass_mailing_themes
+#: model:ir.module.module,summary:base.module_viin_brand_mass_mailing_themes
+msgid "Neutral sample content for the Mass Mailing Themes"
+msgstr ""
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid "News of the week from our team"
+msgstr ""
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid ""
+"Share the two or three pieces of news your readers care about most. Start "
+"with the one that changes something for them, and say it in the first "
+"sentence."
+msgstr ""
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid ""
+"Tell how one customer solved a problem with your help: what was difficult, "
+"what you did together, and what is better now."
+msgstr ""
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_event_template
+msgid "The event is free for everyone!"
+msgstr ""
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid "The story of the week"
+msgstr ""
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid "View in Browser"
 msgstr ""
 
 #. module: viin_brand_mass_mailing_themes
@@ -109,34 +200,44 @@ msgid "Viin Brand Mass Mailing Themes"
 msgstr ""
 
 #. module: viin_brand_mass_mailing_themes
-#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_event_template
-msgid "Viindoo Event."
-msgstr ""
-
-#. module: viin_brand_mass_mailing_themes
-#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow2_template
-msgid "Viindoo Experts"
-msgstr ""
-
-#. module: viin_brand_mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow1_template
 msgid ""
-"Viindoo invites you on <span class=\"font-weight: bolder\">[date]</span> at "
-"<span class=\"font-weight: bolder\">[time]</span> for their infamous "
-"roadshow in <span class=\"font-weight: bolder\">[city]</span>: an event that"
-" combines learning and networking in a casual afterwork-like atmosphere."
+"We invite you on <span class=\"font-weight: bolder\">[date]</span> at <span "
+"class=\"font-weight: bolder\">[time]</span> for our roadshow in <span "
+"class=\"font-weight: bolder\">[city]</span>: an event that combines learning"
+" and networking in a casual afterwork-like atmosphere."
+msgstr ""
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid "Weekly Musings"
+msgstr ""
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_neutral_template
+msgid "What is new this week"
+msgstr ""
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_newsletter_social_links
+msgid "X"
 msgstr ""
 
 #. module: viin_brand_mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow2_template
 msgid ""
-"You had the chance to discover Viindoo during a full 3 hours, how great is that?\n"
-"            <br/>Now that you've seen Viindoo in action and asked some questions, you likely need more information to move forward in your project and to work with us. You'll find additional points just below."
+"You had the chance to discover [product] during a full 3 hours, how great is that?\n"
+"            <br/>Now that you've seen [product] in action and asked some questions, you likely need more information to move forward in your project and to work with us. You'll find additional points just below."
 msgstr ""
 
 #. module: viin_brand_mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow2_template
-msgid "You may test Viindoo for free by clicking"
+msgid "You may test [product] for free by clicking"
+msgstr ""
+
+#. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow2_template
+msgid "experts"
 msgstr ""
 
 #. module: viin_brand_mass_mailing_themes
@@ -150,6 +251,11 @@ msgid "or"
 msgstr ""
 
 #. module: viin_brand_mass_mailing_themes
+#: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_event_template
+msgid "our annual event."
+msgstr ""
+
+#. module: viin_brand_mass_mailing_themes
 #: model_terms:ir.ui.view,arch_db:viin_brand_mass_mailing_themes.theme_roadshow2_template
-msgid "read our books about the product"
+msgid "watch our videos about the product"
 msgstr ""
