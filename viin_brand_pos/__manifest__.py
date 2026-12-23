@@ -38,7 +38,7 @@ Module này sẽ thay đổi màu sắc của thanh điều hướng (navbar), c
     'support': "apps.support@viindoo.com",
 
     'category': 'Sales/Point of Sale',
-    'version': '0.1.3',
+    'version': '0.1.4',
 
     'depends': ['viin_brand', 'point_of_sale'],
 
