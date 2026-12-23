@@ -1,0 +1,20 @@
+Pictures of this module copied or derived from Odoo Community, copyright Odoo S.A., licensed
+under LGPL-3. The license texts are beside this file: LICENSE-LGPL-3.txt, and LICENSE-GPL-3.txt,
+which LGPL-3 builds on.
+
+theme_event/s_cover_default_image.jpg
+    website_event/static/src/img/event_previews/event_1.jpg (module website_event), unmodified
+theme_event/s_default_image_media_list_1.jpg
+    website_event/static/src/img/event_training_0.jpg (module website_event),
+    cropped and resized on 2026-12-22
+theme_event/s_default_image_media_list_2.jpg
+    website_event/static/src/img/event_cover_4.jpg (module website_event),
+    cropped and resized on 2026-12-22
+theme_event/s_default_image_logo.png
+    base/static/img/res_company_logo.png (module base), recoloured to white on 2026-12-22
+theme_bignews/s_picture_default_image_2.jpg
+    mass_mailing_themes/static/src/img/theme_bignews/set_ui_landscape_sm_1.webp to _4.webp
+    (module mass_mailing_themes), cropped, resized and assembled into one picture on 2026-12-22
+theme_imgs/*_thumb_small.webp, theme_imgs/*_thumb_large.webp
+    screenshots taken on 2026-12-22 of the newsletter, big news, event and roadshow themes of
+    module mass_mailing_themes as this module changes them, with the pictures those themes show

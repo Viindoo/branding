@@ -2,13 +2,16 @@
     'name': "Viin Brand Mass Mailing Themes",
     'name_vi_VN': "Giao diện Viindoo cho Mass Mailing Themes",
 
-    'summary': "Theme branding Viindoo for module Mass Mailing Themes",
-    'summary_vi_VN': "Giao diện brand Viindoo cho module Mass Mailing Themes",
+    'summary': "Neutral sample content for the Mass Mailing Themes",
+    'summary_vi_VN': "Nội dung mẫu trung tính cho các mẫu email marketing",
 
     'description': """
 What it does
 ============
-This module will change color navigate bar, button and logo,v.v in Mass Mailing Themes following Viindoo's brand
+Makes the sample content of the email marketing themes neutral, so that a company can send it
+under its own name: the texts, pictures, links and thumbnails advertise no software vendor, and
+the newsletter footer and social links are those of the sending company.
+
 Editions Supported
 ==================
 1. Community Edition
@@ -18,7 +21,10 @@ Editions Supported
     'description_vi_VN': """
 Ứng dụng này làm gì
 ===================
-Module này sẽ thay đổi giao diện module Mass Mailing Themes theo thương hiệu Viindoo
+Làm cho nội dung mẫu của các mẫu email marketing trở nên trung tính, để doanh nghiệp gửi đi dưới
+tên của mình: chữ, hình, liên kết và ảnh thu nhỏ không quảng cáo nhà cung cấp phần mềm nào, chân
+thư bản tin và liên kết mạng xã hội là của công ty gửi.
+
 Ấn bản được Hỗ trợ
 ==================
 1. Ấn bản Community
@@ -31,11 +37,12 @@ Module này sẽ thay đổi giao diện module Mass Mailing Themes theo thươn
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
     'category': 'Marketing/Email Marketing',
-    'version': '0.1.1',
+    'version': '0.1.2',
 
     'depends': ['mass_mailing_themes'],
 
     'data': [
+        'data/ir_attachment_data.xml',
         'views/mass_mailing_themes_templates.xml',
     ],
     'installable': True,
