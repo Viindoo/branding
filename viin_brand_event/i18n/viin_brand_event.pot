@@ -51,3 +51,23 @@ msgid ""
 "Finished events. Viindoo will automatically move them to this stage once "
 "their end date has passed."
 msgstr ""
+
+#. module: viin_brand_event
+#: model:ir.model,name:viin_brand_event.model_event_event_ticket
+msgid "Event Ticket"
+msgstr ""
+
+#. module: viin_brand_event
+#: model:ir.model.fields,field_description:viin_brand_event.field_event_event_ticket__color
+msgid "Color"
+msgstr ""
+
+#. module: viin_brand_event
+#: model:ir.model.fields,field_description:viin_brand_event.field_event_event_ticket__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: viin_brand_event
+#: model:ir.model.fields,field_description:viin_brand_event.field_event_event_ticket__id
+msgid "ID"
+msgstr ""
