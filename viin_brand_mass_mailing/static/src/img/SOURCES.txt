@@ -1,0 +1,7 @@
+Pictures of this module copied or derived from Odoo Community, copyright Odoo S.A., licensed
+under LGPL-3. The license texts are beside this file: LICENSE-LGPL-3.txt, and LICENSE-GPL-3.txt,
+which LGPL-3 builds on.
+
+snippets_thumbs/*.svg
+    mass_mailing/static/src/img/snippets_thumbs/, same file names (module mass_mailing), accent colour
+    changed to #00BBCE on 2026-12-22

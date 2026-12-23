@@ -36,7 +36,7 @@ Module này sẽ thay đổi giao diện các module Email Marketing theo thươ
     'support': "apps.support@viindoo.com",
 
     'category': 'Marketing/Email Marketing',
-    'version': '0.1.2',
+    'version': '0.1.3',
 
     'depends': ['mass_mailing', 'viin_brand'],
 
@@ -54,6 +54,7 @@ Module này sẽ thay đổi giao diện các module Email Marketing theo thươ
     'assets': {
         'mass_mailing.assets_builder': [
             'viin_brand_mass_mailing/static/src/snippets/mass_mailing_snippets.xml',
+            'viin_brand_mass_mailing/static/src/builder/snippets/brand_thumbnails.js',
             'viin_brand_mass_mailing/static/src/builder/components/company_update_dialog.js',
             'viin_brand_mass_mailing/static/src/builder/plugins/social_media_option_plugin.js',
         ],
