@@ -38,7 +38,7 @@ của dữ liệu demo của Sự kiện.
     'support': "apps.support@viindoo.com",
 
     'category': 'Marketing/Events',
-    'version': '0.1.2',
+    'version': '0.1.3',
 
     'depends': ['website_event', 'viin_brand'],
 
