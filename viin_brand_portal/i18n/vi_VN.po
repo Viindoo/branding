@@ -55,3 +55,18 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:viin_brand_portal.portal_record_sidebar
 msgid "Viindoo Logo"
 msgstr "Logo Viindoo"
+
+#. module: viin_brand_portal
+#: model:ir.model.fields,field_description:viin_brand_portal.field_ir_http__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: viin_brand_portal
+#: model:ir.model,name:viin_brand_portal.model_ir_http
+msgid "HTTP Routing"
+msgstr "Định tuyến HTTP"
+
+#. module: viin_brand_portal
+#: model:ir.model.fields,field_description:viin_brand_portal.field_ir_http__id
+msgid "ID"
+msgstr ""

@@ -32,7 +32,7 @@ Module này sẽ thay đổi giao diện các module Portal theo thương hiệu
     'support': "apps.support@viindoo.com",
 
     'category': 'Website/Website',
-    'version': '0.1.2',
+    'version': '0.1.3',
 
     'depends': ['portal', 'viin_brand'],
 
