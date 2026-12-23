@@ -77,9 +77,8 @@ describe("ViinHomeMenu Enter-to-launch", () => {
 
     describe("a query is typed, nothing explicitly highlighted", () => {
         beforeEach(() => {
-            // "Sales" ranks ahead of "Wholesale" for the query "sale": fuzzyLookup scores an
-            // earlier, more-consecutive match higher, and "sale" sits at the very start of
-            // "Sales" but only after "Whole" in "Wholesale" - so filteredApps[0] is deterministic.
+            // "sale" starts a word of "Sales" and sits inside a word of "Wholesale", so "Sales"
+            // is the best match.
             defineMenus([
                 { id: 1, name: "Sales", xmlid: "app.sales" },
                 { id: 2, name: "Wholesale", xmlid: "app.wholesale" },

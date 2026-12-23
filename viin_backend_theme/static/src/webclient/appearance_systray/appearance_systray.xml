@@ -1,11 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
 
-  <!-- Core Dropdown/DropdownItem give keyboard navigation and focus management;
-       role=menuitemradio + aria-checked expose the current choice to assistive tech. Every change
-       is delegated to the ViinThemePlugin. -->
+  <!-- role=menuitemradio + aria-checked expose the current choice to assistive tech. Every change is
+       delegated to the ViinThemePlugin. A button, so Enter and Space work outside a dropdown too. -->
+  <t t-name="viin_backend_theme.ViinAppearanceChoices">
+    <div class="o_viin_appearance_group" role="presentation">Theme</div>
+    <DropdownItem t-foreach="this.schemes" t-as="opt" t-key="opt.value" tag="'button'"
+        class="this.optionClass(this.viinTheme.scheme() === opt.value)"
+        onSelected="() => this.setScheme(opt.value)"
+        attrs="{ type: 'button', role: 'menuitemradio', 'data-value': opt.value, 'aria-checked': this.viinTheme.scheme() === opt.value ? 'true' : 'false' }">
+      <span class="d-flex align-items-center w-100">
+        <i class="oi me-2" t-att-data-icon="opt.icon" aria-hidden="true"/>
+        <span t-out="opt.label"/>
+        <i t-if="this.viinTheme.scheme() === opt.value" class="oi ms-auto" data-icon="check" aria-hidden="true"/>
+      </span>
+    </DropdownItem>
+
+    <div role="separator" class="dropdown-divider"/>
+
+    <div class="o_viin_appearance_group" role="presentation">Density</div>
+    <DropdownItem t-foreach="this.densities" t-as="opt" t-key="opt.value" tag="'button'"
+        class="this.optionClass(this.viinTheme.density() === opt.value)"
+        onSelected="() => this.setDensity(opt.value)"
+        attrs="{ type: 'button', role: 'menuitemradio', 'data-value': opt.value, 'aria-checked': this.viinTheme.density() === opt.value ? 'true' : 'false' }">
+      <span class="d-flex align-items-center w-100">
+        <i class="oi me-2" t-att-data-icon="opt.icon" aria-hidden="true"/>
+        <span t-out="opt.label"/>
+        <i t-if="this.viinTheme.density() === opt.value" class="oi ms-auto" data-icon="check" aria-hidden="true"/>
+      </span>
+    </DropdownItem>
+  </t>
+
   <t t-name="viin_backend_theme.ViinAppearanceSystray">
-    <div class="o_viin_appearance d-flex align-items-center">
+    <div class="o_viin_appearance d-none d-md-flex align-items-center">
       <Dropdown>
         <button type="button" class="o_viin_appearance_toggle btn"
                 title="Appearance" aria-label="Appearance" aria-haspopup="menu">
@@ -13,33 +40,15 @@
         </button>
 
         <t t-set-slot="content">
-          <div class="o_viin_appearance_group" role="presentation">Theme</div>
-          <DropdownItem t-foreach="this.schemes" t-as="opt" t-key="opt.value"
-              class="{ 'o_viin_appearance_option': true, active: this.viinTheme.scheme() === opt.value, 'dropdown-item_active_noarrow': true }"
-              onSelected="() => this.setScheme(opt.value)"
-              attrs="{ role: 'menuitemradio', 'aria-checked': this.viinTheme.scheme() === opt.value ? 'true' : 'false' }">
-            <span class="d-flex align-items-center w-100">
-              <i class="oi me-2" t-att-data-icon="opt.icon" aria-hidden="true"/>
-              <span t-out="opt.label"/>
-              <i t-if="this.viinTheme.scheme() === opt.value" class="oi ms-auto" data-icon="check" aria-hidden="true"/>
-            </span>
-          </DropdownItem>
-
-          <div role="separator" class="dropdown-divider"/>
-
-          <div class="o_viin_appearance_group" role="presentation">Density</div>
-          <DropdownItem t-foreach="this.densities" t-as="opt" t-key="opt.value"
-              class="{ 'o_viin_appearance_option': true, active: this.viinTheme.density() === opt.value, 'dropdown-item_active_noarrow': true }"
-              onSelected="() => this.setDensity(opt.value)"
-              attrs="{ role: 'menuitemradio', 'aria-checked': this.viinTheme.density() === opt.value ? 'true' : 'false' }">
-            <span class="d-flex align-items-center w-100">
-              <i class="oi me-2" t-att-data-icon="opt.icon" aria-hidden="true"/>
-              <span t-out="opt.label"/>
-              <i t-if="this.viinTheme.density() === opt.value" class="oi ms-auto" data-icon="check" aria-hidden="true"/>
-            </span>
-          </DropdownItem>
+          <ViinAppearanceChoices/>
         </t>
       </Dropdown>
+    </div>
+  </t>
+
+  <t t-name="viin_backend_theme.ViinAppearanceUserMenu">
+    <div class="o_viin_appearance_menu" role="menu" aria-label="Appearance">
+      <ViinAppearanceChoices itemClass="'rounded px-2 py-2'"/>
     </div>
   </t>
 

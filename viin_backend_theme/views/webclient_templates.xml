@@ -3,9 +3,10 @@
     <!-- Boot reflection (FOUC free): stamp the theme-owned density attribute onto the html root so the
          backend renders the correct row density on the very first server render, before any JS runs.
          data-viin-density comes from the viin_density cookie, defaulting to comfortable. The
-         color_scheme (data-bs-theme) reflection is owned by viin_brand, which sets the html_data
-         argument of the layout call; the density rides the html element itself so neither module
-         overrides the other. Only the web client page carries it. -->
+         color_scheme (data-bs-theme) reflection is owned by viin_brand, which stamps it on the same
+         html element; the two attributes are distinct, so neither module overrides the other. Only
+         a page of the web client class carries them: the web client, and the project and
+         subcontracting pages the customer portal embeds. -->
     <template id="layout" inherit_id="web.layout" name="web.layout.inherit.viin.backend.theme">
         <xpath expr="//html" position="attributes">
             <attribute name="t-att-data-viin-density">(request.httprequest.cookies.get('viin_density') or 'comfortable') if 'o_web_client' in (body_classname or '') else None</attribute>

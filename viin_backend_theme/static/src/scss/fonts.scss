@@ -1,2 +1,19 @@
-// Web-font @font-face rules for the self-hosted Montserrat and Roboto woff2 subsets belong here.
-// No font file is vendored, so the stacks in primary_variables.scss resolve to their system fallbacks.
+// The brand typefaces of the backend, drawn from the files core ships under web/static/fonts, so a
+// page loads them from the server it came from. core's web/static/fonts/fonts.scss is not reused:
+// it also declares faces hosted on a third-party server.
+@each $-family, $-weights in (
+    "Roboto": (400 "Regular", 500 "Medium", 700 "Bold"),
+    "Montserrat": (400 "Regular", 500 "Medium", 600 "SemiBold", 700 "Bold")
+) {
+    @each $-weight, $-name in $-weights {
+        @each $-style, $-suffix in (normal $-name, italic if($-weight == 400, "Italic", "#{$-name}Italic")) {
+            @font-face {
+                font-family: $-family;
+                src: url("/web/static/fonts/google/#{$-family}/#{$-family}-#{$-suffix}.ttf") format("truetype");
+                font-weight: $-weight;
+                font-style: $-style;
+                font-display: swap;
+            }
+        }
+    }
+}

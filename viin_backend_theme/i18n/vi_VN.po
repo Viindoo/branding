@@ -16,6 +16,30 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: viin_backend_theme
+#. odoo-javascript
+#: code:addons/viin_backend_theme/static/src/webclient/viin_theme_plugin.js:0
+msgid "Apply"
+msgstr "Áp dụng"
+
+#. module: viin_backend_theme
+#. odoo-javascript
+#: code:addons/viin_backend_theme/static/src/webclient/appearance_systray/appearance_systray.js:0
+msgid "Device"
+msgstr "Theo thiết bị"
+
+#. module: viin_backend_theme
+#. odoo-javascript
+#: code:addons/viin_backend_theme/static/src/webclient/viin_theme_plugin.js:0
+msgid "Your device switched to the dark theme."
+msgstr "Thiết bị đã chuyển sang giao diện tối."
+
+#. module: viin_backend_theme
+#. odoo-javascript
+#: code:addons/viin_backend_theme/static/src/webclient/viin_theme_plugin.js:0
+msgid "Your device switched to the light theme."
+msgstr "Thiết bị đã chuyển sang giao diện sáng."
+
+#. module: viin_backend_theme
 #: model:ir.module.module,description:base.module_viin_backend_theme
 msgid ""
 "\n"
@@ -28,8 +52,9 @@ msgid ""
 "\n"
 "* the flat \"Applications\" home menu, and the apps-menu icon repurposed into its launcher\n"
 "  (navigation);\n"
-"* a density toggle and an appearance systray for the light/dark scheme switch, backed by a\n"
-"  dedicated personalisation plugin (personalisation);\n"
+"* a light / dark / follow-the-device appearance switch and a density toggle, in the top bar of a\n"
+"  wide screen and in the user menu of a phone, with a notice when the device switches between light\n"
+"  and dark (personalisation);\n"
 "* Montserrat / Roboto typography, with the rich-text editor reverted to core's portable font\n"
 "  stack so an outgoing mail body is never inlined with a face the recipient does not have\n"
 "  (typography);\n"
@@ -49,8 +74,9 @@ msgstr ""
 "\n"
 "* menu trang chủ \"Ứng dụng\" dạng phẳng, và biểu tượng menu ứng dụng được chuyển thành bộ khởi\n"
 "  chạy của nó (điều hướng);\n"
-"* nút chuyển mật độ hiển thị và khay hệ thống chọn giao diện sáng/tối, dựa trên một plugin cá\n"
-"  nhân hóa riêng (cá nhân hóa);\n"
+"* bộ chọn giao diện sáng / tối / theo thiết bị và nút chuyển mật độ hiển thị, nằm trên thanh\n"
+"  trên cùng ở màn rộng và trong menu người dùng ở điện thoại, có thông báo khi thiết bị đổi giữa\n"
+"  sáng và tối (cá nhân hóa);\n"
 "* kiểu chữ Montserrat / Roboto, trong đó trình soạn thảo văn bản đa dạng được trả về bộ phông chữ\n"
 "  phổ dụng của core để nội dung email gửi đi không bao giờ bị nhúng một kiểu chữ mà người nhận\n"
 "  không có (kiểu chữ);\n"
@@ -108,7 +134,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/viin_backend_theme/static/src/webclient/appearance_systray/appearance_systray.js:0
 msgid "Compact"
-msgstr "Thu gọn"
+msgstr "Gọn"
 
 #. module: viin_backend_theme
 #. odoo-javascript
@@ -199,15 +225,9 @@ msgstr "Bỏ qua để đến nội dung chính"
 
 #. module: viin_backend_theme
 #. odoo-javascript
-#: code:addons/viin_backend_theme/static/src/webclient/appearance_systray/appearance_systray.js:0
-msgid "System"
-msgstr "Hệ thống"
-
-#. module: viin_backend_theme
-#. odoo-javascript
 #: code:addons/viin_backend_theme/static/src/webclient/appearance_systray/appearance_systray.xml:0
 msgid "Theme"
-msgstr "Chủ đề"
+msgstr "Giao diện"
 
 #. module: viin_backend_theme
 #: model:ir.model,name:viin_backend_theme.model_res_users

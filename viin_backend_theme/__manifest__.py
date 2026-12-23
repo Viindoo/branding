@@ -12,8 +12,9 @@ surface:
 
 * the flat "Applications" home menu, and the apps-menu icon repurposed into its launcher
   (navigation);
-* a density toggle and an appearance systray for the light/dark scheme switch, backed by a
-  dedicated personalisation plugin (personalisation);
+* a light / dark / follow-the-device appearance switch and a density toggle, in the top bar of a
+  wide screen and in the user menu of a phone, with a notice when the device switches between light
+  and dark (personalisation);
 * Montserrat / Roboto typography, with the rich-text editor reverted to core's portable font
   stack so an outgoing mail body is never inlined with a face the recipient does not have
   (typography);
@@ -26,7 +27,7 @@ recompile live in ``viin_brand``, read from its brand-primary SSOT.
     'author': "Viindoo",
     'website': "https://viindoo.com",
     'category': 'Hidden',
-    'version': '0.1.4',
+    'version': '0.1.5',
     'installable': True,
     'auto_install': True,
     'license': 'OPL-1',
@@ -69,8 +70,8 @@ recompile live in ``viin_brand``, read from its brand-primary SSOT.
             'viin_backend_theme/static/src/home_menu/home_menu.js',
             'viin_backend_theme/static/src/home_menu/home_menu.xml',
             'viin_backend_theme/static/src/skeleton/skeleton.scss',
-            # The scheme toggle persists (cookie and res.users.viin_color_scheme) then reloads,
-            # because dark is a server-selected bundle that cannot be swapped without a reload.
+            # The scheme toggle persists res.users.viin_color_scheme then reloads, because dark is a
+            # server-selected bundle that cannot be swapped without a reload.
             # Density is applied instantly.
             'viin_backend_theme/static/src/webclient/viin_theme_plugin.js',
             'viin_backend_theme/static/src/webclient/appearance_systray/appearance_systray.scss',

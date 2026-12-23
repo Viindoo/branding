@@ -1,7 +1,8 @@
 // ViinHomeMenu: the flat "Applications" grid (client action tag "viin_home_menu"). One dense grid
-// with no category sections. Search-first: filters with the core fuzzyLookup; the arrow keys move a
-// highlight across the responsive grid and Enter launches the highlighted app. Icons load lazily.
-// Reads the native menuService app list and launches via menuService.selectMenu.
+// with no category sections. Search-first: apps and menu entries are ranked against what is typed
+// (matchRank); the arrow keys move a highlight across the responsive grid and Enter launches the
+// highlighted app. Icons load lazily. Reads the native menuService app list and launches via
+// menuService.selectMenu.
 //
 // Per-user drag-reorder: the grid is ordered by the user's stored res.users.viin_home_app_order (app
 // root-menu xmlids); a press-drag reorders the tiles and persists the new order to that
@@ -68,6 +69,53 @@ const { DateTime } = luxon;
 // menu entry, which is noise rather than a result (apps are still searched from one character).
 const MENU_SEARCH_MIN_LENGTH = 2;
 const MENU_SEARCH_MAX_RESULTS = 15;
+
+// How well typed text matches a label, the lower the better.
+const WHOLE_WORD = 0;
+const WORD_START = 1;
+const INSIDE_WORD = 2;
+const INITIALS = 3;
+const NO_MATCH = Infinity;
+// An entry found through its app path ranks below every entry found by its own name.
+const PATH_PENALTY = 3;
+
+/** What a label is searched by: its accent-less text, its words and their initials. */
+function searchKey(label) {
+    const text = normalize(label);
+    const words = text.split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
+    return { text, words, initials: words.map((word) => word[0]).join("") };
+}
+
+function wordRank(typed, { text, words }) {
+    if (words.includes(typed)) {
+        return WHOLE_WORD;
+    }
+    if (words.some((word) => word.startsWith(typed))) {
+        return WORD_START;
+    }
+    return text.includes(typed) ? INSIDE_WORD : NO_MATCH;
+}
+
+/** Every typed word has to be found: the weakest one ranks the label. */
+function wordsRank(typedWords, key) {
+    return Math.max(...typedWords.map((typed) => wordRank(typed, key)));
+}
+
+/** The rank of a label by its words, or by their initials ("pos" for Point of Sale). */
+function matchRank(typedWords, key) {
+    const byInitials =
+        typedWords.length === 1 && key.initials.startsWith(typedWords[0]) ? INITIALS : NO_MATCH;
+    return Math.min(wordsRank(typedWords, key), byInitials);
+}
+
+/** The entries that match, best rank first; entries of one rank keep their order. */
+function rankEntries(entries, rankOf) {
+    return entries
+        .map((entry) => ({ entry, rank: rankOf(entry) }))
+        .filter(({ rank }) => rank !== NO_MATCH)
+        .sort((a, b) => a.rank - b.rank)
+        .map(({ entry }) => entry);
+}
 
 export class ViinHomeMenu extends Component {
     static template = "viin_backend_theme.ViinHomeMenu";
@@ -271,12 +319,22 @@ export class ViinHomeMenu extends Component {
         }
     }
 
+    /** The words of the query, as labels are searched. */
+    get typedWords() {
+        return normalize(this.state.query).split(/\s+/).filter(Boolean);
+    }
+
     get filteredApps() {
-        const query = this.state.query.trim();
-        if (!query) {
+        const typedWords = this.typedWords;
+        if (!typedWords.length) {
             return this.apps;
         }
-        return fuzzyLookup(query, this.apps, (app) => app.name);
+        const ranked = rankEntries(this.apps, (app) => matchRank(typedWords, searchKey(app.name)));
+        if (ranked.length || this.menuMatches.length) {
+            return ranked;
+        }
+        // Letters merely appearing in order ("tnk") count only when nothing matches better.
+        return fuzzyLookup(this.state.query.trim(), this.apps, (app) => app.name);
     }
 
     /**
@@ -294,8 +352,8 @@ export class ViinHomeMenu extends Component {
                             menu: child,
                             name: child.name,
                             path,
-                            nameKey: normalize(child.name),
-                            pathKey: normalize(`${child.name} ${path}`),
+                            nameKey: searchKey(child.name),
+                            pathKey: searchKey(`${child.name} ${path}`),
                         });
                     }
                     walk(child, [...trail, child.name]);
@@ -311,21 +369,18 @@ export class ViinHomeMenu extends Component {
 
     /** Menu entries (sub-menus) matching the query, found by typing so it works on touch screens. */
     get menuMatches() {
-        const query = this.state.query.trim();
-        if (query.length < MENU_SEARCH_MIN_LENGTH) {
+        if (this.state.query.trim().length < MENU_SEARCH_MIN_LENGTH) {
             return [];
         }
-        // Every typed word must appear (case- and accent-insensitively) in the entry's name or its
-        // app path; the apps' letters-in-order fuzzy match would match nearly anything across a few
-        // hundred entries. Entries whose own name holds all the words come first.
-        const words = normalize(query).split(/\s+/).filter(Boolean);
-        const hits = this.menuItems.filter((item) => words.every((w) => item.pathKey.includes(w)));
-        const rank = (item) => (words.every((w) => item.nameKey.includes(w)) ? 0 : 1);
-        return hits
-            .map((item, index) => ({ item, index }))
-            .sort((a, b) => rank(a.item) - rank(b.item) || a.index - b.index)
-            .slice(0, MENU_SEARCH_MAX_RESULTS)
-            .map((entry) => entry.item);
+        // Words are looked for in the entry's name and then in its app path, never as mere letters
+        // in order, which match nearly anything across a few hundred entries.
+        const typedWords = this.typedWords;
+        return rankEntries(this.menuItems, (item) =>
+            Math.min(
+                matchRank(typedWords, item.nameKey),
+                wordsRank(typedWords, item.pathKey) + PATH_PENALTY
+            )
+        ).slice(0, MENU_SEARCH_MAX_RESULTS);
     }
 
     get greeting() {
