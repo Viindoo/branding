@@ -148,7 +148,7 @@ msgstr "Thông tin Viindoo"
 #. odoo-javascript
 #: code:addons/viin_brand_website/static/src/builder/plugins/options/website_builder_brand.xml:0
 msgid "Viindoo Menu"
-msgstr ""
+msgstr "Menu Viindoo"
 
 #. module: viin_brand_website
 #: model_terms:ir.ui.view,arch_db:viin_brand_website.show_website_info

@@ -29,7 +29,7 @@ Editions Supported
     'support': "apps.support@viindoo.com",
 
     'category': 'Website/Website',
-    'version': '0.1.5',
+    'version': '0.1.6',
 
     # viin_brand owns the Apps action domain that data/ir_module_module_data.xml re-applies
     'depends': ['website', 'viin_brand'],
@@ -57,6 +57,7 @@ Editions Supported
             'viin_brand_website/static/src/builder/plugins/options/countdown_brand.edit.xml',
         ],
         'website.website_builder_assets': [
+            'viin_brand_website/static/src/builder/snippets/brand_thumbnails.js',
             'viin_brand_website/static/src/builder/plugins/options/website_info_option.xml',
             'viin_brand_website/static/src/builder/plugins/options/website_builder_brand.xml',
             'viin_brand_website/static/src/builder/plugins/options/facebook_option_plugin.js',
@@ -72,6 +73,7 @@ Editions Supported
             'website/static/src/builder/plugins/options/countdown.edit.xml',
             'viin_brand_website/static/src/builder/plugins/options/countdown_brand.edit.xml',
             'viin_brand_website/static/tests/builder/website_builder_brand.test.js',
+            'viin_brand_website/static/tests/builder/brand_thumbnails.test.js',
             # Core's builder tests compare the computed palette with core's own colours, read from
             # the production frontend bundle the builder iframe loads, which must stay branded.
             # Each copy is the core file with the literals the brand changes realigned
