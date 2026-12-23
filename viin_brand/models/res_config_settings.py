@@ -14,6 +14,17 @@ def get_settings_context(context):
     return values if isinstance(values, dict) else None
 
 
+def _renders_nothing(node):
+    """Return whether a child of a settings block or app shows the user nothing.
+
+    A comment, an element the view always hides, or a ``div`` placeholder with no element and no
+    text, which other modules fill through an inherited view.
+    """
+    if not isinstance(node.tag, str) or node.get('invisible') == '1':
+        return True
+    return node.tag == 'div' and not len(node) and not (node.text or '').strip()
+
+
 def get_settings_app(context):
     """Return the settings app the context of an action opens on, ``None`` when it names none."""
     return (get_settings_context(context) or {}).get('module')
@@ -22,7 +33,12 @@ def get_settings_app(context):
 class ResConfigSettings(models.TransientModel):
     _inherit = 'res.config.settings'
 
+    # TODO: remove in 21.0
+    # Unused on 20.0: website declares a field of this name for the favicon of a website; the company
+    # box of the settings uses company_favicon.
     favicon = fields.Binary(related='company_id.favicon', readonly=False)
+    # a label of its own: two fields of one model sharing a label log a warning
+    company_favicon = fields.Binary(string="Current Company Favicon", related='company_id.favicon', readonly=False)
 
     @api.model
     def _get_hidden_setting_xpaths(self):
@@ -87,7 +103,9 @@ class ResConfigSettings(models.TransientModel):
         for node in hidden:
             node.set('invisible', '1')
 
-        for container_tag, child_tag in (('block', 'setting'), ('app', 'block')):
+        for container_tag in ('block', 'app'):
             for container in doc.xpath('//%s' % container_tag):
-                if all(child.tag == child_tag and child.get('invisible') == '1' for child in container):
+                if not (container.text or '').strip() and all(
+                    _renders_nothing(child) and not (child.tail or '').strip() for child in container
+                ):
                     container.set('invisible', '1')

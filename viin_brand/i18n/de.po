@@ -42,7 +42,7 @@ msgid ""
 "  * dialogs and error dialogs carry the Viindoo name, and documentation links point to Viindoo's\n"
 "    documentation\n"
 "\n"
-"* Let every user choose a Light, Dark or System color scheme in their Preferences, with the\n"
+"* Let every user choose a Light, Dark or Device color scheme in their Preferences, with the\n"
 "  Viindoo brand palette in both schemes\n"
 "\n"
 "* Do not bother users with Enterprise-only offers\n"
@@ -81,7 +81,7 @@ msgstr ""
 "  * Dialoge und Fehlerdialoge tragen den Namen von Viindoo, und Dokumentationslinks verweisen auf die\n"
 "    Dokumentation von Viindoo\n"
 "\n"
-"* Jeder Benutzer kann in seinen Einstellungen ein helles, dunkles oder System-Farbschema wählen, mit\n"
+"* Jeder Benutzer kann in seinen Einstellungen ein helles, dunkles oder Geräte-Farbschema wählen, mit\n"
 "  der Viindoo-Markenpalette in beiden Schemata\n"
 "\n"
 "* Benutzer nicht mit Angeboten belästigen, die nur in der Enterprise-Edition verfügbar sind\n"
@@ -132,10 +132,9 @@ msgstr "Aktionsfenster"
 
 #. module: viin_brand
 #: model:ir.model.fields,help:viin_brand.field_res_users__viin_color_scheme
-msgid ""
-"Backend appearance: Light, Dark, or System (follow the device preference)."
+msgid "Backend appearance: Light, Dark, or Device (follow the device setting)."
 msgstr ""
-"Darstellung des Backends: Hell, Dunkel oder System (folgt der "
+"Darstellung des Backends: Hell, Dunkel oder Gerät (folgt der "
 "Geräteeinstellung)."
 
 #. module: viin_brand
@@ -192,6 +191,11 @@ msgstr ""
 #: model:ir.model,name:viin_brand.model_res_company
 msgid "Company"
 msgstr "Unternehmen"
+
+#. module: viin_brand
+#: model:ir.model.fields,field_description:viin_brand.field_res_config_settings__company_favicon
+msgid "Current Company Favicon"
+msgstr "Favicon des aktuellen Unternehmens"
 
 #. module: viin_brand
 #: model:ir.model.fields,field_description:viin_brand.field_res_company__favicon
@@ -386,8 +390,8 @@ msgstr ""
 
 #. module: viin_brand
 #: model:ir.model.fields.selection,name:viin_brand.selection__res_users__viin_color_scheme__auto
-msgid "System"
-msgstr ""
+msgid "Device"
+msgstr "Gerät"
 
 #. module: viin_brand
 #. odoo-python
@@ -399,6 +403,7 @@ msgstr ""
 
 #. module: viin_brand
 #: model:ir.model.fields,help:viin_brand.field_res_company__favicon
+#: model:ir.model.fields,help:viin_brand.field_res_config_settings__company_favicon
 #: model:ir.model.fields,help:viin_brand.field_res_config_settings__favicon
 msgid ""
 "This field holds the image used to display a favicon for a given company."
@@ -552,3 +557,69 @@ msgstr ""
 "Erstellen und verwalten Sie die Unternehmen, die über Viindoo von hier aus "
 "verwaltet werden sollen. Geschäfte oder Filialen können hier erstellt und "
 "gepflegt werden."
+
+#. module: base
+#: model_terms:ir.actions.act_window,help:base.act_ir_actions_todo_form
+msgid ""
+"The configuration wizards are used to help you configure a new instance of "
+"Viindoo. They are launched during the installation of new modules, but you "
+"can choose to restart some wizards manually from this menu."
+msgstr ""
+"Die Konfigurationsassistenten helfen bei der Implementierung von Viindoo. Sie"
+" werden üblicherweise während der Installation von Modulen gestartet. Einige "
+"Assistenten können auch über ein Menü manuell gestartet werden."
+
+#. module: base
+#: model_terms:ir.actions.act_window,help:base.grant_menu_access
+msgid ""
+"Manage and customize the items available and displayed in your Viindoo system"
+" menu. You can delete an item by clicking on the box at the beginning of each"
+" line and then delete it through the button that appeared. Items can be "
+"assigned to specific groups in order to make them accessible to some users "
+"within the system."
+msgstr ""
+"Verwalten Sie die in Ihrem Viindoo-Systemmenü verfügbaren und angezeigten "
+"Elemente und passen Sie sie an. Sie können ein Element durch Anklicken des "
+"Feldes zu Beginn jeder Zeile und durch Klick auf die angezeigte Schaltfläche "
+"löschen. Elemente können bestimmten Gruppen zugewiesen werden, um Benutzern "
+"Berechtigungen und Zugriff zu geben."
+
+#. module: base
+#: model_terms:ir.actions.act_window,help:base.action_ui_view
+msgid ""
+"Views allows you to personalize each view of Viindoo. You can add new fields,"
+" move fields, rename them or delete the ones that you do not need."
+msgstr ""
+"Mit Ansichten können Sie jede Ansicht von Viindoo personalisieren. Sie können"
+" neue Felder hinzufügen, verschieben, umbenennen oder nicht benötigte Felder "
+"löschen."
+
+#. module: base
+#: model:res.groups,comment:base.group_portal
+msgid ""
+"Portal members have specific access rights (such as record rules and restricted menus).\n"
+"                They usually do not belong to the usual Viindoo groups."
+msgstr ""
+"Portalnutzer haben bestimmte Zugriffsrechte (z. B. Datensatzregeln und eingeschränkte Menüs).\n"
+"Sie gehören in der Regel nicht zu den üblichen Viindoo-Gruppen."
+
+#. module: base
+#: model:res.groups,comment:base.group_public
+msgid ""
+"Public users have specific access rights (such as record rules and restricted menus).\n"
+"                They usually do not belong to the usual Viindoo groups.\n"
+"                This makes group restrictions more convenient."
+msgstr ""
+"Öffentliche Benutzer haben bestimmte Zugriffsrechte (z. B. Datensatzregeln und eingeschränkte Menüs).\n"
+"                Sie gehören in der Regel nicht zu den üblichen Viindoo-Gruppen.\n"
+"                Dadurch werden Gruppenbeschränkungen einfacher."
+
+#. module: viin_brand
+#: model:ir.model.fields,field_description:viin_brand.field_res_company__primary_color
+msgid "Primary Color"
+msgstr "Primäre Farbe"
+
+#. module: viin_brand
+#: model:ir.model.fields,field_description:viin_brand.field_res_company__secondary_color
+msgid "Secondary Color"
+msgstr "Sekundäre Farbe"

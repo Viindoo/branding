@@ -30,6 +30,18 @@
         </field>
     </record>
 
+    <record id="base.act_ir_actions_todo_form" model="ir.actions.act_window">
+        <field name="help">The configuration wizards are used to help you configure a new instance of Viindoo. They are launched during the installation of new modules, but you can choose to restart some wizards manually from this menu.</field>
+    </record>
+
+    <record id="base.grant_menu_access" model="ir.actions.act_window">
+        <field name="help">Manage and customize the items available and displayed in your Viindoo system menu. You can delete an item by clicking on the box at the beginning of each line and then delete it through the button that appeared. Items can be assigned to specific groups in order to make them accessible to some users within the system.</field>
+    </record>
+
+    <record id="base.action_ui_view" model="ir.actions.act_window">
+        <field name="help">Views allows you to personalize each view of Viindoo. You can add new fields, move fields, rename them or delete the ones that you do not need.</field>
+    </record>
+
     <record id="base.action_res_company_form" model="ir.actions.act_window">
         <field name="help" type="html">
           <p class="o_view_nocontent_smiling_face">

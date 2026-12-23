@@ -1,9 +1,12 @@
+import base64
 import io
 import re
 from types import SimpleNamespace
 from unittest.mock import patch
 
 import polib
+from lxml import etree
+from PIL import Image
 
 from odoo.tests.common import TransactionCase
 from odoo.tools import file_open
@@ -60,6 +63,11 @@ class NoupdateTranslationCase(TransactionCase):
             importer.load_file(path, LANG)
         importer.save()
 
+    def load_language(self, lang, modules=('base', 'viin_brand'), overwrite=False):
+        """Activate a language and load the catalogs of ``modules`` in it, as activating it does."""
+        self.env['res.lang']._activate_lang(lang)
+        self.env['ir.module.module']._load_module_terms(list(modules), [lang], overwrite=overwrite)
+
     def load_catalog(self, module):
         """Load the catalog of a module as its install or update does after its data."""
         self.env['ir.module.module']._load_module_terms([module], [LANG])
@@ -113,3 +121,31 @@ class HiddenMenuCase(TransactionCase):
         with patch('odoo.addons.base.models.ir_ui_menu.request', debug_request):
             menus = self.env['ir.ui.menu'].with_user(self.admin).load_menus('1')
         return set(menus) - {'root'}
+
+
+class FaviconSettingCase(TransactionCase):
+    """The favicon boxes of the settings page, read from the view and saved as a user saves them."""
+
+    COMPANY_BOX = '//setting[@id="company_details_settings"]'
+    WEBSITE_BOX = '//setting[.//field[@name="website_name"]]'
+
+    def favicon_field(self, box):
+        """Return the name of the picture field the settings page shows in ``box``."""
+        view = self.env.ref('base.res_config_settings_view_form')
+        arch = self.env['res.config.settings'].get_view(view.id)['arch']
+        [field] = etree.fromstring(arch).xpath(box + '//field[@widget="image"]')
+        return field.get('name')
+
+    def picture(self, colour):
+        """Return a picture of one colour as the web client uploads it."""
+        buffer = io.BytesIO()
+        Image.new('RGB', (64, 64), colour).save(buffer, 'PNG')
+        return base64.b64encode(buffer.getvalue()).decode()
+
+    def colour_of(self, value):
+        """Return the colour of the centre of a stored picture, whatever its size and format."""
+        image = Image.open(io.BytesIO(value.content)).convert('RGB')
+        return image.getpixel((image.width // 2, image.height // 2))
+
+    def save_settings(self, values):
+        self.env['res.config.settings'].create(values).execute()

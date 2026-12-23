@@ -121,8 +121,8 @@ $input-placeholder-color: $o-gray-600;    // #8EA5A8 = 6.75:1 on the panel; the 
 // (`$o-list-group-active-bg`, a pale blue about 1.11:1 from the white page): the hue, the bold
 // weight and the leading marker carry the meaning, never luminance. The dark arm keeps that
 // relationship with the info-tinted dark band that the cell rule of dark_secondary_surfaces.dark.scss
-// paints on the selected list row (`.table-info`), named here so it is declared once for both
-// consumers. It is 1.25:1 from the panel and carries $body-color at 12.68:1.
+// paints on the selected list row (`.table-info`), named here so it is declared once for every
+// consumer, the selected kanban card too. It is 1.25:1 from the panel and carries $body-color at 12.68:1.
 $o-viin-dark-selection-bg: #123037;
 
 // The brand cyan is a readable text colour on the dark panel (7.50:1 on #111B1E), so the structural

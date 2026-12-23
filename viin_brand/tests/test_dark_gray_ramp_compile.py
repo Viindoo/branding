@@ -62,7 +62,7 @@ DARK_LINK_TEXT_HOVER = "#66d6e2"
 LIGHT_LINK_TEXT = "#7f4282"
 LIGHT_LINK_TEXT_HOVER = "#592e5b"
 
-NOTEBOOK_ACTIVE = ".o_notebook:not(.vertical) .nav-link.active"
+NOTEBOOK_ACTIVE = ".o_notebook:not(.vertical) > .o_notebook_headers .nav-link.active"
 SELECTION_ACTIVE = (
     ".o_control_panel_actions .o_selection_container:has(.o_viin_selection_bar) "
     ".o_selection_box .list-group-item.active"

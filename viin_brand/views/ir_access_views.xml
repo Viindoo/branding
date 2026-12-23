@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_access_form_view" model="ir.ui.view">
+        <field name="name">ir.access.form.inherit.viin_brand</field>
+        <field name="model">ir.access</field>
+        <field name="inherit_id" ref="base.ir_access_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//a[contains(@href, 'odoo.com/documentation')]" position="attributes">
+                <attribute name="href">https://viindoo.com/documentation/20.0/applications/getting-started/manage-users/advance-access-setting-up-for-user-account.html</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

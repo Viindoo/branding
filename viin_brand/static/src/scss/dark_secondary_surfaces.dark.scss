@@ -41,6 +41,14 @@
     }
 }
 
+// A label painting itself with the pale calendar band of its colour (a work entry code in a list, a
+// form or an autocomplete row) would carry the light body text on that band, about 1.2:1; it takes
+// the black label of a pale chip. Calendar events paint their band through classes and are not
+// matched.
+[class*="o_calendar_color_"][style*="--o-event-bg--subtle-rgb"] {
+    color: #{$black};
+}
+
 // `.text-primary` paints the brand purple #7F4282, which is the fill colour under white labels and
 // only 2.50:1 as text on the dark panel. The utility reads its own `--color` custom property, so the
 // text takes the dark link purple through it, with the dark link hover for the interactive states,
@@ -60,25 +68,21 @@ button.text-primary.active {
     --color: RGBA(#{to-rgb($link-hover-color)}, var(--text-opacity, 1));
 }
 
-// list_renderer.js pushes `table-info` onto a selected row. Bootstrap 5.3 paints a table CELL
-// through core's `.table > :not(caption) > * > *` rule (web/static/lib/bootstrap/scss/_tables.scss),
-// which is NOT a single surface but THREE stacked layers, each reading inherited tokens:
-//   - background-color reads the `--bs-table-bg` token;
-//   - box-shadow paints an opaque `inset 0 0 0 9999px` OVERLAY reading the accent-token chain
-//     `--bs-table-bg-state` then `--bs-table-bg-type` then `--bs-table-accent-bg`;
-//   - color reads the `--bs-table-color-state` then `-type` then `--bs-table-color` chain.
-// Bootstrap's `.table-info` variant fills those tokens with the dark info tint of
-// dark_theme_tints.scss, a tier no gray rung reaches. The visible pixel comes from the CELL, so the
-// override has to land ON THE CELL, besides the row tokens other consumers read.
-// The selection tone is $o-viin-dark-selection-bg (dark_palette.scss), the same token the list-group
-// active tier reads, so "the selected surface" is declared once.
-.o_list_table .table-info {
-    --bs-table-bg: #{$o-viin-dark-selection-bg};
-    --bs-table-color: #{$body-color};
+// A selected kanban card: core fills it with a literal pale blue in both schemes, under the light
+// text of the dark scheme. It takes the dark selection tone.
+.o_kanban_renderer .o_kanban_record.o_record_selected {
+    --KanbanColumn__highlight-selected: #{$o-viin-dark-selection-bg};
 }
-// Specificity (0,4,1) beats core's cell rule `.table > :not(caption) > * > *` (0,1,1) and, in the
-// dark tail, wins source order too, so no !important is needed. Both colours are interpolated Sass
-// aliases and resolve to concrete hex.
+
+// list_renderer.js pushes `table-info` onto a selected row. Bootstrap paints a table CELL through
+// core's `.table > :not(caption) > * > *` rule (web/static/lib/bootstrap/scss/_tables.scss), which
+// stacks three layers: the `--table-bg` background, an opaque `inset 0 0 0 9999px` overlay from
+// `--table-bg-state`, `-type` or `-accent-bg`, and the text colour. `.table-info` fills those tokens
+// with the dark info tint of dark_theme_tints.scss, a tier no gray rung reaches, so the cell itself
+// takes the selection tone $o-viin-dark-selection-bg (dark_palette.scss), the one the active
+// list-group entries read.
+// Specificity (0,4,1) beats core's cell rule (0,1,1) and, in the dark tail, wins source order too,
+// so no !important is needed. Both colours are interpolated Sass aliases and resolve to hex.
 .o_list_table tr.o_data_row.table-info > td {
     background-color: #{$o-viin-dark-selection-bg};
     box-shadow: inset 0 0 0 9999px #{$o-viin-dark-selection-bg};

@@ -101,10 +101,10 @@ DARK_KANBAN_CANVAS = "#0b1315"        # kanban renderer/group/header canvas -> a
 DARK_SETTINGS_SIDEBAR = "#152225"     # settings tab sidebar (--settings__tab-bg) -> gray rung 100
 DARK_SETTINGS_HEADER = "#1d2d31"      # settings section-header strip (--settings__title-bg) -> gray rung 200
 DARK_FACET_BAND = "#1d2d31"           # search-facet .bg-200 resting band -> gray rung 200
-DARK_TABLE_INFO_BAND = "#123037"      # selected .table-info row (--bs-table-bg) -> dark info tint
+DARK_TABLE_INFO_BAND = "#123037"      # selected .table-info row -> dark info tint
 # The light values core's `.table-info` paints a selected-row cell with in the light bundle; the cell
 # must resolve to neither in dark.
-LIGHT_TABLE_INFO_BAND = "#ccebfa"     # core .table-info --bs-table-bg
+LIGHT_TABLE_INFO_BAND = "#ccebfa"     # core .table-info --table-bg
 LIGHT_TABLE_INFO_ACCENT = "#c1deec"   # the light inset box-shadow accent overlay repainting the cell
 DARK_READABLE_TEXT = "#edf4f5"        # the dark body text ($body-color) that sits on these surfaces
 
@@ -272,6 +272,20 @@ SETTINGS_TAB_ANCESTORS = frozenset({
     "o_web_client", "o_form_view", "o_base_settings_view", "o_form_renderer",
     "o_setting_container", "settings_tab",
 })
+# The left filter panel of a list or kanban: .o_search_panel > section > ul.list-group > li >
+# header.list-group-item.
+SEARCH_PANEL_ANCESTORS = frozenset({
+    "o_web_client", "o_action", "o_search_panel", "o_search_panel_wrap", "o_search_panel_section",
+    "o_search_panel_category", "o_search_panel_field", "list-group", "list-group-item",
+    "o_search_panel_category_value",
+})
+# `web.ErrorDialog`: the dialog content carries `o_error_dialog`; the link and its date sit in the
+# summary of the technical details.
+ERROR_DIALOG_ANCESTORS = frozenset({
+    "o_web_client", "modal", "o_dialog", "modal-dialog", "modal-content", "o_error_dialog", "modal-body",
+})
+# The panel of the technical details of `web.ErrorDialog`.
+ERROR_DETAIL_ANCESTORS = ERROR_DIALOG_ANCESTORS | {"text-bg-100", "o_error_detail"}
 # `.o-form-buttonbox > .oe_stat_button > .o_stat_info > .o_stat_value` on the desktop form sheet.
 # o_bottom_sheet is absent on purpose: that mobile context pins --o-stat-text-color to currentColor
 # and must keep winning there.
@@ -334,11 +348,16 @@ FACET_PILL_ANCESTORS = frozenset({
     "o_web_client", "o_control_panel", "o_cp_searchview", "o_searchview",
     "o_searchview_input_container",
 })
-# A selected row is `<tr class="table-info o_data_row">` in the list table; `--bs-table-bg` and
-# `--bs-table-color` are declared on it and inherited by its cells.
+# A selected row is `<tr class="table-info o_data_row o_data_row_selected">` in the list table; the
+# `--table-*` tokens are declared on it and inherited by its cells.
 TABLE_INFO_ROW_ANCESTORS = frozenset({
     "o_web_client", "o_list_view", "o_list_renderer", "o_list_table",
 })
+
+KANBAN_CARD_ANCESTORS = frozenset({"o_web_client", "o_kanban_view", "o_kanban_renderer"})
+
+# The wash of a selected record in light, list row and kanban card alike: 14% of the purple on white.
+LIGHT_SELECTION_WASH = "#ede5ee"
 
 # The mobile burger / app-menu panels are portalled to `body`, so neither descends from
 # .o_web_client: the pool is the panel root alone, as in core's `.o_burger_menu, .o_app_menu_sidebar`
@@ -632,11 +651,45 @@ def _compound_state_pseudo_classes(compound):
     return found
 
 
-def _compound_matches(compound, classes, states, pseudo_element, tag=None):
+_ATTRIBUTE_RE = re.compile(r"""^\[\s*([\w-]+)\s*(?:([*^$]?)=\s*["']?([^"'\]]*)["']?)?\s*\]$""")
+
+
+def _attribute_matches(token, attributes):
+    """Whether the attribute selector ``token`` matches an element carrying ``attributes``."""
+    match = _ATTRIBUTE_RE.match(token)
+    if not match or match.group(1) not in attributes:
+        return False
+    operator, expected = match.group(2), match.group(3)
+    if expected is None:
+        return True
+    value = attributes[match.group(1)]
+    if operator == "*":
+        return expected in value
+    if operator == "^":
+        return value.startswith(expected)
+    if operator == "$":
+        return value.endswith(expected)
+    return value == expected
+
+
+def _ancestor_types_present(compounds, ancestor_tags):
+    """Whether every type name the ancestor compounds of a selector require is in ``ancestor_tags``."""
+    return all(
+        token.lower() in ancestor_tags
+        for position, (_combinator, compound) in enumerate(compounds[:-1])
+        if compounds[position + 1][0] not in ("+", "~")
+        for token in _COMPOUND_TOKEN_RE.findall(compound)
+        if _TYPE_SELECTOR_RE.fullmatch(token)
+    )
+
+
+def _compound_matches(compound, classes, states, pseudo_element, tag=None, attributes=None,
+                      all_subjects=False):
     """Whether one compound selector matches an element with ``classes`` in ``states``.
 
-    Conservative about what it does not model: a compound with an id, an attribute selector or an
-    unrecognised pseudo-class returns False, so exotic competitor rules are ignored.
+    Conservative about what it does not model: a compound with an id, an unrecognised pseudo-class or
+    an attribute selector on an element modelled without attributes returns False, so exotic
+    competitor rules are ignored.
 
     A type selector matches only an element that declares its tag. An element modelled without one
     fails every type-bearing compound, which hides rules such as core's
@@ -648,8 +701,10 @@ def _compound_matches(compound, classes, states, pseudo_element, tag=None):
     originating element (`.btn` is no competitor for a ``::before`` background).
 
     :param tag: lower-cased tag name of the element, or None when not modelled
+    :param attributes: attribute values of the element, or None when not modelled
+    :param all_subjects: also match a compound naming no class, such as a bare type or ``*``
     """
-    matched_pseudo_element = False
+    matched_pseudo_element = matched_attribute = False
     for token in _COMPOUND_TOKEN_RE.findall(compound):
         if token.startswith("::"):
             if token[2:] != (pseudo_element or ""):
@@ -659,7 +714,7 @@ def _compound_matches(compound, classes, states, pseudo_element, tag=None):
             # :not() fails as soon as any argument matches. Its arguments constrain the originating
             # element, never the pseudo-element box, so the pseudo-element is not propagated.
             for argument in token[5:-1].split(","):
-                if _compound_matches(argument.strip(), classes, states, None, tag):
+                if _compound_matches(argument.strip(), classes, states, None, tag, attributes, all_subjects):
                     return False
         elif token.startswith(":"):
             name = token[1:].split("(", 1)[0]
@@ -675,18 +730,22 @@ def _compound_matches(compound, classes, states, pseudo_element, tag=None):
         elif token.startswith("."):
             if token[1:] not in classes:
                 return False
+        elif token.startswith("[") and attributes is not None:
+            if not _attribute_matches(token, attributes):
+                return False
+            matched_attribute = True
         elif token == "*":
             continue
         elif _TYPE_SELECTOR_RE.fullmatch(token):
             if tag is None or token.lower() != tag:
                 return False
         else:
-            return False                              # id or [attr] - not modelled
+            return False                              # id, or an attribute not modelled
     if pseudo_element and not matched_pseudo_element:
         return False
-    # At least one positive class, so the universal-ish rules of unrelated components are no
-    # competitors.
-    return bool(_compound_classes(compound))
+    # At least one positive class or attribute, so the universal-ish rules of unrelated components
+    # are no competitors unless the element asks for every rule that selects it.
+    return all_subjects or matched_attribute or bool(_compound_classes(compound))
 
 
 def _specificity(selector):
@@ -882,15 +941,20 @@ def _matches_element(selector, element):
     distinguished.
 
     :param element: dict with ``classes`` and ``ancestors``, and optionally ``states``,
-        ``pseudo_element``, ``tag``, ``prev_sibling`` and ``parent``
+        ``pseudo_element``, ``tag``, ``prev_sibling``, ``parent``, ``attributes``, and
+        ``all_subjects`` with ``ancestor_tags`` to weigh every rule that selects the element, those
+        naming it by tag or ``*`` included
     """
     compounds = _split_compounds(selector)
     if not compounds:
         return False
+    all_subjects = element.get("all_subjects", False)
     if not _compound_matches(
         compounds[-1][1], element["classes"], element.get("states", frozenset()),
-        element.get("pseudo_element"), element.get("tag"),
+        element.get("pseudo_element"), element.get("tag"), element.get("attributes"), all_subjects,
     ):
+        return False
+    if all_subjects and not _ancestor_types_present(compounds, element.get("ancestor_tags", frozenset())):
         return False
     if not _selector_scope_applies(selector, element["ancestors"]):
         return False
@@ -1473,6 +1537,199 @@ class BrandCascadeCompileTest(TransactionCase):
             "which barely reads as a selection marker at 2.33:1." % decorative_cyan,
         )
 
+    def test_a_selected_filter_entry_looks_like_the_selected_settings_tab_in_light_only(self):
+        """A selected entry of the left filter panel carries the brand tint and the 2px purple bar.
+
+        The dark scheme keeps the look core gives it.
+        """
+        entry = {
+            "classes": frozenset({
+                "o_search_panel_category_value_header", "list-group-item", "list-group-item-action",
+                "active",
+            }),
+            "ancestors": SEARCH_PANEL_ANCESTORS, "tag": "header",
+            "all_subjects": True, "ancestor_tags": frozenset({"html", "body", "div", "section", "ul", "li"}),
+        }
+        chain = [entry, {"classes": frozenset({"list-group"}), "ancestors": SEARCH_PANEL_ANCESTORS}]
+        tab = {
+            "classes": frozenset({"tab", "selected"}),
+            "ancestors": SETTINGS_TAB_ANCESTORS, "prev_sibling": frozenset({"tab"}),
+        }
+        light = self._css()
+        dark = self._compiled_css(DARK_BUNDLE)
+
+        fill = self._resolve_colour(light, chain, BACKGROUND_PROPS, "selected filter entry")
+        self.assertEqual(fill, CORE_LIGHT_STATUSBAR_ACTIVE_BG)
+        self.assertEqual(fill, self._resolve_colour(light, [tab], BACKGROUND_PROPS, "selected settings tab"))
+        bar = _computed_value(light, chain, ("box-shadow",))
+        self.assertIsNotNone(bar, "the selected filter entry carries no indicator bar")
+        self.assertEqual(" ".join(bar.split()[:4]).lower(), "inset 2px 0 0")
+        self.assertEqual(_normalize_colour(bar), BRAND_PURPLE)
+
+        dark_bar = _computed_value(dark, chain, ("box-shadow",))
+        self.assertNotIn("inset 2px", dark_bar or "")
+        self.assertNotEqual(
+            _normalize_colour(_computed_value(dark, chain, BACKGROUND_PROPS) or ""),
+            CORE_LIGHT_STATUSBAR_ACTIVE_BG,
+        )
+
+    def test_a_selected_kanban_card_takes_the_dark_selection_tone_in_dark(self):
+        """Core fills a selected card with a literal pale blue in both schemes; the dark scheme's
+        light text cannot be read on it, so the card takes the dark selection tone there."""
+        card = {
+            "classes": frozenset({"o_kanban_record", "o_record_selected"}),
+            "ancestors": KANBAN_CARD_ANCESTORS, "tag": "article",
+        }
+        renderer = {
+            "classes": frozenset({"o_kanban_renderer"}),
+            "ancestors": frozenset({"o_web_client", "o_kanban_view"}),
+        }
+        dark = self._compiled_css(DARK_BUNDLE)
+
+        fill = self._resolve_colour(dark, [card, renderer], BACKGROUND_PROPS, "selected kanban card")
+
+        self.assertEqual(fill, DARK_TABLE_INFO_BAND)
+        self.assertGreaterEqual(_contrast_ratio(DARK_READABLE_TEXT, fill), WCAG_AA_NORMAL_TEXT)
+
+    def test_a_selected_kanban_card_takes_the_selected_list_row_tone_in_light(self):
+        """A selected card and a selected list row mean the same thing and take one brand wash, where
+        core fills the card with a pale blue; the edge of the card is a tint of the purple."""
+        card = {
+            "classes": frozenset({"o_kanban_record", "o_record_selected"}),
+            "ancestors": KANBAN_CARD_ANCESTORS, "tag": "article",
+        }
+        renderer = {
+            "classes": frozenset({"o_kanban_renderer"}),
+            "ancestors": frozenset({"o_web_client", "o_kanban_view"}),
+        }
+        css = self._css()
+
+        fill = self._resolve_colour(css, [card, renderer], BACKGROUND_PROPS, "selected kanban card")
+        edge = self._resolve_colour(
+            css, [renderer], ("--KanbanColumn__highlight-selected-border",), "selected card edge"
+        )
+
+        self.assertEqual(fill, LIGHT_SELECTION_WASH)
+        self.assertGreaterEqual(_contrast_ratio(LIGHT_BODY_TEXT, fill), WCAG_AA_NORMAL_TEXT)
+        self.assertEqual(edge, "#ccb3cd")  # the purple at 40% on white
+
+    def test_a_selected_list_row_takes_every_row_colour_from_the_brand_in_light(self):
+        """Every background and border token `.table-info` sets on a row is taken over by the
+        selected row, so no state of it (resting, hovered, striped) keeps the info blue."""
+        css = self._css()
+        info_tokens = {}
+        for _order, selector, body in _iter_rules(css):
+            if selector == ".table-info":
+                for name, value in re.findall(r"(--table-[\w-]*(?:bg|border-color))\s*:\s*([^;}]+)", body):
+                    info_tokens[name] = value.strip()
+        self.assertIn("--table-bg", info_tokens)
+        row = {
+            "classes": frozenset({"table-info", "o_data_row", "o_data_row_selected"}),
+            "ancestors": TABLE_INFO_ROW_ANCESTORS, "prev_sibling": frozenset(), "tag": "tr",
+            "all_subjects": True, "ancestor_tags": frozenset({"html", "body", "div", "table", "tbody"}),
+        }
+
+        for name, info_value in info_tokens.items():
+            with self.subTest(token=name):
+                self.assertNotEqual(_winning_declaration(css, row, (name,)), info_value)
+        self.assertEqual(self._resolve_colour(css, [row], ("--table-bg",), "selected row"), LIGHT_SELECTION_WASH)
+        self.assertEqual(
+            self._resolve_colour(css, [row], ("--table-hover-bg",), "hovered selected row"), "#e5d9e6",
+        )
+
+    def test_the_labels_painting_their_own_pale_calendar_band_are_readable_in_dark(self):
+        """A label such as a work entry code paints the pale calendar band of its colour itself; the
+        text it computes must read on every band in the dark scheme. Light keeps core's colours."""
+        def label(color):
+            classes = frozenset({
+                "small", "rounded-3", "d-flex", "flex-shrink-0", "justify-content-center",
+                "text-truncate", "align-self-start", "o_calendar_color_%d" % color,
+            })
+            return {
+                "classes": classes, "tag": "span", "all_subjects": True,
+                "attributes": {
+                    "class": " ".join(sorted(classes)),
+                    "style": "background-color: rgb(var(--o-event-bg--subtle-rgb)); min-width: 5ch",
+                },
+                "ancestors": frozenset({"o_web_client", "o_calendar_renderer", "o_radio_item"}),
+                "ancestor_tags": frozenset({"html", "body", "div", "table", "tbody", "tr", "td"}),
+            }
+
+        dark_css = self._compiled_css(DARK_BUNDLE)
+        colors = sorted({
+            int(found.group(1))
+            for _order, selector, body in _iter_rules(dark_css)
+            if "--o-event-bg--subtle-rgb" in body
+            for found in [re.search(r"\.o_calendar_color_(\d+)$", selector)] if found
+        })
+        self.assertGreaterEqual(len(colors), 2)
+        for color in colors:
+            with self.subTest(color=color):
+                element = label(color)
+                band = _normalize_colour("rgb(%s)" % _winning_declaration(
+                    dark_css, element, ("--o-event-bg--subtle-rgb",),
+                ))
+                text = self._effective_label_colour(dark_css, [element], "calendar band label")
+                self.assertGreaterEqual(_contrast_ratio(text, band), WCAG_AA_NORMAL_TEXT)
+        self.assertFalse(
+            [
+                selector for _order, selector, _body in _iter_rules(self._css())
+                if "o_calendar_color_" in selector and "--o-event-bg--subtle-rgb" in selector
+            ],
+            "the light scheme keeps core's label colour",
+        )
+
+    def test_the_technical_details_of_an_error_are_readable_in_both_schemes(self):
+        def detail(tag, *classes):
+            return {
+                "classes": frozenset(classes), "tag": tag, "all_subjects": True,
+                "ancestors": ERROR_DETAIL_ANCESTORS,
+                "ancestor_tags": frozenset({"html", "body", "div", "details"}),
+            }
+
+        elements = (
+            ("error name", detail("code")),
+            ("error message", detail("code", "d-block")),
+            ("context line", detail("p", "d-block", "small", "text-info")),
+        )
+        for bundle, surface in ((BACKEND_BUNDLE, CORE_LIGHT_BG_100), (DARK_BUNDLE, DARK_SETTINGS_SIDEBAR)):
+            css = self._compiled_css(bundle)
+            for name, element in elements:
+                with self.subTest(bundle=bundle, element=name):
+                    colour = self._effective_label_colour(css, [element], name)
+                    self.assertGreaterEqual(_contrast_ratio(colour, surface), WCAG_AA_NORMAL_TEXT)
+
+    def test_the_help_marker_of_a_field_is_the_link_colour_of_the_scheme(self):
+        marker = {
+            "classes": frozenset({"d-print-none", "text-info", "p-1", "ms-1"}), "tag": "sup",
+            "ancestors": FORM_LABEL_ANCESTORS | {"o_form_label"},
+            "all_subjects": True, "ancestor_tags": frozenset({"html", "body", "div", "label"}),
+        }
+        for bundle, expected in ((BACKEND_BUNDLE, BRAND_PURPLE), (DARK_BUNDLE, DARK_LINK_REF)):
+            with self.subTest(bundle=bundle):
+                css = self._compiled_css(bundle)
+
+                self.assertEqual(self._resolve_colour(css, [marker], ("color",), "help marker"), expected)
+
+    def test_the_error_dialog_details_link_and_date_are_readable_in_both_schemes(self):
+        summary_tags = frozenset({"html", "body", "div", "details", "summary"})
+        link = {
+            "classes": frozenset({"mb-1", "link-info"}), "tag": "summary",
+            "ancestors": ERROR_DIALOG_ANCESTORS, "all_subjects": True, "ancestor_tags": summary_tags,
+        }
+        date = {
+            "classes": frozenset({"ms-1", "text-400", "small"}), "tag": "span",
+            "ancestors": ERROR_DIALOG_ANCESTORS | {"link-info"}, "all_subjects": True,
+            "ancestor_tags": summary_tags,
+        }
+        for bundle, surfaces in ((BACKEND_BUNDLE, (WHITE,)), (DARK_BUNDLE, (DARK_BODY_BG, DARK_RAISED))):
+            css = self._compiled_css(bundle)
+            for name, element in (("details link", link), ("details date", date)):
+                colour = self._resolve_colour(css, [element], ("color",), name)
+                for surface in surfaces:
+                    with self.subTest(bundle=bundle, element=name, surface=surface):
+                        self.assertGreaterEqual(_contrast_ratio(colour, surface), WCAG_AA_NORMAL_TEXT)
+
     def test_stat_value_renders_the_structural_accent_in_both_schemes(self):
         """A stat-button value renders the structural accent: purple in light, cyan in dark.
 
@@ -1869,28 +2126,31 @@ class BrandCascadeCompileTest(TransactionCase):
         """
         for bundle_name in (BACKEND_BUNDLE, DARK_BUNDLE):
             css = self._compiled_css(bundle_name)
-            scrims = [
-                body for _order, selector, body in _iter_rules(css)
-                if selector.startswith(".o_blockUI") and "color-mix" in body
-            ]
+            scrim = {
+                "classes": frozenset({"o_blockUI"}), "tag": "div", "all_subjects": True,
+                "ancestors": frozenset({"o_web_client"}), "ancestor_tags": frozenset({"html", "body", "div"}),
+            }
             with self.subTest(bundle=bundle_name, surface="block-UI scrim"):
-                self.assertTrue(scrims, "no compiled block-UI scrim tint in %s" % bundle_name)
-                self.assertIn(CHROME_DEEP, scrims[-1].lower())
-                self.assertNotIn(ACTION_DEEP, scrims[-1].lower())
+                tint = (_winning_declaration(css, scrim, BACKGROUND_PROPS) or "").lower()
+                self.assertIn("color-mix", tint)
+                self.assertIn(CHROME_DEEP, tint)
+                self.assertNotIn(ACTION_DEEP, tint)
 
-            header_bg, pressed = [], []
-            pressed_selector = (
-                ".o_web_client .o_mobile_search .o_mobile_search_header .o_mobile_search_button:active"
-            )
-            for _order, selector, body in _iter_rules(css):
-                if selector == ".o_web_client .o_mobile_search":
-                    header_bg += re.findall(r"--mobileSearch__header-bg\s*:\s*([^;]+)", body)
-                elif selector == pressed_selector:
-                    pressed += [value for value, _imp in _declarations(body, ("background-color",))]
+            header = {"classes": frozenset({"o_mobile_search"}), "ancestors": frozenset({"o_web_client"})}
+            button = {
+                "classes": frozenset({"o_mobile_search_button", "btn"}), "tag": "button",
+                "states": frozenset({"active"}), "all_subjects": True,
+                "ancestors": frozenset({"o_web_client", "o_mobile_search", "o_mobile_search_header"}),
+                "ancestor_tags": frozenset({"html", "body", "div"}),
+            }
             with self.subTest(bundle=bundle_name, surface="mobile search header"):
-                self.assertEqual([_normalize_colour(value) for value in header_bg], [CHROME_BASE])
                 self.assertEqual(
-                    [_normalize_colour(value) for value in pressed[-1:]], [CHROME_DEEP],
+                    self._resolve_colour(css, [header], ("--mobileSearch__header-bg",), "phone search header"),
+                    CHROME_BASE,
+                )
+                self.assertEqual(
+                    self._resolve_colour(css, [button], BACKGROUND_PROPS, "pressed header button"),
+                    CHROME_DEEP,
                     "the pressed state of the phone search header buttons must be the chrome deep rung",
                 )
 
@@ -1900,17 +2160,12 @@ class BrandCascadeCompileTest(TransactionCase):
         These secondary surfaces are painted from the gray ramp ($o-gray-100 / $o-gray-200) or a
         Bootstrap table variant. The dark ramp of dark_palette.scss makes the settings sidebar rung
         100 (#152225), the settings section header and the facet band rung 200 (#1D2D31); the kanban
-        canvas takes $o-kanban-background and the selected row dark_secondary_surfaces.dark.scss.
-        Each is asserted on the surface it renders on in the dark bundle and is proven not to be its
-        light value.
+        canvas takes $o-kanban-background. Each is asserted on the surface it renders on in the dark
+        bundle and is proven not to be its light value.
 
-        Contrast is asserted on the facet value text (WCAG AA) and the selected-row checkbox fill
-        (WCAG non-text) on the darkened band. The row's --bs-table-bg is asserted only through those
-        checks: "not the light info tint and independently readable" is the contract, and a row that
-        stayed the light tint (#ccebfa) fails both. The light arm asserts the same surfaces stay
-        light in web.assets_backend.
+        Contrast is asserted on the facet value text (WCAG AA). The light arm asserts the same
+        surfaces stay light in web.assets_backend.
         """
-        checkbox_fill = BRAND_PURPLE   # the checked box is filled with $primary, the brand purple
         light_gray_100 = "#f8f9fa"
         light_gray_200 = "#e9ecef"
 
@@ -1993,40 +2248,14 @@ class BrandCascadeCompileTest(TransactionCase):
                WCAG_AA_NORMAL_TEXT),
         )
 
-        # Selected list row (.table-info) and its checkbox
-        table_info_row = {
-            "classes": frozenset({"table-info", "o_data_row"}),
-            "ancestors": TABLE_INFO_ROW_ANCESTORS, "prev_sibling": frozenset(),
-        }
-        dark_row = self._resolve_colour(
-            dark_css, [table_info_row], ("--bs-table-bg",), "dark selected .table-info row"
-        )
-        # The checked box is told from an unchecked one by its white tick: the tick on the fill is
-        # the contrast that carries the state.
-        self.assertGreaterEqual(
-            _contrast_ratio(WHITE, checkbox_fill), WCAG_AA_NORMAL_TEXT,
-            "The checked-box tick on the fill %s is %.2f:1." % (
-                checkbox_fill, _contrast_ratio(WHITE, checkbox_fill)),
-        )
-        self.assertGreaterEqual(
-            _contrast_ratio(DARK_READABLE_TEXT, dark_row), WCAG_AA_NORMAL_TEXT,
-            "The selected-row text %s on the darkened band %s is %.2f:1, below WCAG AA %.1f:1."
-            % (DARK_READABLE_TEXT, dark_row, _contrast_ratio(DARK_READABLE_TEXT, dark_row),
-               WCAG_AA_NORMAL_TEXT),
-        )
-
     def test_selected_table_info_row_cells_paint_dark_band_not_light_accent(self):
         """A selected row's cells paint the dark selection band, not a light Bootstrap accent.
 
-        Render-level companion to the --bs-table-bg row-token check in
-        test_secondary_surfaces_flip_dark_in_the_dark_bundle: the row variable can be dark while the
-        row still renders light. Bootstrap paints a table cell through
-        `.table > :not(caption) > * > *` as three inherited-token layers:
-        `background-color: var(--bs-table-bg)`, an opaque inset overlay
-        `box-shadow: inset 0 0 0 9999px var(--bs-table-bg-state, ...)` and
-        `color: var(--bs-table-color-state, ...)`. The dark bundle's `.table-info` fills them with a
-        dark info tint, so the module overrides the cell itself with the selection tone in
-        dark_secondary_surfaces.dark.scss and this guard resolves the cell's real layers.
+        Bootstrap paints a table cell through `.table > :not(caption) > * > *` as three
+        inherited-token layers: `background-color: var(--table-bg)`, an opaque inset overlay
+        `box-shadow: inset 0 0 0 9999px var(--table-bg-state, ...)` and
+        `color: var(--table-color-state, ...)`. The module paints the cell itself with the selection
+        tone in dark_secondary_surfaces.dark.scss and this guard resolves the cell's real layers.
 
         One rule addressed by type covers every `td` of the selected row (data cells, record
         selector, trailing cell). WCAG is asserted on the light row text (AA) and the purple selection
@@ -2037,25 +2266,18 @@ class BrandCascadeCompileTest(TransactionCase):
         dark_css = self._compiled_css(DARK_BUNDLE)
         light_css = self._css()
 
-        # The rule addresses every `td` of the selected row by its type, so it has no class on its
-        # subject and the class-based resolver cannot model it: its declarations are read raw from
-        # the compiled rule, which is the last one declared for that exact selector.
-        cell_selector = ".o_list_table tr.o_data_row.table-info > td"
+        cell = {
+            "classes": frozenset({"o_data_cell"}), "tag": "td", "all_subjects": True,
+            "ancestors": TABLE_INFO_ROW_ANCESTORS | {"o_data_row", "table-info", "table", "table-hover"},
+            "parent": frozenset({"o_data_row", "table-info"}), "prev_sibling": frozenset(),
+            "ancestor_tags": frozenset({"html", "body", "div", "table", "tbody", "tr"}),
+        }
 
         def declared(css, prop):
-            value = None
-            for _order, selector, body in _iter_rules(css):
-                if " ".join(selector.split()) == cell_selector:
-                    for found, _important in _declarations(body, (prop,)):
-                        value = found
-            return value
+            return _winning_declaration(css, cell, (prop,))
 
         band = _normalize_colour(declared(dark_css, "background-color") or "")
-        self.assertIsNotNone(
-            band,
-            "No dark rule paints every `td` of the selected row (%s): the trailing cell and any "
-            "cell without a cell class would stay the light Bootstrap band." % cell_selector,
-        )
+        self.assertIsNotNone(band, "a cell of the dark selected row carries no band of its own")
         self.assertNotEqual(band, LIGHT_TABLE_INFO_BAND)
         self.assertEqual(band, DARK_TABLE_INFO_BAND)
 
@@ -2080,9 +2302,9 @@ class BrandCascadeCompileTest(TransactionCase):
                 checkbox_fill, _contrast_ratio(WHITE, checkbox_fill)),
         )
 
-        # Non-leak: this dark-only rule must never be compiled into the LIGHT web.assets_backend.
-        self.assertIsNone(
-            declared(light_css, "background-color"),
+        # Non-leak: the dark band never paints the light bundle.
+        self.assertNotEqual(
+            _normalize_colour(declared(light_css, "background-color") or ""), DARK_TABLE_INFO_BAND,
             "The dark selected-row cell rule leaked into the LIGHT web.assets_backend bundle - "
             "dark_secondary_surfaces.dark.scss must stay dark-bundle only.",
         )

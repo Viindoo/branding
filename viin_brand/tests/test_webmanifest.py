@@ -54,6 +54,14 @@ class BrandWebManifestRoutesTest(WebManifestRoutesTest):
             % (label, VIINDOO_THEME_COLOR, value),
         )
 
+    def test_the_service_worker_is_served_without_touching_the_session(self):
+        """WebKit updates a service worker without the cookies: an answer setting a session cookie
+        would replace the one of the signed-in user with that of an anonymous session."""
+        response = self.url_open("/web/service-worker.js")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(response.cookies.get("session_id"))
+
     def test_brand_webmanifest(self):
         """
         This route returns a well formed backend's WebManifest

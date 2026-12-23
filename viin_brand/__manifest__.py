@@ -25,7 +25,7 @@ This module replaces the Odoo branding of the base, web and base_setup modules w
   * dialogs and error dialogs carry the Viindoo name, and documentation links point to Viindoo's
     documentation
 
-* Let every user choose a Light, Dark or System color scheme in their Preferences, with the
+* Let every user choose a Light, Dark or Device color scheme in their Preferences, with the
   Viindoo brand palette in both schemes
 
 * Do not bother users with Enterprise-only offers
@@ -64,7 +64,7 @@ Mô đun này thay thương hiệu Odoo của các mô đun base, web và base_s
   * tệp kê khai ứng dụng web mang tên, màu và biểu tượng của Viindoo
   * hộp thoại và hộp thoại lỗi mang tên Viindoo, liên kết tài liệu trỏ tới tài liệu của Viindoo
 
-* Cho mỗi người dùng chọn giao diện Sáng, Tối hoặc Hệ thống trong Tùy chọn, với bảng màu thương
+* Cho mỗi người dùng chọn giao diện Sáng, Tối hoặc Theo thiết bị trong Tùy chọn, với bảng màu thương
   hiệu Viindoo ở cả hai giao diện
 
 * Không làm phiền người dùng bằng các chào mời của ấn bản Enterprise
@@ -90,7 +90,7 @@ Mô đun này thay thương hiệu Odoo của các mô đun base, web và base_s
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
     'category': 'Productivity',
-    'version': '0.3.4',
+    'version': '0.3.5',
     # 'web' is needed at load time: controllers/database.py and controllers/webmanifest.py subclass
     # the core controllers. 'base_setup' is the parent of views/res_config_settings_views.xml.
     'depends': ['base', 'web', 'base_setup'],
@@ -98,8 +98,10 @@ Mô đun này thay thương hiệu Odoo của các mô đun base, web và base_s
         'data/viin_brand_data.xml',
         'data/res_company_data.xml',
         'data/res_partner_data.xml',
+        'data/res_groups_data.xml',
         'data/ir_actions_data.xml',
         'views/base_wizard_views.xml',
+        'views/ir_access_views.xml',
         'views/ir_module_views.xml',
         'views/ir_ui_view_views.xml',
         'views/res_company_views.xml',
@@ -118,6 +120,8 @@ Mô đun này thay thương hiệu Odoo của các mô đun base, web và base_s
             'viin_brand/static/src/scss/brand_palette_reset.scss',
             # After core's `$o-theme-text-colors`; the dark arm of the map reads the entry set here.
             'viin_brand/static/src/scss/brand_text_colors.scss',
+            # After core's primary_variables.scss, whose active-state tokens it reads and re-points.
+            'viin_brand/static/src/scss/brand_selection.scss',
         ],
         'web.assets_web_dark': [
             # The dark palette lands before core consumes the Sass variables, so every core rule
@@ -199,6 +203,8 @@ Mô đun này thay thương hiệu Odoo của các mô đun base, web và base_s
              'viin_brand/static/src/core/dialog/dialog.scss'),
             ('after', 'web/static/src/core/dropdown/dropdown.scss',
              'viin_brand/static/src/core/dropdown/dropdown.scss'),
+            ('after', 'web/static/src/core/errors/error_dialog.scss',
+             'viin_brand/static/src/core/errors/error_dialog.scss'),
             ('after', 'web/static/src/core/notebook/notebook.scss',
              'viin_brand/static/src/core/notebook/notebook.scss'),
             ('after', 'web/static/src/core/notifications/notification.scss',
@@ -211,8 +217,12 @@ Mô đun này thay thương hiệu Odoo của các mô đun base, web và base_s
              'viin_brand/static/src/core/ui/block_ui.scss'),
             ('after', 'web/static/src/search/control_panel/control_panel.scss',
              'viin_brand/static/src/search/control_panel/control_panel.scss'),
+            ('after', 'web/static/src/search/search_panel/search_panel.scss',
+             'viin_brand/static/src/search/search_panel/search_panel.scss'),
             ('after', 'web/static/src/search/search_panel/search_view.scss',
              'viin_brand/static/src/search/search_panel/search_view.scss'),
+            ('after', 'web/static/src/views/form/form_label.scss',
+             'viin_brand/static/src/views/form/form_label.scss'),
             ('after', 'web/static/src/webclient/loading_indicator/loading_indicator.scss',
              'viin_brand/static/src/webclient/loading_indicator/loading_indicator.scss'),
             ('after', 'web/static/src/views/kanban/kanban_record.scss',
@@ -247,6 +257,7 @@ Mô đun này thay thương hiệu Odoo của các mô đun base, web và base_s
             'viin_brand/static/src/core/errors/session_expired_notifications.js',
             'viin_brand/static/tests/session_expired_debrand.test.js',
             'viin_brand/static/tests/report_notification_debrand.test.js',
+            'viin_brand/static/tests/selection_box.test.js',
         ],
         'web.assets_tests': [
             'viin_brand/static/tests/tours/about_debrand_tour.js',

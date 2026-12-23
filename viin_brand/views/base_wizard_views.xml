@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <record id="wizard_lang_export" model="ir.ui.view">
+        <field name="name">base.language.export.form.inherit.viin_brand</field>
+        <field name="model">base.language.export</field>
+        <field name="inherit_id" ref="base.wizard_lang_export"/>
+        <field name="arch" type="xml">
+            <!-- the paragraph sending translators to the guide of Odoo -->
+            <xpath expr="//a[contains(@href, 'github.com/odoo')]/parent::p" position="replace"/>
+        </field>
+    </record>
+
     <record id="base_partner_merge_automatic_wizard_form" model="ir.ui.view">
         <field name="name">base.partner.merge.automatic.wizard.form.inherit.viin_brand</field>
         <field name="model">base.partner.merge.automatic.wizard</field>

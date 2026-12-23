@@ -1,0 +1,7 @@
+// The indicator bar of the selected settings tab, on the selected entry of the left panel. A focused
+// entry keeps core's focus ring.
+@if not $o-viin-dark-bundle {
+    .o_search_panel .list-group-item.active:not(:focus-visible) {
+        box-shadow: inset 2px 0 0 $o-component-active-border;
+    }
+}

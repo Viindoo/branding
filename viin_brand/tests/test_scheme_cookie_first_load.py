@@ -31,6 +31,8 @@
 # cookie jar, and `HttpCase.authenticate` seeds only the `session_id` cookie, never `color_scheme`.
 import json
 
+from lxml import html
+
 from odoo.tests import HttpCase, new_test_user, tagged
 
 # `_normalize_colour` accepts both `#rrggbb` and the `rgb()`/`rgba()` strings `getComputedStyle`
@@ -180,6 +182,19 @@ class TestSchemeCookieResponseWrite(HttpCase):
             "an every-request re-assertion.",
         )
 
+    def test_the_web_client_page_declares_its_language_beside_its_scheme(self):
+        self.env['res.lang']._activate_lang('vi_VN')
+        user = new_test_user(
+            self.env, login='viin_scheme_page_lang', groups='base.group_user',
+            viin_color_scheme='dark', lang='vi_VN',
+        )
+        self.authenticate(user.login, user.login)
+
+        page = html.fromstring(self.url_open('/odoo').content)
+
+        self.assertEqual(page.get('lang'), 'vi-VN')
+        self.assertEqual(page.get('data-bs-theme'), 'dark')
+
     def _rpc_write(self, model, res_id, vals):
         # The RPC channel a real Preferences-form save goes through: res.users.write() must run
         # inside the request's dispatch for request.future_response to exist, and
@@ -194,82 +209,28 @@ class TestSchemeCookieResponseWrite(HttpCase):
         self.assertNotIn('error', result, result.get('error'))
         return response
 
-    def test_response_cookie_syncs_when_a_user_writes_their_own_color_scheme_to_light_or_dark(self):
-        """Writing one's own `viin_color_scheme` to `light` or `dark` must sync the `color_scheme`
-        response cookie in that same response; otherwise a user who carries the opposite value
-        sees no effect until the cookie's year-long expiry."""
+    def test_saving_a_preference_leaves_the_cookie_to_the_next_page_load(self):
+        """The open page keeps the appearance it was served in, so does the cookie core reads at
+        runtime; the next page load brings the saved preference and its cookie together."""
         user = new_test_user(
             self.env, login='viin_scheme_cookie_self_write', groups='base.group_user',
             viin_color_scheme='light',
         )
         self.authenticate(user.login, user.login)
+        self.url_open('/odoo')
 
-        for scheme in ('dark', 'light'):
+        for scheme in ('dark', 'light', 'auto', 'dark'):
             with self.subTest(scheme=scheme):
                 response = self._rpc_write('res.users', user.id, {'viin_color_scheme': scheme})
-                self.assertEqual(
-                    response.cookies.get('color_scheme'), scheme,
-                    "writing viin_color_scheme=%r on the CURRENTLY LOGGED-IN user's own record "
-                    "must set-cookie color_scheme=%r in the same response." % (scheme, scheme),
-                )
 
-    def test_response_cookie_is_not_set_when_writing_a_different_users_own_preference(self):
-        """The sync is scoped to the acting user's own preference change, like the model's
-        user_writeable boundary: an admin changing a different user's preference must not
-        change the admin's own response cookie."""
-        admin = new_test_user(
-            self.env, login='viin_scheme_cookie_admin', groups='base.group_user,base.group_system',
-            viin_color_scheme='light',
-        )
-        target = new_test_user(
-            self.env, login='viin_scheme_cookie_target', groups='base.group_user',
-            viin_color_scheme='light',
-        )
-        self.authenticate(admin.login, admin.login)
+                # `response.cookies` drops an expired cookie and `response.headers` joins repeated
+                # headers, so the raw header list is read.
+                self.assertFalse([
+                    header for header in response.raw.headers.getlist('Set-Cookie')
+                    if header.lower().startswith('color_scheme=')
+                ])
 
-        response = self._rpc_write('res.users', target.id, {'viin_color_scheme': 'dark'})
-        self.assertNotIn(
-            'color_scheme', response.cookies,
-            "writing a DIFFERENT user's viin_color_scheme must not set a color_scheme cookie on "
-            "the ACTING user's own response.",
-        )
-
-    def test_switching_to_auto_leaves_the_client_cached_resolution_alone(self):
-        """Switching one's own `viin_color_scheme` to `auto` ("System") must not touch the
-        `color_scheme` cookie.
-
-        Under 'auto' that cookie is the only place the resolved scheme exists: the client resolves
-        the device preference, writes the effective light|dark there, and only then issues this
-        write. Expiring it would discard the answer for the reload that follows, and would blank
-        the value core's dark-mode clients read (graph colours, the colour picker, the ace editor,
-        the pdf.js viewer)."""
-        user = new_test_user(
-            self.env, login='viin_scheme_cookie_auto_keep', groups='base.group_user',
-            viin_color_scheme='dark',
-        )
-        self.authenticate(user.login, user.login)
-
-        # The browser already carries a resolved scheme, as a real setScheme('auto') leaves it.
-        pinned = self._rpc_write('res.users', user.id, {'viin_color_scheme': 'dark'})
-        self.assertEqual(
-            pinned.cookies.get('color_scheme'), 'dark',
-            "the browser was never carrying a resolved scheme, so this test could not observe "
-            "whether switching to auto preserves one.",
-        )
-
-        response = self._rpc_write('res.users', user.id, {'viin_color_scheme': 'auto'})
-        # `response.cookies` drops an expired cookie and `response.headers` collapses repeated
-        # headers, so neither would reveal an expiring Set-Cookie; read the raw header list.
-        scheme_headers = [
-            header for header in response.raw.headers.getlist('Set-Cookie')
-            if header.lower().startswith('color_scheme=')
-        ]
-        self.assertFalse(
-            scheme_headers,
-            "switching viin_color_scheme to auto must emit no color_scheme Set-Cookie at all - "
-            "the imminent reload depends on the resolution already cached there: got %r"
-            % scheme_headers,
-        )
+        self.assertEqual(self.url_open('/odoo').cookies.get('color_scheme'), 'dark')
 
 
 @tagged('post_install', '-at_install')

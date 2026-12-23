@@ -1,0 +1,10 @@
+// The wash of a selected record in the light scheme, shared by the selected list row and the selected
+// kanban card: the brand colour at 14% on the view surface. The dark scheme has its own tone
+// ($o-viin-dark-selection-bg, dark_palette.scss).
+$o-viin-selection-wash: mix($o-brand-primary, $o-view-background-color, 14%);
+
+// A selected row of a list group (the left filter panel, the dashboard list) takes the look of the
+// selected settings tab. Core derives the row fill from the info blue; the dark scheme keeps core's.
+@if not $o-viin-dark-bundle {
+    $o-list-group-active-bg: $o-component-active-bg;
+}

@@ -7,7 +7,7 @@
         <field name="priority">110</field>
         <field name="arch" type="xml">
             <xpath expr="//setting[@id='company_details_settings']/button[@name='open_company']" position="before">
-                <field name="favicon" widget="image" class="float-start oe_avatar"/>
+                <field name="company_favicon" widget="image" class="float-start oe_avatar"/>
                 <br/>
             </xpath>
             <xpath expr="//setting[./field[@name='web_app_name']]" position="attributes">
