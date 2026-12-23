@@ -36,7 +36,7 @@ Module này sẽ thay đổi giao diện module Hr Expense theo thương hiệu 
     'support': "apps.support@viindoo.com",
 
     'category': 'Human Resources/Expenses',
-    'version': '0.1.3',
+    'version': '0.1.4',
 
     'depends': ['hr_expense'],
 
