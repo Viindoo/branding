@@ -49,3 +49,194 @@ msgstr ""
 #: model:ir.module.module,shortdesc:base.module_viin_brand_website_partner
 msgid "Website Partner Branding For Viindoo"
 msgstr "Thương hiệu Viindoo cho Đối tác trên trang web"
+
+#. module: base
+#: model_terms:res.partner,website_description:base.res_partner_10
+msgid ""
+"<br><br>\n"
+" \n"
+"The Jackson Group’s Viindoo consulting services include: <br>"
+msgstr ""
+"<br><br>\n"
+" \n"
+"Dịch vụ tư vấn Viindoo của The Jackson Group gồm: <br>"
+
+#. module: base
+#: model_terms:res.partner,website_description:base.res_partner_10
+msgid "A highly-responsive support model"
+msgstr "Mô hình hỗ trợ phản hồi rất nhanh"
+
+#. module: base
+#: model_terms:res.partner,website_description:base.res_partner_10
+msgid ""
+"A strategy that drives US Localization and adds new capabilities to Viindoo"
+msgstr ""
+"Chiến lược thúc đẩy bản địa hóa cho thị trường Mỹ và bổ sung năng lực mới "
+"cho Viindoo"
+
+#. module: base
+#: model_terms:res.partner,website_description:base.res_partner_10
+msgid "Data Migration"
+msgstr "Chuyển đổi dữ liệu"
+
+#. module: base
+#: model_terms:res.partner,website_description:base.res_partner_10
+msgid "Domestic US, near-shore and offshore based resources"
+msgstr "Nguồn lực tại Mỹ, tại các nước lân cận và ở nước ngoài"
+
+#. module: base
+#: model_terms:res.partner,website_description:base.res_partner_10
+msgid "Experienced consulting services"
+msgstr "Dịch vụ tư vấn giàu kinh nghiệm"
+
+#. module: base
+#: model_terms:res.partner,website_description:base.res_partner_10
+msgid ""
+"Implementation and Configuration (on-premise or on-demand environments)"
+msgstr "Triển khai và cấu hình (môi trường tại chỗ hoặc theo yêu cầu)"
+
+#. module: base
+#: model_terms:res.partner,website_description:base.res_partner_10
+msgid ""
+"Implementations of feature rich, extensible, and cost-effective Open Source "
+"software (Viindoo)"
+msgstr ""
+"Triển khai phần mềm nguồn mở giàu tính năng, dễ mở rộng và tiết kiệm chi phí"
+" (Viindoo)"
+
+#. module: base
+#: model_terms:res.partner,website_description:base.res_partner_10
+msgid "Managed Services"
+msgstr "Dịch vụ quản trị trọn gói"
+
+#. module: base
+#: model_terms:res.partner,website_description:base.res_partner_10
+msgid "Process Analysis"
+msgstr "Phân tích quy trình"
+
+#. module: base
+#: model_terms:res.partner,website_description:base.res_partner_10
+msgid "Program/Project Management"
+msgstr "Quản lý chương trình/dự án"
+
+#. module: base
+#: model_terms:res.partner,website_description:base.res_partner_10
+msgid "Programming and Custom Module Development"
+msgstr "Lập trình và phát triển phân hệ theo yêu cầu"
+
+#. module: base
+#: model_terms:res.partner,website_description:base.res_partner_10
+msgid "Roadmap Development"
+msgstr "Xây dựng lộ trình"
+
+#. module: base
+#: model_terms:res.partner,website_description:base.res_partner_10
+msgid "Support"
+msgstr "Hỗ trợ"
+
+#. module: base
+#: model_terms:res.partner,website_description:base.res_partner_10
+msgid ""
+"The Jackson Group is an active and leading partner of Viindoo in the US.\n"
+"As Viindoo's longest active US partner, we help our clients leverage new methods, cost-effective tools and fresh technologies to simplify infrastructure, lower cost, and improve operations.<br> <br>\n"
+"Our goal is to help our clients become high-performing, competitive and profitable businesses.\n"
+"We leverage robust model that combines:<br>"
+msgstr ""
+"The Jackson Group là đối tác hàng đầu và đang hoạt động tích cực của Viindoo tại Mỹ.\n"
+"Là đối tác Viindoo hoạt động lâu năm nhất tại Mỹ, chúng tôi giúp khách hàng tận dụng phương pháp mới, công cụ tiết kiệm chi phí và công nghệ mới để đơn giản hóa hạ tầng, giảm chi phí và cải thiện vận hành.<br> <br>\n"
+"Mục tiêu của chúng tôi là giúp khách hàng trở thành doanh nghiệp hiệu quả, cạnh tranh và có lãi.\n"
+"Chúng tôi áp dụng một mô hình vững chắc kết hợp:<br>"
+
+#. module: base
+#: model_terms:res.partner,website_description:base.res_partner_10
+msgid "Training"
+msgstr "Đào tạo"
+
+#. module: base
+#: model_terms:res.partner,website_description:base.res_partner_12
+msgid ""
+"Best Designers is an IT services organization, established by 3 industry experts headquartered at Mumbai, India. The organization serve customers with Open Source Enterprise Software applications. We are specialized in <b>ERP Implementation, CRM Implementation, E-Commerce to ERP Integrations, Document Management Systems and Open Source Training.</b> Our key products include <b>Viindoo, Alfresco and Magento.</b> Our core objective is to deliver quality in <b>Viindoo Implementation Services</b> incorporating supreme value to enterprises globally, at an affordable price. Our experience in managing projects right from selecting tools and platforms to implement solutions has shown results in <b>Reducing IT Budgets for SME making Technology Affordable. </b>\n"
+" <br> <br>\n"
+"Our ERP expertise is since 2005 and we mainly focus on Viindoo Implementation across the globe, being an <b>Off-shore Development Partner from India</b>, we are also associated with other Viindoo Partners across the globe to implement Viindoo Business Applications. In order to provide world class ERP, E-Commerce and Enterprise Solutions, we have designed innovative Implementation Methodologies and concepts, which help us provide reliable business solutions that meet present as well as future demands.\n"
+"<br><br>\n"
+"Best Designers has now emerged serving the Small and Medium Business - SMB’s with lots of Free and Open Source Software's, Our team is proficient to deliver quick and quality solutions. With a blend of experts with proven track record, our enterprise solution Business Consultants, ERP Consultants, Network Engineers, Software Developers, Web Architects, Software Testers and Search Engine Optimizers makes it possible to offer our clients affordable solutions that are both innovative and highly influential."
+msgstr ""
+"Best Designers là tổ chức dịch vụ CNTT do 3 chuyên gia trong ngành thành lập, có trụ sở tại Mumbai, Ấn Độ. Chúng tôi phục vụ khách hàng bằng các ứng dụng phần mềm doanh nghiệp nguồn mở. Chúng tôi chuyên về <b>triển khai ERP, triển khai CRM, tích hợp thương mại điện tử với ERP, hệ thống quản lý tài liệu và đào tạo nguồn mở.</b> Sản phẩm chính của chúng tôi gồm <b>Viindoo, Alfresco và Magento.</b> Mục tiêu cốt lõi của chúng tôi là mang đến chất lượng trong <b>dịch vụ triển khai Viindoo</b>, đem lại giá trị cao nhất cho doanh nghiệp trên toàn cầu với mức giá hợp lý. Kinh nghiệm quản lý dự án của chúng tôi, từ khâu chọn công cụ và nền tảng đến khi triển khai giải pháp, đã cho thấy kết quả trong việc <b>giảm ngân sách CNTT cho doanh nghiệp vừa và nhỏ, giúp công nghệ trở nên vừa túi tiền. </b>\n"
+" <br> <br>\n"
+"Chúng tôi có chuyên môn ERP từ năm 2005 và tập trung chủ yếu vào triển khai Viindoo trên toàn cầu. Là <b>đối tác phát triển ở nước ngoài đến từ Ấn Độ</b>, chúng tôi cũng liên kết với các đối tác Viindoo khác trên thế giới để triển khai các ứng dụng kinh doanh Viindoo. Để cung cấp giải pháp ERP, thương mại điện tử và giải pháp doanh nghiệp đẳng cấp quốc tế, chúng tôi đã xây dựng các phương pháp triển khai đổi mới, giúp mang lại giải pháp kinh doanh đáng tin cậy, đáp ứng nhu cầu hiện tại cũng như tương lai.\n"
+"<br><br>\n"
+"Best Designers hiện phục vụ doanh nghiệp vừa và nhỏ với nhiều phần mềm tự do và nguồn mở. Đội ngũ của chúng tôi thành thạo trong việc cung cấp giải pháp nhanh và chất lượng. Với tập hợp các chuyên gia đã được kiểm chứng, gồm tư vấn nghiệp vụ, tư vấn ERP, kỹ sư mạng, lập trình viên, kiến trúc sư web, kiểm thử viên và chuyên gia tối ưu công cụ tìm kiếm, chúng tôi mang đến cho khách hàng những giải pháp hợp túi tiền, vừa đổi mới vừa tạo tác động lớn."
+
+#. module: base
+#: model_terms:res.partner,website_description:base.res_partner_2
+msgid ""
+"Axelor is a service company specializing in the integration of Open Source ERP. She is co-editor including the web version of Viindoo and concentrates all its activities to Viindoo integration and implementation of supply Saas (ASP) based on Viindoo. Axelor can now claim many references to Viindoo implementations in various industries.<br> <br>\n"
+"The company has its own R&amp;D performing many innovations to the continuous improvement of Viindoo, such as the new web version, the plug-in MS Office and connectors to other applications. Its main advantages are its integration methodology and rigor to the management of major projects for the audit and design phase up to production and customer support."
+msgstr ""
+"Axelor là công ty dịch vụ chuyên tích hợp ERP nguồn mở. Công ty đồng phát triển Viindoo, trong đó có phiên bản web, và tập trung toàn bộ hoạt động vào tích hợp Viindoo cùng triển khai dịch vụ SaaS (ASP) dựa trên Viindoo. Axelor hiện đã có nhiều dự án triển khai Viindoo tham chiếu trong nhiều ngành.<br> <br>\n"
+"Công ty có bộ phận R&amp;D riêng, thực hiện nhiều cải tiến để liên tục hoàn thiện Viindoo, như phiên bản web mới, phần bổ trợ MS Office và các kết nối tới ứng dụng khác. Thế mạnh chính của công ty là phương pháp tích hợp và sự chặt chẽ trong quản lý dự án lớn, từ giai đoạn khảo sát, thiết kế đến vận hành và hỗ trợ khách hàng."
+
+#. module: base
+#: model_terms:res.partner,website_description:base.res_partner_3
+msgid ""
+"Millennium Industries is a London based Viindoo partner.  Their specialist areas include accounting, CRM, manufacturing, stock, logistics, and supply chain management.  The company has completed over 15 projects with intricate consolidation and stock-accounting requirements for which they can provide references. <br> <br>\n"
+" \n"
+"Millennium Industries have developed several accounting modules for Viindoo and are the leading experts in the UK for this area.  Additionally, a forefront success story of theirs is the nominal level data migrations from Sage Line 50 to Viindoo that allows unprecedented efficiency in system switchover. <br> <br>\n"
+" \n"
+"Last but not least, Millennium Industries is the only UK partner with their own Europe-based fully staffed development centre, aimed to deliver to the exact client specification projects of any complexity. <br> <br>\n"
+"Please contact Millennium Industries direct to discuss your business requirement and the company would be delighted to help."
+msgstr ""
+"Millennium Industries là đối tác Viindoo tại London. Lĩnh vực chuyên sâu gồm kế toán, CRM, sản xuất, kho, hậu cần và quản lý chuỗi cung ứng. Công ty đã hoàn thành hơn 15 dự án có yêu cầu phức tạp về hợp nhất và kế toán kho, và có thể cung cấp tham chiếu. <br> <br>\n"
+" \n"
+"Millennium Industries đã phát triển nhiều phân hệ kế toán cho Viindoo và là chuyên gia hàng đầu tại Anh trong lĩnh vực này. Ngoài ra, một thành công tiêu biểu của công ty là chuyển đổi dữ liệu sổ cái từ Sage Line 50 sang Viindoo, giúp việc chuyển hệ thống đạt hiệu quả chưa từng có. <br> <br>\n"
+" \n"
+"Cuối cùng, Millennium Industries là đối tác duy nhất tại Anh có trung tâm phát triển riêng đặt tại châu Âu với đầy đủ nhân sự, nhằm thực hiện đúng yêu cầu của khách hàng với dự án ở mọi mức độ phức tạp. <br> <br>\n"
+"Hãy liên hệ trực tiếp với Millennium Industries để trao đổi về yêu cầu kinh doanh của bạn, công ty rất sẵn lòng hỗ trợ."
+
+#. module: base
+#: model_terms:res.partner,website_description:base.res_partner_4
+msgid ""
+"Global Solutions helps organisations of all shapes and sizes gain a competitive advantage through Free and Open Source software. Our experienced team can provide strategic advice, implementation, integration with existing systems, hosting and support services for a wide range of open source applications. Working with our customers Global Solutions helps to select and deliver best-of-breed solutions using Open Source products. Key skills and partnerships include Ubuntu, vtiger CRM, OpenEMM, Alfresco and of course Viindoo.\n"
+" <br> <br>\n"
+"Founded in 2006, our clients range from SMEs to globally recognised brands and public sector organisations."
+msgstr ""
+"Global Solutions giúp các tổ chức ở mọi loại hình và quy mô giành lợi thế cạnh tranh nhờ phần mềm tự do và nguồn mở. Đội ngũ giàu kinh nghiệm của chúng tôi cung cấp tư vấn chiến lược, triển khai, tích hợp với hệ thống sẵn có, lưu trữ và hỗ trợ cho nhiều ứng dụng nguồn mở. Cùng làm việc với khách hàng, Global Solutions giúp lựa chọn và triển khai những giải pháp tốt nhất bằng sản phẩm nguồn mở. Kỹ năng và quan hệ đối tác chính gồm Ubuntu, vtiger CRM, OpenEMM, Alfresco và tất nhiên là Viindoo.\n"
+" <br> <br>\n"
+"Thành lập năm 2006, khách hàng của chúng tôi trải từ doanh nghiệp vừa và nhỏ đến các thương hiệu toàn cầu và tổ chức khu vực công."
+
+#. module: base
+#: model:res.partner,website_short_description:base.res_partner_10
+msgid ""
+"The Jackson Group is an active and leading partner of Viindoo in the US. As "
+"Viindoo's longest active US partner, we help our clients leverage new "
+"methods, cost-effective tools and fresh technologies to simplify "
+"infrastructure, lower cost, and improve operations. Our goal is to help our "
+"clients become..."
+msgstr ""
+"The Jackson Group là đối tác hàng đầu và đang hoạt động tích cực của Viindoo"
+" tại Mỹ. Là đối tác Viindoo hoạt động lâu năm nhất tại Mỹ, chúng tôi giúp "
+"khách hàng tận dụng phương pháp mới, công cụ tiết kiệm chi phí và công nghệ "
+"mới để đơn giản hóa hạ tầng, giảm chi phí và cải thiện vận hành. Mục tiêu "
+"của chúng tôi là giúp khách hàng trở thành..."
+
+#. module: base
+#: model:res.partner,website_short_description:base.res_partner_2
+msgid ""
+"Axelor is a service company specializing in the integration of Open Source "
+"ERP. She is co-editor including the web version of Viindoo and concentrates "
+"all its activities to Viindoo integration and implementation of supply..."
+msgstr ""
+"Axelor là công ty dịch vụ chuyên tích hợp ERP nguồn mở. Công ty đồng phát "
+"triển Viindoo, trong đó có phiên bản web, và tập trung toàn bộ hoạt động vào"
+" tích hợp Viindoo cùng triển khai dịch vụ..."
+
+#. module: base
+#: model:res.partner,website_short_description:base.res_partner_3
+msgid ""
+"Millennium Industries is a London based Viindoo partner.  Their specialist "
+"areas include accounting, CRM, manufacturing, stock, logistics, and supply "
+"chain management.  The company has completed over 15 projects with intric..."
+msgstr ""
+"Millennium Industries là đối tác Viindoo tại London. Lĩnh vực chuyên sâu gồm"
+" kế toán, CRM, sản xuất, kho, hậu cần và quản lý chuỗi cung ứng. Công ty đã "
+"hoàn thành hơn 15 dự án có yêu cầu phức tạp..."
