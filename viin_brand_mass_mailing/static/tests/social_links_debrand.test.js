@@ -7,7 +7,9 @@ import {
     fields,
     models,
     mountWithCleanup,
+    patchWithCleanup,
 } from "@web/../tests/web_test_helpers";
+import { user } from "@web/core/user";
 import { renderToFragment } from "@web/core/utils/render";
 import { MassMailingSocialMediaOptionPlugin } from "@mass_mailing/builder/plugins/social_media_option_plugin";
 import { ResCompanyUpdateDialog } from "@mass_mailing/builder/components/company_update_dialog";
@@ -51,37 +53,62 @@ const renderedLinks = (socialLinks) => {
     );
 };
 
-test("the social block of the builder links to Viindoo when the company has no account", () => {
+test("the social block of the builder links to nobody when the company has no account", () => {
     const links = renderedLinks({});
 
-    expect(Object.keys(links)).toEqual([
-        "social_facebook",
-        "social_instagram",
-        "social_twitter",
-        "social_linkedin",
-        "social_tiktok",
-        "social_youtube",
-    ]);
-    for (const [network, href] of Object.entries(links)) {
-        expect(href).toBe(VIINDOO_SOCIAL_LINKS[network]);
-        expect(href).not.toMatch(BRAND_NAME);
-    }
+    expect(Object.keys(links).length).toBeGreaterThan(0);
+    expect(Object.values(links).filter((href) => href !== "#")).toEqual([]);
 });
 
 test("the social block of the builder keeps the account of the company", () => {
     const links = renderedLinks({ social_facebook: "https://www.facebook.com/our.company" });
 
     expect(links.social_facebook).toBe("https://www.facebook.com/our.company");
-    expect(links.social_linkedin).toBe(VIINDOO_SOCIAL_LINKS.social_linkedin);
+    expect(links.social_linkedin).toBe("#");
 });
 
-test("the links added for a user who cannot edit the company are Viindoo's", () => {
+test("the links added for a user who cannot edit the company link to nobody", () => {
     const values = Reflect.get(MassMailingSocialMediaOptionPlugin.prototype, "baseMediaValues", {});
 
     expect(Object.keys(values).length).toBeGreaterThan(0);
-    for (const [platform, href] of Object.entries(values)) {
-        expect(href).toBe(VIINDOO_SOCIAL_LINKS[`social_${platform}`]);
-    }
+    expect(Object.values(values).filter((href) => href !== "#")).toEqual([]);
+});
+
+test("the account a user gives for a new block takes the place of the empty icon", async () => {
+    patchWithCleanup(user, { checkAccessRight: async () => true });
+    const block = document.createElement("div");
+    const links = document.createElement("span");
+    links.className = "s_social_media_links";
+    links.append(
+        renderToFragment("mass_mailing.social_links", {
+            company_id: { id: 1, social_links: {} },
+            fillSocialLinks: true,
+        })
+    );
+    block.append(links);
+    const own = "https://www.facebook.com/our.company";
+    const plugin = Object.assign(Object.create(MassMailingSocialMediaOptionPlugin.prototype), {
+        medias: {},
+        dependencies: {
+            overlayButtons: {
+                hideOverlayButtonsUi() {},
+                showOverlayButtonsUi() {},
+            },
+        },
+        services: {
+            dialog: {
+                add(dialog, props, options) {
+                    props.onRecordSaved({ social_facebook: own });
+                    options.onClose();
+                },
+            },
+        },
+    });
+
+    await plugin.handleNoSocialLinks(block, 1);
+
+    const facebook = [...block.querySelectorAll("[data-platform='social_facebook']")];
+    expect(facebook.map((link) => link.getAttribute("href"))).toEqual([own]);
 });
 
 test("the account fields of the company dialog suggest Viindoo's accounts", async () => {
