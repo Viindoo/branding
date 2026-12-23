@@ -259,3 +259,34 @@ class HtmlEditorDebrandBehaviorTest(TransactionCase):
             "clears only %.2f:1 - WCAG AA normal text requires >= 4.5:1"
             % (text_colour, background_colour, ratio),
         )
+
+    def test_outlined_primary_button_keeps_the_colour_of_its_outline(self):
+        """A website whose primary buttons are outlined draws them without background, the text in the
+        colour of the outline: the white text of the filled button is not forced on '.btn-primary'."""
+        if "website.assets" not in self.env or "website" not in self.env:
+            self.skipTest("the outline option of the buttons belongs to website")
+        website = self.env["website"].search([], limit=1)
+        self.env["website.assets"].with_context(website_id=website.id).make_scss_customization(
+            "/website/static/src/scss/options/user_values.scss", {"btn-primary-outline": "true"},
+        )
+        bundle = self.env["ir.qweb"].with_context(website_id=website.id)._get_asset_bundle(
+            FRONTEND_BUNDLE, css=True, js=False,
+        )
+        attachments = bundle.css()
+        self.assertFalse(bundle.css_errors, "web.assets_frontend compiled with CSS errors: %s" % (bundle.css_errors,))
+        css_text = attachments[0].raw.decode() if attachments else ""
+
+        def forced_white(selector):
+            return [
+                body for _order, rule_selector, body in _iter_rules(css_text)
+                if rule_selector == selector and any(
+                    important and _normalize_colour(value) == "#ffffff"
+                    for value, important in _declarations(body, ("color",))
+                )
+            ]
+
+        self.assertTrue(forced_white(".btn-fill-primary"), "the filled primary button keeps its white text")
+        self.assertFalse(
+            forced_white(".btn-primary"),
+            "an outlined '.btn-primary' has no background: white text forced on it cannot be read",
+        )

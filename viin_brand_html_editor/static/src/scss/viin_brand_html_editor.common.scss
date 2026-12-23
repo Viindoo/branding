@@ -1,6 +1,20 @@
-.btn-fill-primary, .btn-primary {
+// A filled primary button has white text whatever the primary color of the website. A website whose primary buttons
+// are outlined (theme option, $o-btn-outline-defaults) draws .btn-primary as its outline: no background, the text in
+// the color of the outline. White there cannot be read on a light page, so .btn-primary only follows where it is filled.
+$o-btn-outline-defaults: () !default;
+
+.btn-fill-primary {
 	color: $white !important;
 	&:hover {
 		color: $white !important;
+	}
+}
+
+@if not index($o-btn-outline-defaults, 'primary') {
+	.btn-primary {
+		color: $white !important;
+		&:hover {
+			color: $white !important;
+		}
 	}
 }
