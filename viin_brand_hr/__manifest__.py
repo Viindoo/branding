@@ -36,7 +36,7 @@ Module này sẽ thay đổi giao diện module Employees theo thương hiệu V
     'support': "apps.support@viindoo.com",
 
     'category': 'Human Resources/Employees',
-    'version': '0.1.2',
+    'version': '0.1.3',
 
     'depends': ['hr', 'viin_brand'],
 
