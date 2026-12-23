@@ -32,6 +32,9 @@ msgid ""
 "============\n"
 "This module brands Recruitment with Viindoo: the empty state of the applications names Viindoo.\n"
 "\n"
+"It also hides the purchase of SMS credits, a paid service of Odoo S.A., from the Recruitment\n"
+"settings. Sending text messages is unchanged.\n"
+"\n"
 "Editions Supported\n"
 "==================\n"
 "1. Community Edition\n"
@@ -42,6 +45,9 @@ msgstr ""
 "Chức năng\n"
 "============\n"
 "Phân hệ này đưa thương hiệu Viindoo vào phân hệ Tuyển dụng: phần trạng thái trống của danh sách hồ sơ ứng tuyển nhắc tên Viindoo.\n"
+"\n"
+"Phân hệ cũng ẩn mục mua credit SMS, một dịch vụ trả phí của Odoo S.A., khỏi phần thiết lập Tuyển dụng.\n"
+"Việc gửi tin nhắn SMS không đổi.\n"
 "\n"
 "Phiên bản được hỗ trợ\n"
 "=====================\n"
@@ -88,3 +94,18 @@ msgid ""
 msgstr ""
 "Viindoo giúp bạn theo dõi ứng viên trong quá trình tuyển dụng\n"
 "                và theo dõi tất cả các hoạt động: cuộc họp, phỏng vấn, v.v."
+
+#. module: viin_brand_hr_recruitment
+#: model:ir.model,name:viin_brand_hr_recruitment.model_res_config_settings
+msgid "Config Settings"
+msgstr "Thiết lập cấu hình"
+
+#. module: viin_brand_hr_recruitment
+#: model:ir.model.fields,field_description:viin_brand_hr_recruitment.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: viin_brand_hr_recruitment
+#: model:ir.model.fields,field_description:viin_brand_hr_recruitment.field_res_config_settings__id
+msgid "ID"
+msgstr ""

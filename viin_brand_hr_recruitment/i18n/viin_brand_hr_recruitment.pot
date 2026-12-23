@@ -30,6 +30,9 @@ msgid ""
 "============\n"
 "This module brands Recruitment with Viindoo: the empty state of the applications names Viindoo.\n"
 "\n"
+"It also hides the purchase of SMS credits, a paid service of Odoo S.A., from the Recruitment\n"
+"settings. Sending text messages is unchanged.\n"
+"\n"
 "Editions Supported\n"
 "==================\n"
 "1. Community Edition\n"
@@ -68,4 +71,19 @@ msgstr ""
 msgid ""
 "Viindoo helps you track applicants in the recruitment\n"
 "                process and follow up all operations: meetings, interviews, etc."
+msgstr ""
+
+#. module: viin_brand_hr_recruitment
+#: model:ir.model,name:viin_brand_hr_recruitment.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: viin_brand_hr_recruitment
+#: model:ir.model.fields,field_description:viin_brand_hr_recruitment.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: viin_brand_hr_recruitment
+#: model:ir.model.fields,field_description:viin_brand_hr_recruitment.field_res_config_settings__id
+msgid "ID"
 msgstr ""

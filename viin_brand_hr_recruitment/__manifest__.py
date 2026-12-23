@@ -10,6 +10,9 @@ What it does
 ============
 This module brands Recruitment with Viindoo: the empty state of the applications names Viindoo.
 
+It also hides the purchase of SMS credits, a paid service of Odoo S.A., from the Recruitment
+settings. Sending text messages is unchanged.
+
 Editions Supported
 ==================
 1. Community Edition
@@ -22,6 +25,9 @@ Editions Supported
 ===================
 Mô-đun này thay đổi giao diện Tuyển dụng theo thương hiệu Viindoo: màn hình trống của danh sách ứng
 viên nhắc tới Viindoo.
+
+Mô-đun cũng ẩn mục mua credit SMS, một dịch vụ trả phí của Odoo S.A., khỏi phần thiết lập Tuyển dụng.
+Việc gửi tin nhắn SMS không đổi.
 
 Ấn bản được Hỗ trợ
 ==================
@@ -39,9 +45,10 @@ viên nhắc tới Viindoo.
     'support': "apps.support@viindoo.com",
 
     'category': 'Human Resources/Recruitment',
-    'version': '0.1.0',
+    'version': '0.1.1',
 
-    'depends': ['hr_recruitment'],
+    # viin_brand: owns the hook that hides the settings Viindoo does not offer
+    'depends': ['hr_recruitment', 'viin_brand'],
 
     'data': [
         'views/hr_applicant_views.xml',
