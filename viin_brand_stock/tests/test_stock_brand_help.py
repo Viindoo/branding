@@ -148,3 +148,33 @@ class TestBarcodeDigestTip(TransactionCase):
         self.assertTrue(sources)
         for source in sources:
             self.assertTrue(source.startswith("/"), source)
+
+
+@tagged("post_install", "-at_install")
+class TestDeliveryProviderList(TransactionCase):
+
+    def test_the_list_of_delivery_providers_offers_no_enterprise_purchase_in_any_language(self):
+        for lang in ("vi_VN", "fr_FR"):
+            self.env["res.lang"]._activate_lang(lang)
+        self.env["ir.module.module"]._load_module_terms(
+            ["stock", "viin_brand_stock"], ["vi_VN", "fr_FR"], overwrite=True)
+        action = self.env.ref("stock.ir_module_module_action_delivery_provider_modules")
+
+        for lang in ("en_US", "vi_VN", "fr_FR"):
+            with self.subTest(lang=lang):
+                self.assertFalse(action.with_context(lang=lang).help)
+
+
+@tagged("post_install", "-at_install")
+class TestEmptyTransferLists(TransactionCase):
+
+    def test_empty_transfer_lists_still_offer_the_barcode_app(self):
+        for code in ("incoming", "outgoing", "internal"):
+            with self.subTest(picking_type_code=code):
+                pickings = self.env["stock.picking"].with_context(restricted_picking_type_code=code)
+
+                empty_list = html.fromstring(str(pickings.get_empty_list_help("")))
+
+                offers = empty_list.xpath("//a[@type='action'][@name='stock.action_install_barcode']")
+                self.assertEqual(len(offers), 1)
+                self.assertNotEqual(offers[0].get("invisible"), "1")
