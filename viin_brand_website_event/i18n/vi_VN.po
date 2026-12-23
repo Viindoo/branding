@@ -62,7 +62,6 @@ msgstr ""
 "cao, một phòng dành cho lập trình viên mới."
 
 #. module: viin_brand_website_event
-#: model_terms:ir.ui.view,arch_db:viin_brand_website_event.s_speaker_bio
 #: model_terms:event.event,description:event.event_2
 msgid ""
 "John DOE has spent more than twenty years helping organizations improve the "
@@ -181,3 +180,27 @@ msgid ""
 msgstr ""
 "Chamber Works có quyền hủy bỏ, đổi tên hoặc thay đổi địa điểm của sự kiện "
 "hoặc thay đổi ngày tổ chức sự kiện."
+
+#. module: base
+#: model_terms:res.partner,website_description:base.res_partner_address_16
+msgid ""
+"Nicole is <b>author of several books</b>, including Amazon best seller\n"
+"                \"How Azure and Viindoo will change the business world!\"."
+msgstr ""
+"Nicole là <b>tác giả của một số cuốn sách</b>, trong đó có cuốn bán chạy trên Amazon\n"
+"                \"Azure cùng Viindoo sẽ thay đổi thế giới kinh doanh như thế nào!\"."
+
+#. module: base
+#: model_terms:res.partner,website_description:base.res_partner_address_16
+msgid ""
+"Nicole works in IT sector <b>since 20 years</b>. She\n"
+"                develops software to help develop websites.  She sold her\n"
+"                first company at 30 years old and manage to grow Azure Interior\n"
+"                from 1 to 55 employees mostly by reselling services on\n"
+"                Viindoo."
+msgstr ""
+"Nicole làm việc trong lĩnh vực CNTT <b>được 20 năm</b>. Cô\n"
+"                phát triển phần mềm để giúp xây dựng các trang web. Ở tuổi 30,\n"
+"                cô bán công ty đầu tiên của mình và phát triển Azure Interior\n"
+"                từ 1 lên 55 nhân viên, chủ yếu bằng cách bán lại các dịch vụ trên\n"
+"                Viindoo."
