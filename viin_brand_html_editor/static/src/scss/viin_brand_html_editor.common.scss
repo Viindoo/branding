@@ -1,20 +1,36 @@
-// A filled primary button has white text whatever the primary color of the website. A website whose primary buttons
-// are outlined (theme option, $o-btn-outline-defaults) draws .btn-primary as its outline: no background, the text in
-// the color of the outline. White there cannot be read on a light page, so .btn-primary only follows where it is filled.
-$o-btn-outline-defaults: () !default;
+// A filled primary button takes white or dark text from its own background, at
+// WCAG AA 4.5:1 in every state (Odoo's frontend keeps white down to 2.9:1).
+// The two rule sets mirror core's primary button rules, global and per block.
+$o-viin-btn-min-contrast-backup: $min-contrast-ratio;
+$min-contrast-ratio: 4.5;
 
 .btn-fill-primary {
-	color: $white !important;
-	&:hover {
-		color: $white !important;
-	}
+    $-background: map-get($o-btn-bg-colors, 'primary')
+        or map-get($theme-colors, 'primary');
+
+    @include button-variant(
+        $-background,
+        map-get($o-btn-border-colors, 'primary') or $-background
+    );
 }
 
-@if not index($o-btn-outline-defaults, 'primary') {
-	.btn-primary {
-		color: $white !important;
-		&:hover {
-			color: $white !important;
-		}
-	}
+@for $index from 1 through length($o-color-combinations) {
+    $-background: map-get($colors, 'o-cc#{$index}-btn-primary');
+    $-border: map-get($colors, 'o-cc#{$index}-btn-primary-border');
+    $-background: if(
+        $-background, o-color($-background), map-get($theme-colors, 'primary')
+    );
+
+    .o_cc#{$index} {
+        #{$o-color-extras-nesting-selector} {
+            .btn-fill-primary {
+                @include button-variant(
+                    $-background,
+                    if($-border, o-color($-border), $-background)
+                );
+            }
+        }
+    }
 }
+
+$min-contrast-ratio: $o-viin-btn-min-contrast-backup;
