@@ -32,7 +32,7 @@ Editions Supported
     'support': "apps.support@viindoo.com",
 
     'category': 'Website/Website',
-    'version': '0.1.5',
+    'version': '0.1.6',
 
     # viin_brand owns the Apps action domain that data/ir_module_module_data.xml re-applies
     'depends': ['website', 'viin_brand'],
