@@ -42,13 +42,14 @@ class HtmlEditorPrimaryButtonTest(TransactionCase):
         bundle = qweb._get_asset_bundle(FRONTEND_BUNDLE, css=True, js=False)
         return "".join(attachment.raw.decode() for attachment in bundle.css())
 
-    def _button_colours(self, css, buttons=BUTTONS, states=STATES):
+    def _button_colours(self, css, buttons=BUTTONS, states=tuple(STATES)):
         """Yield ``(description, label, fill)`` of each button in each state.
 
         ``fill`` is None for a button without background.
         """
         for button_class, ancestors in buttons:
-            for state, (classes, pseudo_classes) in states.items():
+            for state in states:
+                classes, pseudo_classes = STATES[state]
                 element = {
                     "classes": frozenset({"btn", button_class}) | classes,
                     "states": pseudo_classes,
@@ -99,12 +100,11 @@ class HtmlEditorPrimaryButtonTest(TransactionCase):
         )
         css = self._frontend_css(website_id=website.id)
         page = _normalize_colour(_root_value(css, "body-bg"))
-        resting = {"resting": STATES["resting"]}
 
         self.assertEqual(page, WHITE, "the website page is not light")
         # The button on the page and in the first colour combination, that of the header.
         outlined = (("btn-primary", frozenset()), ("btn-primary", frozenset({"o_cc1"})))
-        for description, label, fill in self._button_colours(css, outlined, resting):
+        for description, label, fill in self._button_colours(css, outlined, ("resting",)):
             with self.subTest(description):
                 self.assertIsNone(fill, "the outline option did not reach %s" % description)
                 self.assertNotEqual(label, WHITE, "label of %s" % description)
@@ -114,7 +114,7 @@ class HtmlEditorPrimaryButtonTest(TransactionCase):
                 )
 
         filled = (("btn-fill-primary", frozenset()), ("btn-fill-primary", frozenset({"o_cc1"})))
-        for description, label, fill in self._button_colours(css, filled, resting):
+        for description, label, fill in self._button_colours(css, filled, ("resting",)):
             with self.subTest(description):
                 self.assertEqual(fill, BRAND_PURPLE, "%s is not filled" % description)
                 self.assertEqual(label, WHITE, "label of %s on %s" % (description, fill))
