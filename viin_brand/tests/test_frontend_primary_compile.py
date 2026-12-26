@@ -171,6 +171,92 @@ class FrontendPrimaryCompileTest(TransactionCase):
             "Odoo's default border (the button colour), not the brand purple of the stock palette.",
         )
 
+    def _declarations(self, css, selector):
+        """The declarations of every ``selector`` rule, the last one winning."""
+        return {
+            name.strip(): value.strip()
+            for _order, sel, body in _iter_rules(css) if sel == selector
+            for name, separator, value in (part.partition(":") for part in body.split(";"))
+            if separator
+        }
+
+    def _control_colours(self, css):
+        """(fill, mark or label) of the controls a visitor ticks or selects."""
+        box = self._declarations(css, ".form-check-input:checked")
+        image = self._declarations(css, '.form-check-input:checked[type="checkbox"]')["--form-check-bg-image"]
+        mark = re.search(r"stroke='%23([0-9a-fA-F]{3,6})'", image).group(1)
+        pill = self._declarations(css, ".nav-pills")
+        entry = self._declarations(css, ".dropdown-menu .dropdown-item.active")
+        return {
+            "ticked box": (box["background-color"], "#" + mark),
+            "active pill": (pill["--nav-pills-link-active-bg"], pill["--nav-pills-link-active-color"]),
+            "active dropdown entry": (
+                entry["--dropdown-link-active-bg"], entry["--dropdown-link-active-color"]),
+        }
+
+    def test_customized_website_palette_colours_its_selected_controls(self):
+        """A ticked box and the other selected controls of a website with its own colours carry
+        that colour, with a mark or a label readable on it; a stock website keeps the AA teal."""
+        installed = set(self.env["ir.module.module"].search(
+            [("name", "in", ("website", "html_editor")), ("state", "=", "installed")]
+        ).mapped("name"))
+        if installed != {"website", "html_editor"}:
+            self.skipTest("website and html_editor are needed for a website palette to compile")
+        website = self.env["website"].search([], order="id", limit=1)
+
+        stock_css = self._website_frontend_css(website)
+        for control, (fill, _ink) in self._control_colours(stock_css).items():
+            with self.subTest(palette="stock", control=control):
+                self.assertEqual(_normalize_colour(fill), VIINDOO_AA_INTERACTIVE_COLOR)
+
+        # White reads at 3.58:1 on this orange: enough for Odoo, not for WCAG AA text.
+        orange = "#e8590c"
+        self.env["website.assets"].with_context(website_id=website.id).make_scss_customization(
+            "/website/static/src/scss/options/colors/user_color_palette.scss",
+            {"o-color-1": orange.upper()},
+        )
+        css = self._website_frontend_css(website)
+        for control, (fill, ink) in self._control_colours(css).items():
+            with self.subTest(palette="own", control=control):
+                self.assertEqual(_normalize_colour(fill), orange)
+                self.assertGreaterEqual(
+                    _contrast_ratio(_normalize_colour(ink), orange), WCAG_AA_NORMAL_TEXT,
+                    "%s on %s" % (ink, orange))
+        self.assertIn(orange, self._declarations(css, ".form-range::-webkit-slider-thumb")["border"].lower())
+        self.assertNotEqual(
+            self._declarations(css, ".form-control:focus")["border-color"],
+            self._declarations(stock_css, ".form-control:focus")["border-color"],
+            "A focused field must be framed in the website's colour, not the Viindoo teal.",
+        )
+
+    def test_customized_website_palette_colours_its_date_picker(self):
+        """The date picker of a website form marks days with the website's own colour."""
+        installed = set(self.env["ir.module.module"].search(
+            [("name", "in", ("website", "html_editor")), ("state", "=", "installed")]
+        ).mapped("name"))
+        if installed != {"website", "html_editor"}:
+            self.skipTest("website and html_editor are needed for a website palette to compile")
+        website = self.env["website"].search([], order="id", limit=1)
+        hover, selected = ".o_datetime_picker .o_date_item_cell:hover", ".o_datetime_picker .o_selected"
+        ring = "--DateTimePicker__date-cell-border-color-hover"
+
+        stock_css = self._website_frontend_css(website)
+        navy = "#4a6a90"
+        self.env["website.assets"].with_context(website_id=website.id).make_scss_customization(
+            "/website/static/src/scss/options/colors/user_color_palette.scss", {"o-color-1": navy.upper()},
+        )
+        css = self._website_frontend_css(website)
+
+        self.assertEqual(_normalize_colour(self._declarations(css, hover)[ring]), navy)
+        day = self._declarations(css, selected)
+        self.assertNotEqual(
+            day["background"], self._declarations(stock_css, selected)["background"],
+            "The selected day must be tinted with the website's colour, not the Viindoo one.",
+        )
+        self.assertGreaterEqual(
+            _contrast_ratio(_normalize_colour(day["background"]), _normalize_colour(day["color"])),
+            WCAG_AA_NORMAL_TEXT)
+
     def test_frontend_primary_is_an_overridable_default_not_a_hard_override(self):
         """The base's frontend $primary must be set with `!default` so website themes can win.
 
