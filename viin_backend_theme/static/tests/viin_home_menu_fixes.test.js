@@ -21,13 +21,14 @@ import { browser } from "@web/core/browser/browser";
 import { redirect } from "@web/core/utils/urls";
 import { config as transitionConfig } from "@web/core/transition";
 
-// Four behaviours of the flat home menu / apps button:
+// Five behaviours of the flat home menu / apps button:
 //   1. the search box matches menu items as well as app names, so typing a menu item ("operation
 //      types") finds it on every screen size (the command palette is a separate, keyboard-only
 //      surface);
 //   2. Back/Forward with the menu open over a screen puts the menu away along with the URL change;
 //   3. the date line follows the user's language, not the browser's locale;
-//   4. the desktop apps button has an accessible name.
+//   4. the desktop apps button has an accessible name;
+//   5. a screen opened from the home menu names it in the breadcrumb.
 // Every assertion is on observable DOM, or on the menu service being asked to open something.
 
 defineMailModels();
@@ -295,6 +296,24 @@ describe("home menu overlay position", () => {
         expect("header.o_navbar").toHaveCount(0);
         expect(".o_viin_home_overlay").toHaveCount(1);
         expect(Math.round(panelRect().top)).toBe(0);
+    });
+});
+
+describe("home menu in the breadcrumb", () => {
+    test.tags("desktop");
+    test("a screen opened from the home menu names it, and its link goes back there", async () => {
+        await mountOnScreen();
+        await getService("action").doAction("viin_home_menu");
+        await animationFrame();
+        await getService("action").doAction(9501);
+        await animationFrame();
+
+        expect(".o_breadcrumb").not.toHaveText(/Unnamed/);
+        expect(".breadcrumb-item.o_back_button a").toHaveText("Home");
+
+        await contains(".breadcrumb-item.o_back_button a").click();
+
+        expect(".o_action_manager .o_viin_home_menu").toHaveCount(1);
     });
 });
 
