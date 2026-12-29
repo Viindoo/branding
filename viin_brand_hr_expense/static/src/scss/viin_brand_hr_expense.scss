@@ -10,3 +10,21 @@
         }
     }
 }
+
+// The total of an expense with a tax: beside the messages the form is narrow, and the currency ran over the last digits of the
+// amount. Amount and currency keep the room their texts need; when the line gets too long, the note about the tax goes below.
+.o_form_view .o_row:has(> .o_field_widget[name="total_amount_currency"]) {
+	flex-wrap: wrap;
+
+	> .o_field_widget {
+		min-width: 5rem;
+
+		&[name="total_amount_currency"] {
+			min-width: 8rem;
+		}
+
+		&.o_readonly_modifier {
+			min-width: max-content;
+		}
+	}
+}
