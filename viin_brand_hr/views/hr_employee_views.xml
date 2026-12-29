@@ -12,5 +12,16 @@
                 </p>
             </field>
         </record>
+
+        <!-- The employee directory, open to every internal user, showcases the same applications. -->
+        <record id="hr.hr_employee_public_action" model="ir.actions.act_window">
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Add a new employee
+                </p><p>
+                    Quickly find all the information you need for your employees such as contact data, job position, availability, etc.
+                </p>
+            </field>
+        </record>
     </data>
 </odoo>

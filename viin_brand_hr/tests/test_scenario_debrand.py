@@ -23,3 +23,8 @@ class TestScenarioDebrand(TransactionCase):
         self.assertIn('Add a new employee', help_html)
         self.assertNotIn('<img', help_html, "no showcase of other applications")
         self.assertNotIn('type="action"', help_html, "no button loading sample employees")
+
+    def test_employee_directory_help_offers_no_other_application(self):
+        help_html = str(self.env.ref('hr.hr_employee_public_action').help)
+        self.assertIn('Add a new employee', help_html)
+        self.assertNotIn('<img', help_html, "no showcase of other applications")
