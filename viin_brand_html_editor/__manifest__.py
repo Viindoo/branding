@@ -26,9 +26,14 @@ Editions Supported
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
     'category': 'Productivity',
-    'version': '0.1.4',
+    'version': '0.1.5',
     'depends': ['html_editor', 'web', 'viin_brand'],
     'assets': {
+        'web.assets_frontend': [
+            # After core's colour combination rules, whose primary button it paints again.
+            ('after', 'html_editor/static/src/scss/html_editor.common.scss',
+             'viin_brand_html_editor/static/src/scss/primary_button_contrast.scss'),
+        ],
         'html_editor.assets_media_dialog': [
             'viin_brand_html_editor/static/src/main/media_dialog_brand.js',
         ],

@@ -8,13 +8,16 @@
 // `$primary: $o-brand-primary !default` alone (brand_variables.scss) fixes the variable, not the
 // emitted `--primary`.
 //
-// After pre_variables.scss has finalised $theme-colors and before Bootstrap builds its maps and
-// emits :root, only the 'primary' theme colour is re-pointed to $primary (the brand purple, set
-// `!default` so a downstream website theme can still win by assigning $primary earlier). Content
-// o-colors (o-color-1..5 and the .text-o-color-* / .bg-o-color-* swatches) are a separate map and
-// stay untouched. The file rides web.assets_frontend only, contributed via
-// ('after', 'web/static/src/scss/pre_variables.scss', ...); web is a hard dependency, so the anchor
-// is installability-safe.
+// Once html_editor has built $theme-colors, only the 'primary' theme colour is re-pointed to
+// $primary (the brand purple, set `!default` so a downstream website theme can still win by
+// assigning $primary earlier). Content o-colors (o-color-1..5 and the .text-o-color-* /
+// .bg-o-color-* swatches) are a separate map and stay untouched.
+//
+// The file rides web.assets_frontend only, before web's bootstrap_overridden_frontend.scss. That
+// file derives from $primary the range thumb and, where website leaves it unset, the active
+// component colour ($component-active-bg: ticked boxes, radios, switches, active pills, pages and
+// dropdown entries, focus borders), so $primary must hold its final value by then. web is a hard
+// dependency, so the anchor is installability-safe.
 //
 // A website with colours of its own keeps them. On a website whose owner picked or customized a
 // palette, html_editor has already made $theme-colors['primary'] the palette's own primary, and
@@ -31,12 +34,27 @@
 // $o-color-palette-name: 'user-palette' on every website, the stock one included, so that name says
 // nothing. The variables only exist with website installed; a plain [web + brand] install takes the
 // second branch.
+// Declared before core's frontend helpers give it their default, for the assignment below.
+$form-check-input-checked-color: null !default;
+
 @if variable-exists('theme-colors') {
     $-website-colors: (variable-exists('o-has-customized-colors') and $o-has-customized-colors)
         or (variable-exists('o-has-customized-13-0-color-system') and $o-has-customized-13-0-color-system)
         or (variable-exists('o-original-color-palette-name') and $o-original-color-palette-name != 'base-1');
     @if $-website-colors and map-get($theme-colors, 'primary') {
         $primary: map-get($theme-colors, 'primary') !global;
+        // Core's composers, pickers and bottom sheets read these two tokens, which hold the brand
+        // purple.
+        $o-component-active-border: $primary !global;
+        $o-component-active-bg: mix($primary, $o-gray-100, 20%) !global;
+        // Text and marks on the website's own colour read at WCAG AA, as on its primary buttons;
+        // Odoo's frontend keeps white down to 2.9:1.
+        @if variable-exists('component-active-color') {
+            $component-active-color: color-contrast(
+                $component-active-bg or $primary, $min-contrast-ratio: 4.5
+            ) !global;
+            $form-check-input-checked-color: $component-active-color !global;
+        }
         // The brand secondary button that brand_palette_reset.scss writes into the stock base-1
         // palette gets the same scope: a customized website keeps Odoo's defaults for the keys its
         // owner did not set. Written into base-1, the two keys reach the website as palette defaults

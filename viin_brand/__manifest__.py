@@ -90,7 +90,7 @@ Mô đun này thay thương hiệu Odoo của các mô đun base, web và base_s
     'live_test_url_vi_VN': "https://v20demo-vn.viindoo.com",
     'support': "apps.support@viindoo.com",
     'category': 'Productivity',
-    'version': '0.3.5',
+    'version': '0.3.6',
     # 'web' is needed at load time: controllers/database.py and controllers/webmanifest.py subclass
     # the core controllers. 'base_setup' is the parent of views/res_config_settings_views.xml.
     'depends': ['base', 'web', 'base_setup'],
@@ -149,8 +149,9 @@ Mô đun này thay thương hiệu Odoo của các mô đun base, web và base_s
              'viin_brand/static/src/scss/dark_theme_tints.scss'),
         ],
         'web.assets_frontend': [
-            # After pre_variables.scss, where html_editor's palette-derived primary otherwise wins.
-            ('after', 'web/static/src/scss/pre_variables.scss',
+            # Before core's frontend helpers, which derive the colour of ticked and selected
+            # controls from $primary.
+            ('before', 'web/static/src/scss/bootstrap_overridden_frontend.scss',
              'viin_brand/static/src/scss/frontend_primary.scss'),
             # Re-registers core's keys with `force`, so it must load after core's registration.
             'viin_brand/static/src/core/errors/session_expired_notifications.js',

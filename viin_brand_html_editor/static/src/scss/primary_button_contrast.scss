@@ -1,0 +1,37 @@
+// A filled primary button takes white or dark text from its own background, at
+// WCAG AA 4.5:1 in every state (Odoo's frontend keeps white down to 2.9:1).
+// The two rule sets mirror core's primary button rules, site-wide and per colour
+// combination. Outlined, secondary and other buttons keep core's threshold.
+$o-viin-min-contrast-ratio-backup: $min-contrast-ratio;
+$min-contrast-ratio: 4.5;
+
+.btn-fill-primary {
+    $-background: map-get($o-btn-bg-colors, 'primary')
+        or map-get($theme-colors, 'primary');
+
+    @include button-variant(
+        $-background,
+        map-get($o-btn-border-colors, 'primary') or $-background
+    );
+}
+
+@for $index from 1 through length($o-color-combinations) {
+    $-color: map-get($colors, 'o-cc#{$index}-btn-primary');
+    $-border: map-get($colors, 'o-cc#{$index}-btn-primary-border');
+    $-background: if(
+        $-color, o-color($-color), map-get($theme-colors, 'primary')
+    );
+
+    .o_cc#{$index} {
+        #{$o-color-extras-nesting-selector} {
+            .btn-fill-primary {
+                @include button-variant(
+                    $-background,
+                    if($-border, o-color($-border), $-background)
+                );
+            }
+        }
+    }
+}
+
+$min-contrast-ratio: $o-viin-min-contrast-ratio-backup;

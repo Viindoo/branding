@@ -29,7 +29,7 @@ Editions Supported
     'support': "apps.support@viindoo.com",
 
     'category': 'Website/Website',
-    'version': '0.1.6',
+    'version': '0.1.7',
 
     # viin_brand owns the Apps action domain that data/ir_module_module_data.xml re-applies
     'depends': ['website', 'viin_brand'],
@@ -48,6 +48,7 @@ Editions Supported
         ],
         'web.assets_frontend': [
             'viin_brand_website/static/src/js/frontend_to_backend_apps_btn.js',
+            'viin_brand_website/static/src/scss/datetime_picker.scss',
         ],
         'website.assets_editor': [
             'viin_brand_website/static/src/components/dialog/seo_brand.xml',
