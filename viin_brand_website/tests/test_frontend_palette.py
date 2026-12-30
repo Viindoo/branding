@@ -7,7 +7,14 @@ import re
 
 from odoo.tests.common import TransactionCase, tagged
 
-from odoo.addons.viin_brand.tests.test_brand_cascade_compile import _iter_rules, _normalize_colour
+from odoo.addons.viin_brand.tests.test_brand_cascade_compile import (
+    BACKGROUND_PROPS,
+    WCAG_AA_NORMAL_TEXT,
+    _computed_value,
+    _contrast_ratio,
+    _iter_rules,
+    _normalize_colour,
+)
 from odoo.addons.viin_brand.tests.test_brand_ssot import BRAND_VARIABLES_SCSS, _resolve_scss_hex
 
 FRONTEND_BUNDLE = "web.assets_frontend"
@@ -41,6 +48,34 @@ class TestWebsiteFrontendPalette(TransactionCase):
             for match in pattern.finditer(body)
         ]
         return _normalize_colour(values[-1]) if values else None
+
+    def _selected_day_colours(self, css):
+        """(background, number) of the selected day in the date picker of a website form."""
+        picker = {"classes": frozenset({"o_datetime_picker"}), "ancestors": frozenset()}
+        day = {
+            "classes": frozenset({"o_date_item_cell", "o_datetime_button", "o_selected"}),
+            "ancestors": picker["classes"],
+        }
+        background = _computed_value(css, [day, picker], BACKGROUND_PROPS)
+        number = _computed_value(css, [day, picker], ("color",))
+        return _normalize_colour(background), _normalize_colour(number)
+
+    def test_the_selected_day_of_a_website_form_reads_on_the_tint_of_the_website_colour(self):
+        website = self.env["website"].search([], order="id", limit=1)
+        stock_background, stock_number = self._selected_day_colours(self._frontend_css(website))
+
+        # The emphasis text of this orange reads at 4.19:1 on its tint.
+        self.env["website.assets"].with_context(website_id=website.id).make_scss_customization(
+            USER_PALETTE_SCSS, {"o-color-1": "#E8590C"},
+        )
+        background, number = self._selected_day_colours(self._frontend_css(website))
+
+        self.assertGreaterEqual(_contrast_ratio(stock_number, stock_background), WCAG_AA_NORMAL_TEXT)
+        self.assertNotEqual(background, stock_background, "the day is not tinted by the website colour")
+        self.assertGreaterEqual(
+            _contrast_ratio(number, background), WCAG_AA_NORMAL_TEXT,
+            "%s on %s" % (number, background),
+        )
 
     def test_a_website_with_the_stock_palette_renders_the_viindoo_purple_as_primary(self):
         website = self.env["website"].search([], order="id", limit=1)

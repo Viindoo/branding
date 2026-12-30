@@ -1,0 +1,11 @@
+// Website writes the number of the selected day in the emphasis text of the website, on a tint of
+// the website's colour, which can read under WCAG AA 4.5:1. The number keeps that text where it
+// reads and takes a dark or white one where it does not. Website declares the variables of its date
+// picker in a database asset, compiled after every manifest file, so this selector outranks it.
+body .o_datetime_picker {
+    --DateTimePicker__day-selected-color: #{color-contrast(
+        $primary-bg-subtle,
+        $color-contrast-light: $primary-text-emphasis,
+        $min-contrast-ratio: 4.5
+    )};
+}
