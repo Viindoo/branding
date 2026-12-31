@@ -145,6 +145,12 @@ msgid "Good morning"
 msgstr ""
 
 #. module: viin_backend_theme
+#. odoo-javascript
+#: code:addons/viin_backend_theme/static/src/home_menu/home_menu.js:0
+msgid "Home"
+msgstr ""
+
+#. module: viin_backend_theme
 #: model:ir.model.fields,field_description:viin_backend_theme.field_res_users__viin_home_app_order
 msgid "Home App Order"
 msgstr ""

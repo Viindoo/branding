@@ -1,13 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
     <t t-inherit="hr_attendance.AttendanceActionHelperMobileScreen" t-inherit-mode="extension">
-        <xpath expr="//img[@src='/hr_attendance/static/img/mock-tablet.png']" position="attributes">
+        <xpath expr="//a[contains(@t-on-click, 'LoadTryKiosk')]/img" position="attributes">
             <attribute name="src">/viin_brand_hr_attendance/static/img/mock-tablet.png</attribute>
         </xpath>
+        <!-- also shown after a search with no match: one click would record sample attendances next to the real ones -->
+        <xpath expr="//t[@t-if='!this.state.hasDemoData']" position="replace"/>
     </t>
     <t t-inherit="hr_attendance.AttendanceActionHelperRegularScreen" t-inherit-mode="extension">
-        <xpath expr="//img[@src='/hr_attendance/static/img/mock-tablet.png']" position="attributes">
+        <xpath expr="//a[contains(@t-on-click, 'LoadTryKiosk')]/img" position="attributes">
             <attribute name="src">/viin_brand_hr_attendance/static/img/mock-tablet.png</attribute>
         </xpath>
+        <!-- also shown after a search with no match: one click would record sample attendances next to the real ones -->
+        <xpath expr="//t[@t-if='!this.state.hasDemoData']" position="replace"/>
     </t>
 </templates>

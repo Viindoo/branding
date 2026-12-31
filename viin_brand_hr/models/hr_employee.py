@@ -7,6 +7,17 @@ class HrEmployee(models.Model):
     _inherit = 'hr.employee'
 
     @api.model
+    def is_onboarding(self, company_ids):
+        """Keep the employee screen of a company without employees on its short help.
+
+        The onboarding block it replaces writes sample employees next to real records and showcases
+        other applications.
+
+        :return: always ``False``
+        """
+        return False
+
+    @api.model
     def load_demo_data(self):
         super().load_demo_data()
         self._neutralise_scenario_data()

@@ -54,6 +54,14 @@ Việc gửi tin nhắn SMS không đổi.
         'views/hr_applicant_views.xml',
     ],
     # 'demo': [],
+    'assets': {
+        'web.assets_backend': [
+            'viin_brand_hr_recruitment/static/src/views/recruitment_helper_view.xml',
+        ],
+        'web.assets_unit_tests': [
+            'viin_brand_hr_recruitment/static/tests/recruitment_helper.test.js',
+        ],
+    },
     'installable': True,
     'auto_install': True,
     'price': 0.0,
