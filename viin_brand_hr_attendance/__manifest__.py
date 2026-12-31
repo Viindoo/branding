@@ -64,6 +64,7 @@ tài liệu đều nhắc tới Viindoo.
             'viin_brand/static/src/views/widgets/documentation_link/viindoo_mapping_url.js',
         ],
         'web.assets_unit_tests': [
+            'viin_brand_hr_attendance/static/tests/attendance_helper.test.js',
             'viin_brand_hr_attendance/static/tests/kiosk_debrand.test.js',
         ],
     },

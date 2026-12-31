@@ -119,6 +119,8 @@ function rankEntries(entries, rankOf) {
 
 export class ViinHomeMenu extends Component {
     static template = "viin_backend_theme.ViinHomeMenu";
+    // What the breadcrumb and the browser tab call this screen: the client action carries no name.
+    static displayName = _t("Home");
     // Rendered either as the boot-landing client action (action-service props below) or as the
     // overlay the navbar apps button opens (`close` set, no action), so `action` is optional.
     props = useProps({

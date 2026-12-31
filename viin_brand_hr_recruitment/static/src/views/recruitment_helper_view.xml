@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="hr_recruitment.RecruitmentActionHelper" t-inherit-mode="extension">
+        <!-- also shown after a search with no match: one click would add sample applicants next to the real ones -->
+        <xpath expr="//t[@t-if='!this.state.hasDemoData and this.isRecruitmentUser']" position="replace"/>
+    </t>
+</templates>
