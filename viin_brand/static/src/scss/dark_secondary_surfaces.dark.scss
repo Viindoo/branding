@@ -150,3 +150,31 @@ button.text-primary.active {
         color: var(--color, #{$body-color}) !important;
     }
 }
+
+// Core draws a struck-out calendar event as a hollow box crossed by a band in the event colour, and
+// picks its label colour against the pale chip fill that the box does not paint: a black label on
+// the dark page. The label takes the body text tier, and a colour too light to carry it on the band
+// is shaded towards the page until it does.
+@for $i from 1 through length($o-colors-complete) {
+    $-band: nth($o-colors-complete, $i);
+
+    @while contrast-ratio($-band, $body-color) < 4.5 {
+        $-band: mix($-band, $o-view-background-color, 90%);
+    }
+
+    .o_calendar_renderer .o_calendar_color_#{$i - 1}.o_event_striked.fc-event:not(.o_event_dot) {
+        --fc-event-text-color: #{$body-color};
+
+        background: linear-gradient(
+            transparent 0 45%,
+            $-band 45% 55%,
+            transparent 55% 100%);
+    }
+}
+
+// The veil that fades a past event (`z-index: 3`) would fade this light label too, below 4.5:1 on
+// the band; the label sits above it and the veil still fades the band and the border.
+.o_calendar_renderer .fc-event.o_event_striked.o_past_event:not(.o_event_dot) .fc-event-main {
+    position: relative;
+    z-index: 4;
+}
