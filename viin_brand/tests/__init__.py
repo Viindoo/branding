@@ -39,6 +39,7 @@ from . import test_scss_variable_closure
 from . import test_semantic_colour_compile
 from . import test_session_info_support_url
 from . import test_statusbar_steps_compile
+from . import test_striked_event_dark_compile
 from . import test_surface_text_contrast_compile
 from . import test_template_inherit_id_targets_view
 from . import test_text_action_tier_compile
