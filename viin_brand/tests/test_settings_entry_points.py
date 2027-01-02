@@ -1,6 +1,6 @@
 from lxml import etree
 
-from odoo.tests.common import TransactionCase, tagged
+from odoo.tests.common import TransactionCase, new_test_user, tagged
 
 from ..models.res_config_settings import get_settings_app
 
@@ -70,6 +70,13 @@ class TestSettingsEntryPoints(TransactionCase):
         self.assertEqual(result['res_model'], 'res.config.settings')
         self.assertIsNone(get_settings_app(result['context']), 'the page opens on its first app')
         self.assertIn("'bin_size': False", result['context'], 'the rest of the context is kept')
+
+    def test_user_without_settings_access_receives_the_action_as_stored(self):
+        user = new_test_user(self.env, login='viin_brand_internal_user', groups='base.group_user')
+        # sudo: /web/action/load calls this on a sudo record of the user who opens the action
+        result = self.action.with_user(user).sudo()._get_action_dict()
+        self.assertEqual(result['res_model'], 'res.config.settings')
+        self.assertEqual(result['context'], self.action.context)
 
     def test_no_menu_opens_the_settings_on_an_app_the_page_hides(self):
         hidden = self._hidden_apps()
